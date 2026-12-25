@@ -23,8 +23,8 @@ export const personas = [
       'Vinculado al Institute for Quantum Computing (IQC)',
     ],
     bio: [
-      'Danesh es panameño, de Chitré. Se formó en Física Matemática en la Universidad de Waterloo, en Canadá, donde cursa la maestría en Matemática Aplicada con especialización en Información Cuántica y está vinculado al Institute for Quantum Computing (IQC).',
-      'Su investigación se centra en la corrección de errores cuánticos y, en particular, en cómo la memoria del entorno afecta la protección de la información: cuando el entorno conserva información de un instante a otro, los errores dejan de ser independientes en el tiempo y la corrección debe tenerlo en cuenta.',
+      'Danesh es de Chitré. Estudia cómo proteger la información de una memoria cuántica cuando los errores que ocurren en distintos momentos están relacionados.',
+      'También ofrece orientación en sistemas dinámicos y geometría diferencial.',
     ],
     intereses: [
       'Códigos estabilizadores y decodificación',
@@ -60,8 +60,8 @@ export const personas = [
       'Vinculado al Institute for Quantum Computing (IQC)',
     ],
     bio: [
-      'Marc es panameño y se formó en Física. Cursa la maestría en Matemática Aplicada con especialización en Información Cuántica en la Universidad de Waterloo y está vinculado al Institute for Quantum Computing (IQC).',
-      'Trabaja en la caracterización de errores cuánticos: cómo describir el ruido de un dispositivo y evaluar con qué fiabilidad ejecuta un proceso. Su trabajo de licenciatura abordó las formas diferenciales y sus aplicaciones en física clásica; llegó a la información cuántica después, mediante cursos y comunidades académicas, y continuó esa formación en la maestría.',
+      'Marc estudia cómo medir el ruido de los dispositivos cuánticos y estimar con qué precisión ejecutan una operación.',
+      'Su trabajo de licenciatura aborda las formas diferenciales y sus aplicaciones en mecánica y electromagnetismo.',
     ],
     intereses: [
       'Benchmarking y tomografía de procesos',

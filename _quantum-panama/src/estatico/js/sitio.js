@@ -25,7 +25,14 @@
         botonMenu.focus();
       }
     });
-    window.matchMedia('(min-width: 64em)').addEventListener('change', function (mq) {
+    var menu = doc.getElementById('menu-principal');
+    doc.addEventListener('click', function (ev) {
+      if (!botonMenu.contains(ev.target) && (!menu.contains(ev.target) || ev.target.closest('a'))) alternar(false);
+    });
+    doc.addEventListener('focusin', function (ev) {
+      if (!botonMenu.contains(ev.target) && !menu.contains(ev.target)) alternar(false);
+    });
+    window.matchMedia('(min-width: 52em)').addEventListener('change', function (mq) {
       if (mq.matches) alternar(false);
     });
   }
@@ -41,6 +48,12 @@
     var vacio = doc.querySelector('[data-sin-resultados]');
     var botonesLimpiar = doc.querySelectorAll('[data-limpiar]');
     var total = filas.length;
+    var botonFiltros = filtros.querySelector('[data-alternar-filtros]');
+    var panel = filtros.querySelector('#opciones');
+    botonFiltros.addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+      botonFiltros.setAttribute('aria-expanded', String(!panel.hidden));
+    });
 
     var marcados = function (nombre) {
       return Array.prototype.map.call(filtros.querySelectorAll('input[name="' + nombre + '"]:checked'), function (c) { return c.value; });
@@ -62,7 +75,9 @@
         if (ok) visibles++;
       });
 
-      var activos = terminos.length || intereses.length || tipos.length;
+      var cantidad = intereses.length + tipos.length;
+      var activos = terminos.length || cantidad;
+      botonFiltros.querySelector('span').textContent = cantidad ? 'Filtros (' + cantidad + ')' : 'Filtros';
       conteo.textContent = !activos
         ? 'Se muestran los ' + total + ' temas.'
         : visibles === 1 ? 'Se muestra 1 de ' + total + ' temas.'
@@ -91,6 +106,7 @@
       });
     });
 
+    if (filtros.querySelector('input:checked')) botonFiltros.click();
     filtros.addEventListener('input', function () { aplicar(true); });
     filtros.addEventListener('change', function () { aplicar(true); });
     filtros.addEventListener('submit', function (ev) { ev.preventDefault(); });
@@ -108,136 +124,70 @@
   // --- Asistente de contacto ------------------------------------------------
   var form = doc.querySelector('[data-contacto]');
   if (form) {
-    var sitio = form.getAttribute('data-sitio') || '';
-    var campo = function (id) { return form.querySelector('#' + id); };
+    var motivo = form.querySelector('#motivo');
+    var tema = form.querySelector('#tema');
+    var para = form.querySelector('#para');
+    var mensaje = form.querySelector('#mensaje');
     var estado = form.querySelector('[data-estado]');
-    var vistaPara = form.querySelector('[data-vista-para]');
-    var vistaAsunto = form.querySelector('[data-vista-asunto]');
-    var vistaCuerpo = form.querySelector('#vista-cuerpo');
-    var selectTema = campo('tema');
+    var parametros = new URLSearchParams(location.search);
+    var sugerencia = '';
 
-    // Tema preseleccionado desde ?tema=<slug>
-    var temaUrl = new URLSearchParams(location.search).get('tema');
-    if (temaUrl && selectTema.querySelector('option[value="' + CSS.escape(temaUrl) + '"]')) {
-      selectTema.value = temaUrl;
-      if (temaUrl !== 'otro' && temaUrl !== 'sin-tema') {
-        var tesis = form.querySelector('input[name="motivo"][value="tesis"]');
-        if (tesis) tesis.checked = true;
-      }
+    // Solo se admiten valores ya presentes en los selectores.
+    var seleccionar = function (campo, valor) {
+      var existe = Array.from(campo.options).some(function (opcion) { return opcion.value === valor; });
+      if (existe) campo.value = valor;
+      return existe;
+    };
+    seleccionar(tema, parametros.get('tema'));
+    if (!seleccionar(motivo, parametros.get('motivo')) && tema.value !== 'sin-tema') {
+      motivo.value = tema.value === 'otro' ? 'proyecto' : 'tesis';
     }
 
-    var destinatarios = function () {
-      return Array.prototype.filter.call(form.querySelectorAll('input[name="para"]'), function (c) { return c.checked; });
+    var tituloTema = function () {
+      return tema.value === 'sin-tema' || tema.value === 'otro' ? ''
+        : tema.selectedOptions[0].text.replace(/^\d+\.\s*/, '');
     };
 
-    var componer = function () {
-      var val = function (id) { return campo(id).value.trim(); };
-      var nombre = val('nombre');
-      var opcionTema = selectTema.options[selectTema.selectedIndex];
-      var temaTexto = selectTema.value === 'sin-tema' ? '' : opcionTema.text;
-      var motivo = form.querySelector('input[name="motivo"]:checked');
-      var motivoTexto = motivo ? motivo.parentNode.textContent.trim() : '';
-      var intereses = Array.prototype.map.call(form.querySelectorAll('input[name="intereses"]:checked'), function (c) { return c.value; });
-      var para = destinatarios();
-      var saludo = para.length ? 'Hola, ' + para.map(function (c) { return c.getAttribute('data-nombre'); }).join(' y ') + ':' : 'Hola:';
+    var actualizarBorrador = function () {
+      form.querySelector('[data-campo-tema]').hidden =
+        tema.value === 'sin-tema' && motivo.value !== 'tesis' && motivo.value !== 'proyecto';
 
-      var asunto = sitio + ': ' + (selectTema.value === 'otro' ? 'propuesta de tema'
-        : temaTexto ? 'interés en el tema ' + temaTexto.replace(/^\d+\.\s*/, '«').replace(/$/, '»')
-        : (motivoTexto || 'consulta').toLowerCase());
-
-      var presentacion = [];
-      if (nombre) presentacion.push('Me llamo ' + nombre + '.');
-      var estudio = [];
-      if (val('carrera')) estudio.push(val('carrera'));
-      if (val('universidad')) estudio.push('en ' + val('universidad'));
-      if (estudio.length) presentacion.push('Estudio ' + estudio.join(' ') + (val('nivel') ? ' (' + val('nivel') + ').' : '.'));
-      else if (val('nivel')) presentacion.push('Curso ' + val('nivel') + '.');
-
-      var lineas = [saludo, ''];
-      if (presentacion.length) lineas.push(presentacion.join(' '), '');
-      if (motivoTexto) lineas.push('Motivo: ' + motivoTexto + '.');
-      lineas.push('Tema: ' + (selectTema.value === 'sin-tema' ? 'aún no tengo uno definido' : temaTexto) + '.');
-      if (intereses.length) lineas.push('Áreas de interés: ' + intereses.join(', ') + '.');
-      lineas.push('');
-      if (val('formacion')) lineas.push('Materias cursadas y experiencia:', val('formacion'), '');
-      if (val('mensaje')) lineas.push(val('mensaje'), '');
-      lineas.push('Saludos,', nombre || '');
-
-      return {
-        para: para.map(function (c) { return c.value; }),
-        asunto: asunto,
-        cuerpo: lineas.join('\n').replace(/\n{3,}/g, '\n\n').trim(),
-      };
+      var personalizado = mensaje.value.trim() && mensaje.value !== sugerencia;
+      var saludo = 'Hola, ' + para.selectedOptions[0].dataset.saludo + ':';
+      var texto = motivo.selectedOptions[0].dataset.borrador;
+      if (tituloTema()) texto += '\n\nMe interesa el tema «' + tituloTema() + '».';
+      sugerencia = [saludo, texto, 'Muchas gracias.'].join('\n\n');
+      if (!personalizado) mensaje.value = sugerencia;
+      estado.textContent = personalizado ? 'Conservamos tu mensaje. Revisa el saludo y el tema antes de enviarlo.' : '';
     };
 
-    var actualizar = function () {
-      var m = componer();
-      vistaPara.textContent = m.para.length ? m.para.join(', ') : '(elige al menos un destinatario)';
-      vistaAsunto.textContent = m.asunto;
-      vistaCuerpo.value = m.cuerpo;
-      return m;
-    };
-
-    var avisar = function (texto, tipo) {
-      estado.textContent = texto;
-      estado.className = 'estado' + (tipo ? ' es-' + tipo : '');
-    };
-
-    var validar = function () {
-      var nombre = campo('nombre');
-      if (!nombre.value.trim()) {
-        nombre.setAttribute('aria-invalid', 'true');
-        avisar('Escribe tu nombre antes de continuar.', 'error');
-        nombre.focus();
-        return false;
-      }
-      nombre.removeAttribute('aria-invalid');
-      if (!destinatarios().length) {
-        avisar('Elige al menos un destinatario en «Para».', 'error');
-        form.querySelector('input[name="para"]').focus();
-        return false;
-      }
-      return true;
-    };
-
-    form.addEventListener('input', function () { actualizar(); });
-    form.addEventListener('change', function () { actualizar(); });
+    [motivo, tema, para].forEach(function (campo) {
+      campo.addEventListener('change', actualizarBorrador);
+    });
+    mensaje.addEventListener('input', function () { estado.textContent = ''; });
     form.addEventListener('submit', function (ev) { ev.preventDefault(); });
 
     form.querySelector('[data-preparar]').addEventListener('click', function () {
-      if (!validar()) return;
-      var m = actualizar();
-      var url = 'mailto:' + m.para.join(',')
-        + '?subject=' + encodeURIComponent(m.asunto)
-        + '&body=' + encodeURIComponent(m.cuerpo.replace(/\n/g, '\r\n'));
-      window.location.href = url;
-      avisar('Intentamos abrir tu aplicación de correo con el mensaje listo. Revísalo y envíalo desde allí: todavía no se ha enviado nada. Si no se abrió, usa «Copiar mensaje» y escribe a ' + m.para.join(' y ') + '.');
+      var asunto = [form.dataset.sitio, motivo.selectedOptions[0].dataset.asunto, tituloTema()].filter(Boolean).join(' · ');
+      window.location.href = 'mailto:' + para.value
+        + '?subject=' + encodeURIComponent(asunto)
+        + '&body=' + encodeURIComponent(mensaje.value.replace(/\n/g, '\r\n'));
+      estado.textContent = 'Envía el mensaje desde tu correo. Si la aplicación no se abrió, puedes copiar el texto y usar el correo directo.';
     });
 
-    form.querySelector('[data-copiar]').addEventListener('click', function () {
-      if (!validar()) return;
-      var m = actualizar();
-      var texto = 'Asunto: ' + m.asunto + '\n\n' + m.cuerpo;
-      var exito = function () {
-        avisar('Mensaje copiado al portapapeles. Pégalo en un correo nuevo para ' + m.para.join(' y ') + ' y envíalo desde allí.', 'exito');
-      };
-      var respaldo = function () {
-        vistaCuerpo.value = texto;
-        vistaCuerpo.select();
-        var ok = false;
-        try { ok = doc.execCommand('copy'); } catch (e) { ok = false; }
-        vistaCuerpo.value = m.cuerpo;
-        if (ok) exito();
-        else avisar('No pudimos copiar automáticamente. Selecciona el texto de la vista previa y cópialo a mano.', 'error');
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(texto).then(exito, respaldo);
-      } else {
-        respaldo();
+    form.querySelector('[data-copiar]').addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText(mensaje.value);
+        estado.textContent = 'Mensaje copiado. Pégalo en un correo para ' + para.value.replace(',', ' y ') + '.';
+      } catch {
+        mensaje.focus();
+        mensaje.select();
+        estado.textContent = 'Seleccionamos el mensaje para que puedas copiarlo manualmente.';
       }
     });
 
-    actualizar();
+    actualizarBorrador();
+    form.hidden = false;
   }
 
   // --- Video bajo demanda -----------------------------------------------------

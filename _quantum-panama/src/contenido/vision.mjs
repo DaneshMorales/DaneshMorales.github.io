@@ -1,118 +1,60 @@
-// Página «Nuestra visión para Panamá».
-// Fuentes: diapositivas 2 a 13 y 15 a 18, y resumen de la charla.
-
+// La propuesta pertenece a la Red Panameña de Física y Matemática. Las fuentes institucionales se
+// enlazan en los párrafos que describen el trabajo de cada universidad.
 export const vision = {
-  titulo: 'Nuestra visión para Panamá',
-  entrada:
-    'Panamá cuenta con instituciones que hacen investigación experimental y aplicada. La investigación teórica en física y matemática puede complementar ese trabajo, formar especialistas y abrir líneas nuevas.',
-
-  contexto: {
-    titulo: 'Un punto de partida',
-    texto: [
-      'Entre los centros que investigan en el país están la Universidad Tecnológica de Panamá (UTP), el Instituto de Investigaciones Científicas y Servicios de Alta Tecnología (INDICASAT AIP), el Instituto Conmemorativo Gorgas de Estudios de la Salud, el Instituto Smithsonian de Investigaciones Tropicales (STRI, por sus siglas en inglés) y el Instituto de Innovación Agropecuaria de Panamá (IDIAP).',
-      'Muchos proyectos teóricos pueden comenzar con una computadora, bibliografía y acceso a internet. No necesitan un laboratorio, pero sí estudio, tiempo y alguien con quien discutir las dudas. Ese acompañamiento es lo que queremos facilitar.',
-    ],
-  },
-
-  objetivos: [
+  titulo: 'Una red de investigación en física y matemática',
+  entrada: 'Proponemos que estudiantes y docentes de distintas universidades panameñas puedan trabajar juntos desde la licenciatura y mantener esa colaboración durante el posgrado y al regresar al país.',
+  secciones: [
     {
-      titulo: 'Investigar desde la licenciatura',
-      texto:
-        'Facilitar que estudiantes de segundo o tercer año participen en investigación mediante preguntas bien delimitadas y mentoría, sin esperar al posgrado.',
-      ejemplo:
-        'Partir de un artículo publicado, reproducir uno de sus resultados con una simulación y luego cambiar una sola hipótesis —el modelo de ruido o el número de qubits— para ver qué se mantiene y por qué.',
+      id: 'formacion',
+      indice: 'Formación científica',
+      titulo: 'La formación científica desde el colegio',
+      texto: [
+        '¿En qué trabaja un físico o un matemático en Panamá? Para muchos jóvenes la respuesta más familiar es la docencia. Antes de escoger una carrera, también deberían tener la oportunidad de conocer el trabajo de quienes investigan, diseñan sistemas de control o desarrollan métodos de simulación.',
+        'Queremos trabajar con profesores de colegio para llevar al aula parte del oficio de investigar. Aprender a demostrar por qué funciona un método y a reconocer en qué condiciones falla es tan importante como saber aplicarlo.',
+        'Para iniciar muchos proyectos teóricos bastan la bibliografía y una computadora. Lo más difícil suele ser encontrar con quién discutir el trabajo. Los estudiantes pueden organizar sus propios grupos de estudio y la Red les ayudaría a encontrar orientación dentro y fuera de su universidad.',
+      ],
+      enlace: ['Materiales para estudiantes y docentes', 'recursos/#colegio'],
     },
     {
-      titulo: 'Conectar personas e instituciones',
-      texto:
-        'Conectar estudiantes y docentes de distintas universidades, centros regionales y grupos internacionales. La investigación teórica se presta a colaborar a distancia.',
-      ejemplo:
-        'Quien estudia en un centro regional puede trabajar con un docente de su universidad y, a la vez, recibir orientación remota de alguien que investiga el tema en otro país, en una coasesoría coordinada.',
+      id: 'contexto',
+      indice: 'La UP y la UTP',
+      titulo: 'Dónde se encuentran la teoría y la ingeniería',
+      texto: [
+        'La <strong>Universidad de Panamá (UP)</strong> incluye la física teórica, la teoría de operadores, la teoría de números y la matemática aplicada entre sus <a href="https://facciencias.up.ac.pa/lineasdeInvestigacion">líneas de investigación</a>. Su <a href="https://www.fisica.up.ac.pa/v3/research-details.php?focus=1">grupo QOMP</a> estudia cómo interactúa la luz con la materia.',
+        'En la <strong>Universidad Tecnológica de Panamá (UTP)</strong> se estudian el <a href="https://fct.utp.ac.pa/ciencia-e-ingenieria-de-materiales-ciencias-basicas-y-espaciales">modelado matemático</a> y el <a href="https://fim.utp.ac.pa/grupos-de-investigacion">control de sistemas autónomos</a>. Al diseñar un robot, por ejemplo, interesa demostrar en qué condiciones recupera el equilibrio tras una perturbación. Ese problema también pertenece a la teoría de sistemas dinámicos.',
+        'La coasesoría entre matemática e ingeniería permitiría abordar ambas partes en una misma tesis. El rigor matemático ayuda a precisar, antes de publicar, qué conclusiones se pueden demostrar en general y cuáles dependen de las condiciones del experimento.',
+        'La Red también daría espacio a la matemática pura. Una demostración que resuelve una conjetura tiene valor científico aunque todavía se desconozcan sus posibles aplicaciones.',
+      ],
+      enlace: ['Grupos y programas de investigación', 'recursos/#explorar'],
     },
     {
-      titulo: 'Complementar la investigación experimental',
-      texto:
-        'Los modelos, las demostraciones, las simulaciones y el análisis de datos ayudan a interpretar experimentos, anticipar resultados y decidir qué vale la pena medir.',
-      ejemplo:
-        'En su tesis de licenciatura (2023), Rafael Alegretti simuló el flujo de un fluido entre dos cilindros coaxiales en rotación —el fenómeno de Couette–Taylor— e identificó vórtices móviles no reportados en la literatura. Resultados así pueden motivar experimentos.',
+      id: 'cuantica',
+      indice: 'Información cuántica',
+      titulo: 'Por qué la información cuántica',
+      texto: [
+        'Una de las aplicaciones que se investigan en computación cuántica es la <a href="https://quantum.cloud.ibm.com/learning/en/courses/practical-near-term-qc/hamiltonian-simulation" hreflang="en">simulación de moléculas y materiales</a>. Para saber cuánto confiar en un cálculo hay que entender cómo se producen los errores en el procesador y cómo proteger la información. Esas son las dos preguntas que investigan los promotores de la Red.',
+        'Una parte de este trabajo se puede hacer en Panamá con álgebra lineal, probabilidad y simulaciones en una computadora convencional. El acceso remoto a procesadores cuánticos permite contrastar algunos resultados cuando se dispone de tiempo de ejecución.',
+        'La UTP y la Universidad Autónoma de Chiriquí participan en <a href="https://www.uned.es/universidad/inicio/internacional/proyectos-internacionales/proyectos-uned/QCEAI.html">QC3AI-LA</a>, un proyecto internacional de formación en computación cuántica. En 2026, la UTP inauguró además su <a href="https://sostenible.utp.ac.pa/noticia/utp-inaugura-laboratorio-diseno-curso-intensivo-sobre-semiconductores">Laboratorio de Diseño de Semiconductores</a>. Una posibilidad a largo plazo sería estudiar con especialistas en electrónica qué haría falta para desarrollar una línea experimental de control de dispositivos cuánticos.',
+      ],
+      enlace: ['14 temas de tesis en información cuántica', 'temas/'],
     },
     {
-      titulo: 'Formar talento',
-      texto:
-        'Formar personas que puedan contribuir a nuevas líneas de investigación y, con el tiempo, orientar a las siguientes generaciones.',
-      ejemplo:
-        'Una tesis también puede dejar material para otros: la de Marc Urcia (2023) produjo una herramienta didáctica sobre formas diferenciales en mecánica analítica y electromagnetismo. Quien aprende a investigar durante la licenciatura puede después acompañar a otros estudiantes.',
-    },
-    {
-      titulo: 'Empezar por la información cuántica, sin limitarnos a ella',
-      texto:
-        'La información cuántica reúne física, matemática, química e ingeniería, y es el área en la que hoy podemos orientar directamente. La visión, sin embargo, abarca la física y la matemática teóricas en general.',
-      ejemplo:
-        'Un mismo problema —proteger un qubit del ruido— puede abordarse con álgebra lineal y teoría de grupos, con probabilidad y estadística, o con la mecánica cuántica de sistemas abiertos. Por eso el catálogo tiene temas para perfiles de Matemática y de Física.',
+      id: 'retorno',
+      indice: 'Cooperación y retorno',
+      titulo: 'Investigar en Panamá después del posgrado',
+      texto: [
+        'El regreso se puede preparar antes de terminar el doctorado. Quienes estudian en el extranjero podrían colaborar a distancia en una tesis local, presentar sus avances en Panamá y conocer a futuros colegas. La <a href="https://www.senacyt.gob.pa/convocatoria-publica-para-la-insercion-de-profesionales-2026-ronda-ii/">SENACYT ofrece un programa de inserción profesional</a> de doctores panameños en instituciones del país. Para dar continuidad a esa inversión hacen falta grupos con los que seguir investigando.',
+        'En Chile, el <a href="https://2025.cmm.uchile.cl/acerca/">Centro de Modelamiento Matemático</a> nació de la colaboración entre dos universidades y reúne investigación fundamental y aplicada. En Brasil, el <a href="https://www.ictp-saifr.org/brief-description/">ICTP-SAIFR</a> combina la investigación en física teórica con escuelas internacionales y actividades para colegios.',
+        'Por su ubicación entre Centroamérica y Sudamérica, Panamá podría ser sede de escuelas y congresos internacionales de información cuántica. Organizar estos encuentros aquí permitiría a estudiantes de nuestras universidades presentar sus resultados a colegas de la región sin tener que viajar al extranjero.',
+      ],
+      enlace: ['Programas y vínculos para regresar al país', 'recursos/#retorno'],
     },
   ],
-
-  areas: {
-    titulo: 'Investigación teórica con aplicaciones',
-    entrada:
-      'Estos ejemplos, presentados en la charla, muestran cómo problemas matemáticos o físicos teóricos se conectan con aplicaciones y necesidades reales.',
-    lista: [
-      {
-        id: 'control',
-        titulo: 'Teoría de control y sistemas dinámicos',
-        texto:
-          'Modelos para decidir cómo operar un sistema que cambia en el tiempo: el control de bombas en redes de distribución de agua o la coordinación de energía solar, baterías y riego agrícola. Las mismas herramientas se aplican en epidemiología y robótica.',
-        referencias: ['aguaControl', 'microrredAgricola'],
-      },
-      {
-        id: 'geometria',
-        titulo: 'Geometría diferencial',
-        texto:
-          'Curvatura, geodésicas y métricas sirven para planificar trayectorias eficientes de robots. En física, la misma geometría describe órbitas en relatividad general: en su tesis de 2022, Luis Afranchi resolvió numéricamente las ecuaciones orbitales en el espacio-tiempo de Schwarzschild.',
-        referencias: ['geodesicasRobotica'],
-      },
-      {
-        id: 'materia',
-        titulo: 'Física de materia condensada',
-        texto:
-          'El diseño teórico de arquitecturas de qubits en semiconductores: cómo disponer y acoplar qubits de espín para reducir la interferencia entre ellos.',
-        referencias: ['spinhex'],
-      },
-      {
-        id: 'cuantica',
-        titulo: 'Información cuántica',
-        texto:
-          'La corrección de errores cuánticos: cómo codificar la información para protegerla del ruido y qué necesita saber un decodificador sobre ese ruido.',
-        referencias: ['decodificadorMemoria'],
-      },
-    ],
-  },
-
-  semiconductores: {
-    etiqueta: 'Por explorar',
-    titulo: 'Semiconductores y C-TASC',
+  invitacion: {
+    titulo: 'Invitación a las facultades',
     texto: [
-      'La UTP alberga, en su Laboratorio de Investigación e Innovación, el Centro de Tecnología Avanzada de Semiconductores (C-TASC). Los qubits de espín en silicio son una de las plataformas que se estudian para la computación cuántica, y su diseño, desarrollo y caracterización combinan materia condensada, información cuántica e ingeniería de semiconductores.',
-      'Vemos ahí una posible conexión con la investigación teórica. Hoy no existe una colaboración: explorarla requeriría conocer las capacidades disponibles y formar especialistas.',
+      'El primer paso es identificar a docentes que puedan orientar una tesis junto con un colega de otra universidad. Invitamos a las direcciones de escuela a compartir las líneas de investigación de su facultad y poner en contacto a los profesores interesados.',
+      'La Red ofrece orientación en información cuántica, sistemas dinámicos y geometría diferencial. Cada universidad decide cómo formalizar la asesoría de sus estudiantes.',
     ],
-  },
-
-  horizonte: {
-    titulo: 'Lo que hacemos ahora y hacia dónde vamos',
-    ahora: {
-      titulo: 'Ahora',
-      lista: [
-        'Orientamos a estudiantes que nos escriben, tengan o no un tema.',
-        'Ofrecemos un catálogo de 14 temas posibles de tesis en información cuántica.',
-        'Reunimos recursos y oportunidades para empezar.',
-        'Compartimos la grabación y los materiales de la charla del 31 de octubre de 2026.',
-        'Propusimos una próxima reunión, más específica, sobre áreas de la computación cuántica, problemas abiertos y proyectos posibles.',
-      ],
-    },
-    despues: {
-      titulo: 'A largo plazo',
-      texto:
-        'Una comunidad de investigación teórica en Panamá más amplia y estable: más mentores y docentes involucrados, más áreas además de la cuántica, y estudiantes que, tras su propia formación, acompañen a quienes vienen detrás.',
-    },
   },
 };

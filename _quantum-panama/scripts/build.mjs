@@ -7,10 +7,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { sitio } from '../src/contenido/sitio.mjs';
-import { temas, intereses, tiposTrabajo, productos, destacados } from '../src/contenido/temas.mjs';
+import { temas, intereses, tiposTrabajo, productos } from '../src/contenido/temas.mjs';
 import { referencias } from '../src/contenido/referencias.mjs';
 import { personas } from '../src/contenido/personas.mjs';
-import { vision } from '../src/contenido/vision.mjs';
+import { laminaAtractor } from '../src/plantillas/atractor.mjs';
 import { charla } from '../src/contenido/charla.mjs';
 import { documento } from '../src/plantillas/layout.mjs';
 import * as inicio from '../src/plantillas/paginas/inicio.mjs';
@@ -53,9 +53,7 @@ function validar() {
     t.referencias.forEach((k) => referencias[k] || errores.push(`Tema ${t.slug}: referencia desconocida «${k}»`));
     if (t.tipos.includes('ibm') && !t.ibm) errores.push(`Tema ${t.slug}: contempla IBM pero no tiene nota «ibm»`);
   }
-  destacados.forEach((s) => slugs.has(s) || errores.push(`Tema destacado desconocido: ${s}`));
   personas.forEach((p) => p.temas.forEach((s) => slugs.has(s) || errores.push(`${p.nombre}: tema desconocido «${s}»`)));
-  vision.areas.lista.forEach((a) => a.referencias.forEach((k) => referencias[k] || errores.push(`Área ${a.id}: referencia desconocida «${k}»`)));
   if (errores.length) {
     console.error(`El contenido tiene ${errores.length} error(es):\n  - ${errores.join('\n  - ')}`);
     process.exit(1);
@@ -88,7 +86,8 @@ async function construir() {
     console.error(`La ruta base debe empezar y terminar en «/»: ${rutaBase}`);
     process.exit(1);
   }
-  sitio.rutaBase = rutaBase;
+  // En desarrollo RUTA_BASE es «/» para servir la página 404 local.
+  // Los metadatos y el sitemap apuntan siempre a la ubicación pública.
 
   // Solo se vacía una carpeta de salida que generó este mismo script.
   if (DIST === RAIZ || RAIZ.startsWith(DIST + path.sep)) {
@@ -114,7 +113,12 @@ async function construir() {
     if (!materiales.has(m.archivo)) console.warn(`Aviso: falta src/estatico/${m.archivo}; se omite su enlace de descarga.`);
   }
 
+  const svg = laminaAtractor();
+  await writeFile(path.join(DIST, 'img/atractor.svg'), svg);
   const versiones = {
+    atractor: await huella(path.join(ESTATICO, 'js', 'atractor.js')) + await huella(path.join(ESTATICO, 'js', 'lorenz.js')),
+    relojCss: await huella(path.join(ESTATICO, 'css', 'resonancia.css')),
+    relojJs: await huella(path.join(ESTATICO, 'js', 'resonancia.js')),
     css: await huella(path.join(ESTATICO, 'css', 'estilos.css')),
     js: await huella(path.join(ESTATICO, 'js', 'sitio.js')),
   };
@@ -138,9 +142,9 @@ async function construir() {
   // sitemap.xml solo con dominio; robots.txt solo si el sitio ocupa la raíz del dominio
   // (los buscadores no lo leen en un subdirectorio).
   if (sitio.url) {
-    const base = `${sitio.url}${rutaBase}`;
+    const base = `${sitio.url}${sitio.rutaBase}`;
     await writeFile(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => `  <url><loc>${base}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
-    if (rutaBase === '/') await writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
+    if (sitio.rutaBase === '/') await writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
   }
 
   console.log(`Sitio compilado en ${path.relative(process.cwd(), DIST) || '.'}/: ${rutas.length} páginas y 404.html (ruta base «${rutaBase}»).`);

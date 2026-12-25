@@ -1,0 +1,74 @@
+% La propuesta en dos páginas, para imprimir o mandar por correo. Es un resumen de la portada:
+% si allá cambia un dato, hay que cambiarlo también aquí. Se compila con «npm run pdf».
+\documentclass[letterpaper]{article}
+\usepackage[letterpaper,top=.52in,bottom=.4in,left=.8in,right=.8in]{geometry}
+\usepackage{documento}
+\hypersetup{pdftitle={Panamá tiene con qué hacer investigación cuántica}}
+\pagestyle{empty}
+\renewcommand\cuerpo{\fontsize{10.3}{13.2}\selectfont}\renewcommand\p{\par\vspace{4.5pt}}
+\input{figuras.tex}
+\newcommand\junto{\mbox{C-TASC}}
+\newcommand\columna[2]{\begin{minipage}[t]{3.08in}\vspace{0pt}\raggedright #1\par\vspace{6pt}#2\end{minipage}}
+\newcommand\tercio[2]{\begin{minipage}[t]{.311\linewidth}\vspace{0pt}\raggedright #1\par\vspace{1.5pt}#2\end{minipage}}
+\newcommand\cosa[1]{{\bfseries #1}}
+\begin{document}
+\cabeza{\mes}
+\vspace{15pt}
+{\bfseries\fontsize{29}{30}\selectfont\raggedright Panamá tiene con qué hacer\\ investigación cuántica\par}
+\vspace{10pt}
+{\fontsize{12.3}{16}\selectfont\raggedright Hay estudiantes con talento para la física y la matemática, profesores que ya publican en cuántica y un centro nacional de semiconductores. Proponemos una red que los junte, para que investigar desde la licenciatura sea aquí tan normal como en otros países.\par}
+\vspace{10pt}
+\noindent\figmapa\llap{\raisebox{-2.8in}[0pt][0pt]{\makebox[3.2in][l]{\begin{minipage}[b]{1.72in}\chico\color{gris}\raggedright Cada línea entre dos puntos es un qubit. En rojo, los que fallaron. En azul, cómo se corrigen.\par\end{minipage}}}}\par
+\vspace{14pt}
+\noindent{\setlength\fboxsep{0pt}\colorbox{noche}{\color{white}\hspace*{.24in}\begin{minipage}{6.42in}\vspace{12pt}\raggedright
+{\bfseries\fontsize{19}{21}\selectfont El \junto{} le abre a Panamá una puerta a la cuántica\par}\vspace{9pt}
+\fontsize{10.2}{13}\selectfont
+\columna{\figtransistor}{{\palo\bfseries Un transistor, la pieza de un chip\par}\vspace{2pt}
+El Centro de Tecnología Avanzada de Semiconductores (\junto), con sede en la UTP, abrió en febrero de 2026 un laboratorio para diseñar chips. En octubre se graduaron las primeras doce personas de su curso, y para 2027 la SENACYT anunció unas 40 becas.}\hfill
+\columna{\figqubits}{{\palo\bfseries Dos qubits de silicio\par}\vspace{2pt}
+Con esa tecnología también se hacen qubits: cada compuerta de los lados atrapa un solo electrón. En 2025, un equipo de Australia y Bélgica publicó en \textit{Nature} qubits hechos en una línea de fabricación de chips, que aciertan más del 99~\% de las operaciones.}\par
+\vspace{9pt}{\color{contacto}\rule{\linewidth}{.8pt}}\par\vspace{6pt}
+{\bfseries\fontsize{11.4}{14}\selectfont Lo que quisiéramos conversar con el \junto, la UTP y la SENACYT\par}\vspace{4pt}
+\tercio{Un curso corto de computación cuántica para quienes se están formando en semiconductores.}{}\hfill
+\tercio{Visitas al laboratorio para estudiantes de física y matemática de todo el país.}{}\hfill
+\tercio{Más adelante, investigación experimental en la UTP con qubits hechos de semiconductores.}{}\par\vspace{11pt}
+\end{minipage}\hspace*{.24in}}}
+\newpage
+\bloque{Para qué sirve la computación cuántica}{Se espera que ayude a calcular cómo se comportan moléculas y materiales. Una máquina lo bastante grande rompería el cifrado RSA. Las de hoy cometen demasiados errores; corregirlos es en buena parte matemática, y a eso nos dedicamos.}
+\vspace{8.5pt}
+\bloque{En Panamá ya se trabaja en cuántica}{Un grupo de la Universidad de Panamá publicó en agosto de 2026 un artículo en \textit{Physical Review B} que los editores destacaron. Su primer autor hizo ese trabajo como estudiante de licenciatura. La UTP y la UNACHI participan en \mbox{QC3AI-LA}, un proyecto con fondos europeos en el que doce universidades prepararán cursos de computación cuántica.}
+\vspace{8.5pt}
+\bloque{Por qué hace falta una~red}{Hay mucha gente con talento para la física y la matemática, y un estigma: que estudiarlas no da para vivir. En 2022, la UP graduó a 43 licenciados en Matemática y a 5 en Física. De los de Matemática que encuestó dos años después, trabajaba el 82~\% (promedio de la UP: 66~\%). A los que se animan les cuesta encontrar con quién investigar.\p
+Uruguay, con menos habitantes que Panamá, creó en 1986 un programa para sus ciencias básicas. La diferencia se nota en lo que se publica:}
+\vspace{8pt}
+\noindent\hspace*{\dimexpr\izq+.24in\relax}\begin{minipage}{\der}\chico
+Artículos científicos con algún autor en el país, 2014–2023 (National Science Board)\par\vspace{3pt}
+\newcommand\barras[4]{\begin{tikzpicture}[x=1pt,y=1pt]
+  \node[anchor=base west,inner sep=0pt] at (0,11) {\textbf{#1}};
+  \foreach \n/\v/\c/\y in {{\textbf{Panamá}}/#2/azul/0,Costa Rica/#3/barra/-13,Uruguay/#4/barra/-26}{
+    \node[anchor=base west,inner sep=0pt] at (0,\y-3) {\n};
+    \fill[\c] (49,\y-4.2) rectangle ({49+max(1,\v/839*78)},\y+4.2);
+    \node[anchor=base east,inner sep=0pt] at (158,\y-3) {\v};}
+\end{tikzpicture}}
+\barras{Matemática y estadística}{17}{199}{467}\hfill\barras{Física}{110}{350}{839}
+\end{minipage}
+\vspace{9pt}
+\bloque{Qué proponemos}{\cosa{Tesis de licenciatura.} Podemos supervisar catorce temas de computación cuántica. Ponemos el tema, las lecturas y una reunión cada semana o cada dos. También podemos apoyar ideas de sistemas dinámicos, control, geometría diferencial y matemática pura, aunque no supervisarlas, porque no son nuestra especialidad.\p
+\cosa{Grupos de lectura.} Tres o cuatro estudiantes y un profesor leen un artículo reciente durante un semestre, con nosotros por videollamada.\p
+\cosa{Charlas en universidades y colegios,} para que más jóvenes sepan que la física y la matemática también son una carrera.\p
+\cosa{Puertas afuera, y de regreso.} Ayudamos a buscar pasantías, becas y posgrados en otros países, y a que quien se va siga trabajando con Panamá.}
+\vspace{8.5pt}
+\raya\nointerlineskip\vspace{7.5pt}\nointerlineskip
+\noindent{\bfseries\fontsize{13.2}{15}\selectfont Adónde queremos llegar\par}\vspace{6pt}
+\newcommand\meta[3]{\tercio{{\bfseries\fontsize{17}{18}\selectfont\color{rojo}#1}}{{\bfseries\fontsize{11}{12.8}\selectfont #2\par}\vspace{1.5pt}\fontsize{10.2}{13}\selectfont #3}}
+\noindent\meta{2027}{Las primeras tesis}{Y un grupo de lectura con estudiantes de la UP y de la UTP.}\hfill
+\meta{2030}{Una red en varias provincias}{Profesores y estudiantes que publican juntos, y relación con empresas e institutos de afuera, como IBM.}\hfill
+\meta{2036}{Un centro de investigación teórica}{En cuántica, física y matemática, reconocido en la región, con puestos para quien se formó afuera y congresos internacionales.}\par
+\vspace{9pt}
+\raya\nointerlineskip\vspace{7.5pt}\nointerlineskip
+\bloque{Para empezar}{Hace falta un profesor que acepte ser el asesor oficial. La UP y la UTP ya admiten tesis teóricas. No cobramos, y no hay que comprar equipo ni firmar un convenio.}
+\vfill
+\contacto{Escríbanos}{Con tres líneas basta: dónde trabaja, qué enseña o investiga y qué le gustaría intentar.}{La propuesta completa, con sus fuentes: \textbf{\href{https://daneshmorales.github.io/quantum-panama/}{daneshmorales.github.io/quantum-panama}}}
+\vspace{4pt}
+\avisolegal
+\end{document}

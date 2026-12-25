@@ -1,0 +1,37 @@
+% Lo común de los dos PDF: colores, letras y piezas. Los colores son los de la web.
+\NeedsTeXFormat{LaTeX2e}\ProvidesPackage{documento}
+\RequirePackage{fontspec}
+\RequirePackage[spanish,es-noindentfirst,es-tabla,es-nodecimaldot]{babel}
+\RequirePackage{microtype,xcolor,tikz,array,qrcode,enumitem,ragged2e}
+\RequirePackage[hidelinks,pdfauthor={Danesh Morales Hashemi y Marc Urcia},pdflang=es-PA]{hyperref}
+\definecolor{azul}{HTML}{1547B0}\definecolor{azulhondo}{HTML}{0D3183}\definecolor{rojo}{HTML}{D0202C}
+\definecolor{tinta}{HTML}{15181F}\definecolor{gris}{HTML}{4B515E}\definecolor{medio}{HTML}{7C8596}
+\definecolor{linea}{HTML}{D6DBE4}\definecolor{barra}{HTML}{9AA3B2}
+\definecolor{malla}{HTML}{C4D1EE}\definecolor{agua}{HTML}{F3F6FD}\definecolor{lejos}{HTML}{B3C3EA}
+\definecolor{sombra}{HTML}{DFE6F5}\definecolor{riel}{HTML}{E6EBF6}
+\definecolor{noche}{HTML}{0B1A40}\definecolor{silicio}{HTML}{1B3678}\definecolor{contacto}{HTML}{2D55B4}
+\definecolor{oxido}{HTML}{8FA4D6}\definecolor{compuerta}{HTML}{DFE7FB}\definecolor{barrera}{HTML}{6D83BC}
+\definecolor{rojoclaro}{HTML}{FF8F86}\definecolor{tenue}{HTML}{BCCAEE}\definecolor{claro}{HTML}{C5CFE8}
+\setmainfont{Alegreya}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-ExtraBold,BoldItalicFont=*-ExtraBoldItalic,Numbers=Lining]
+\newfontfamily\palo{AlegreyaSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Numbers=Lining]
+\color{tinta}\parindent=0pt\parskip=0pt\raggedbottom\frenchspacing\emergencystretch=1em
+\newcommand\cuerpo{\fontsize{10.7}{13.9}\selectfont}
+\newcommand\chico{\palo\fontsize{9.4}{12}\selectfont}
+\newlength\izq\setlength\izq{1.72in}
+\newlength\der\AtBeginDocument{\setlength\der{\dimexpr\textwidth-\izq-.24in\relax}\cuerpo}
+% Título al margen y texto a la derecha, como en la web.
+\newcommand\bloque[3][]{\par\nointerlineskip\noindent
+  \begin{minipage}[t]{\izq}\vspace{0pt}\raggedright{\bfseries\fontsize{13.2}{14.6}\selectfont #2\par}#1\end{minipage}\hfill
+  \begin{minipage}[t]{\der}\vspace{.6pt}\cuerpo\raggedright #3\end{minipage}\par}
+\newcommand\raya{\par\noindent{\color{linea}\rule{\textwidth}{.6pt}}\par}
+\newcommand\p{\par\vspace{5.5pt}}
+\newcommand\cabeza[1]{\noindent{\bfseries\fontsize{12}{14}\selectfont Red Panameña de Computación e Información Cuántica}\hfill{\chico\color{gris}#1}\par}
+% Franja azul con los correos y el código QR: título, texto, enlace.
+\newcommand\contacto[3]{\noindent\colorbox{azul}{\color{white}\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}\vspace{8pt}\hspace*{9pt}\begin{minipage}[c]{5.1in}\raggedright
+{\bfseries\fontsize{16}{18}\selectfont #1\par}\vspace{4pt}
+{\fontsize{10.6}{13.8}\selectfont #2\par}\vspace{5pt}
+{\palo\fontsize{10.6}{14}\selectfont Danesh Morales Hashemi\quad\textbf{\href{mailto:danesh.moraleshashemi@uwaterloo.ca}{danesh.moraleshashemi@uwaterloo.ca}}\\
+Marc Urcia\quad\textbf{\href{mailto:marc.urciasoto@uwaterloo.ca}{marc.urciasoto@uwaterloo.ca}}\\
+#3\par}
+\end{minipage}\hfill\begin{minipage}[c]{1.02in}\colorbox{white}{\color{tinta}\qrcode[height=.86in]{https://daneshmorales.github.io/quantum-panama/}}\end{minipage}\hspace*{5pt}\vspace{8pt}\end{minipage}}\par}
+\newcommand\avisolegal{{\palo\fontsize{8.4}{10.4}\selectfont\color{gris}Iniciativa independiente. Las universidades e instituciones que se nombran aquí no la patrocinan ni la avalan.\par}}

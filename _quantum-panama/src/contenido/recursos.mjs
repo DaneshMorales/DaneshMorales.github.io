@@ -1,188 +1,161 @@
-// Recursos para comenzar, organizados según el objetivo del estudiante.
-//
-// Oportunidades con fechas: indica siempre `fuente` (URL oficial) y `revisado`
-// (AAAA-MM-DD). Si `cierre` (AAAA-MM-DD) ya pasó, el sitio sustituye
-// automáticamente `estado` por `estadoCerrado`. `idiomaNombre: 'en'` marca un
-// nombre completo en inglés (para lectores de pantalla). Si no se puede comprobar la
-// vigencia de una convocatoria, deja `estado` vacío y enlaza solo al programa.
+// Las rutas internas parten de la raíz del sitio.
+// Para las convocatorias, «cierre» es el último día de recepción (AAAA-MM-DD).
+export const revisionOportunidades = '2026-12-24';
 
 export const grupos = [
   {
-    id: 'fundamentos',
-    titulo: 'Aprender fundamentos',
-    entrada:
-      'En muchas líneas de información cuántica basta con álgebra lineal para empezar: vectores, matrices y valores propios permiten trabajar con qubits y sistemas de dimensión finita. Lo demás se incorpora según el proyecto.',
+    id: 'colegio',
+    indice: 'Colegio',
+    titulo: 'En el colegio',
+    entrada: 'Dos problemas para resolver por tu cuenta o con tu profesor de matemática o física.',
     recursos: [
       {
-        nombre: 'IBM Quantum Learning',
-        url: 'https://quantum.cloud.ibm.com/learning',
-        descripcion:
-          'Cursos gratuitos en línea. «Basics of quantum information», de John Watrous, parte del álgebra lineal; «Foundations of quantum error correction» cubre estabilizadores, códigos CSS y el código tórico.',
+        nombre: 'Geometría en una mesa de billar',
+        url: 'https://opm.org.pa/problema-de-la-semana-2022-42/',
+        descripcion: '¿En qué esquina caerá la bola? Prueba a reflejar la mesa en cada borde y traza el recorrido en línea recta.',
         enlaces: [
-          { texto: 'Basics of quantum information', url: 'https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information' },
-          { texto: 'Foundations of quantum error correction', url: 'https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction' },
+          { texto: 'Olimpiada Panameña de Matemática', url: 'https://opm.org.pa/problemas/' },
         ],
-        idioma: 'En inglés',
       },
       {
-        nombre: 'Qiskit',
-        url: 'https://www.ibm.com/quantum/qiskit',
-        descripcion:
-          'Biblioteca de Python, de código abierto, para construir, simular y ejecutar circuitos cuánticos. Es la herramienta de varios temas del catálogo.',
-        enlaces: [{ texto: 'Documentación', url: 'https://quantum.cloud.ibm.com/docs/en/guides' }],
-        idioma: 'En inglés',
+        nombre: 'Péndulos en el simulador de PhET',
+        url: 'https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_es.html',
+        descripcion: '¿Cuánto tarda el péndulo en ir y volver diez veces? Duplica la masa y mide otra vez. Luego restablece la masa y duplica la longitud de la cuerda.',
       },
       {
-        nombre: 'Nielsen y Chuang, «Quantum Computation and Quantum Information»',
-        url: 'https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE',
-        descripcion:
-          'Edición del décimo aniversario (Cambridge University Press, 2010). El texto de referencia más usado del área; sus primeros capítulos repasan el álgebra lineal y la mecánica cuántica necesarias.',
-        idioma: 'En inglés',
-      },
-      {
-        nombre: 'John Watrous, «The Theory of Quantum Information»',
-        url: 'https://cs.uwaterloo.ca/~watrous/TQI/',
-        descripcion:
-          'Cambridge University Press, 2018. Más avanzado y matemático; útil cuando ya te sientes cómodo con el álgebra lineal. El autor ofrece en su página el manuscrito del libro para uso personal.',
-        idioma: 'En inglés',
+        nombre: 'Retos de FUNDAPROMAT para docentes',
+        url: 'https://fundapromat.org/project/recursos-didacticos/',
+        descripcion: 'Descarga afiches de geometría, álgebra y probabilidad para imprimir o adapta una actividad de los Jolgorios Matemáticos a tu clase.',
       },
     ],
+    mas: {
+      titulo: 'Cómo preparar un proyecto para Jóvenes Científicos',
+      texto: 'En la edición 2027, la SENACYT invitó a estudiantes panameños de 8.º a 12.º grado. Esa ronda ya cerró. Puedes revisar con tu docente el formulario «Idea de proyecto y motivación» y consultar qué temas trabajan los mentores de tu provincia.',
+      enlaces: [
+        { texto: 'Formularios de la SENACYT', url: 'https://www.senacyt.gob.pa/programa-de-jovenes-cientificos-para-el-ano-2027-ronda-2/' },
+        { texto: 'Mentores por provincia y área de investigación (PDF)', url: 'https://www.senacyt.gob.pa/wp-content/uploads/2026/11/mentores-para-el-2027.cleaned-1.pdf' },
+      ],
+    },
   },
   {
     id: 'explorar',
-    titulo: 'Explorar un área',
-    entrada:
-      'Seguir lo que se publica ayuda a encontrar preguntas y a reconocer a quién investiga qué. Ninguna de estas herramientas sustituye la lectura crítica: un artículo popular no es necesariamente un buen artículo.',
+    indice: 'Universidad',
+    titulo: 'En la universidad',
+    entrada: 'En tu facultad o centro regional, pregunta qué grupos reciben estudiantes de licenciatura.',
+    acciones: [
+      { texto: 'Matemática pura y aplicada en la Universidad Autónoma de Chiriquí', url: 'https://unachi.ac.pa/cimape' },
+    ],
     recursos: [
       {
-        nombre: 'arXiv',
-        url: 'https://arxiv.org/',
-        descripcion:
-          'Repositorio abierto de artículos científicos, muchos antes de su revisión por pares. La sección quant-ph reúne cada día hábil los trabajos nuevos en física cuántica.',
-        enlaces: [{ texto: 'Novedades de quant-ph', url: 'https://arxiv.org/list/quant-ph/new' }],
+        nombre: 'Semilleros de investigación de la Universidad de Panamá',
+        url: 'https://vicinvestigacion.up.ac.pa/sites/vicinvestigacion/files/2024-09/Reglamento%20General%20del%20Programa%20de%20Semilleros%20de%20Investigaci%C3%B3n%20CGU_N%C2%B02-23.pdf#page=11',
+        descripcion: 'Tres estudiantes y un profesor tutor de la UP pueden formar un semillero en cualquier mes. El artículo 14 del reglamento (PDF) explica cómo inscribirlo.',
+        enlaces: [
+          { texto: 'Líneas de física y matemática en la UP', url: 'https://facciencias.up.ac.pa/lineasdeInvestigacion' },
+        ],
       },
       {
-        nombre: 'SciRate',
-        url: 'https://scirate.com/',
-        descripcion:
-          'Muestra los artículos nuevos de arXiv ordenados por los votos de sus usuarios. Sirve para ver qué se está discutiendo; un voto indica interés, no calidad científica.',
+        nombre: 'Jornada de Iniciación Científica de la UTP',
+        url: 'https://iniciacioncientifica.utp.ac.pa/participar/',
+        descripcion: 'La Universidad Tecnológica de Panamá publica la plantilla del artículo y las guías para estudiantes y asesores de las universidades participantes.',
+        enlaces: [
+          { texto: 'Modelado y simulación en la UTP', url: 'https://fct.utp.ac.pa/departamento-de-ciencias-exactas' },
+        ],
       },
       {
-        nombre: 'Semantic Scholar',
-        url: 'https://www.semanticscholar.org/',
-        descripcion:
-          'Buscador académico gratuito. Permite seguir las citas y referencias de un artículo para encontrar trabajos relacionados y recientes.',
+        id: 'tesis',
+        nombre: 'Cómo encontrar asesoría para una tesis',
+        ruta: 'charla/#capitulos',
+        descripcion: 'En nuestra charla hablamos de asesorar a distancia (45:05) y de cómo escribirle a un investigador (50:40).',
+        enlaces: [
+          { texto: 'Temas de tesis en información cuántica', ruta: 'temas/' },
+          { texto: 'Mentoría en matemática en español e inglés', url: 'https://sites.google.com/view/outsourcingmathresearch/home' },
+        ],
       },
     ],
   },
-];
-
-// Consejos para preparar una tesis (sección «Preparar una tesis»).
-export const consejosTesis = [
   {
-    titulo: 'Leer un artículo',
-    texto:
-      'Empieza por el resumen, la introducción, las figuras y las conclusiones. Identifica la pregunta, las hipótesis y el resultado principal antes de entrar en los detalles técnicos. Anota lo que no entiendes: esas dudas suelen convertirse en buenas preguntas.',
+    id: 'fundamentos',
+    indice: 'Lecturas',
+    titulo: 'Lecturas en español',
+    entrada: 'Si probaste el simulador, en el capítulo sobre péndulos puedes ver por qué la masa desaparece de la ecuación.',
+    recursos: [
+      {
+        nombre: 'Física y matemática aplicada · OpenStax',
+        url: 'https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/15-4-pendulos',
+        descripcion: 'En el modelo del péndulo, ¿qué error cometes si aproximas el seno del ángulo por el ángulo en radianes? Compara 5°, 15° y 30°.',
+      },
+      {
+        nombre: 'Álgebra lineal · UNAM',
+        url: 'https://dcb.ingenieria.unam.mx/wp-content/themes/tempera-child/CoordinacionesAcademicas/M/AL/Notas/3.pdf#page=10',
+        descripcion: '¿Por qué una transformación lineal queda determinada por lo que hace con los vectores de una base? Apuntes de Aldo Jiménez Arteaga (PDF).',
+      },
+      {
+        nombre: 'Fundamentos de la información cuántica · IBM',
+        url: 'https://quantum.cloud.ibm.com/learning/es/courses/basics-of-quantum-information',
+        descripcion: 'La primera lección usa vectores y matrices para calcular la probabilidad de cada resultado al medir un qubit.',
+        enlaces: [
+          { texto: 'Simula tu primer circuito en Qiskit', url: 'https://quantum.cloud.ibm.com/docs/es/guides/quick-start' },
+        ],
+      },
+    ],
+    mas: {
+      titulo: 'Libros, artículos y ejercicios en inglés',
+      enlaces: [
+        { texto: 'Ejercicios de física teórica del ICTP-SAIFR y Perimeter Institute', url: 'https://journeys.ictp-saifr.org/' },
+        { texto: 'The Theory of Quantum Information, de John Watrous', url: 'https://cs.uwaterloo.ca/~watrous/TQI/' },
+        { texto: 'Quantum Computation and Quantum Information, de Nielsen y Chuang', url: 'https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE' },
+        { texto: 'Trabajos recientes de física cuántica en arXiv', url: 'https://arxiv.org/list/quant-ph/new' },
+      ],
+    },
   },
   {
-    titulo: 'Reproducir un resultado',
-    texto:
-      'Reproducir una figura o un cálculo es la mejor forma de entender un artículo y un punto de partida natural para una tesis. Después cambia una sola cosa —una hipótesis, el modelo de ruido, el número de qubits— y compara.',
+    id: 'oportunidades',
+    indice: 'Becas y escuelas',
+    titulo: 'Becas y escuelas',
+    entrada: 'La SENACYT publica convocatorias para estudiar en Panamá y en el extranjero. Estas dos escuelas en Canadá se dirigen a estudiantes de licenciatura.',
+    recursos: [
+      {
+        nombre: 'Información cuántica en Waterloo',
+        url: 'https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip',
+        descripcion: 'USEQIP ofrece prácticas de laboratorio del 31 de mayo al 11 de junio de 2027 y ayudas de viaje.',
+        cierre: '2027-01-03',
+      },
+      {
+        nombre: 'Física teórica en el Perimeter Institute',
+        url: 'https://perimeterinstitute.ca/undergraduate-summer-programs',
+        descripcion: 'Del 14 al 25 de junio de 2027. Para quienes conocen mecánica clásica y cuántica y planean iniciar un posgrado en física en 2028 o después. Hay opción de pasantía remunerada.',
+        cierre: '2027-01-17',
+      },
+    ],
+    acciones: [
+      { texto: 'Convocatorias abiertas de la SENACYT', url: 'https://www.senacyt.gob.pa/convocatorias-abiertas/' },
+    ],
   },
   {
-    titulo: 'Formular una pregunta acotada',
-    texto:
-      'Una buena pregunta de licenciatura puede responderse con el tiempo y las herramientas disponibles. Si suena a «estudiar X en general», delimítala: un caso particular, un parámetro, una comparación concreta.',
-  },
-  {
-    titulo: 'Conectar con investigación reciente',
-    texto:
-      'Una tesis relacionada con artículos recientes te obliga a conocer el estado del área y puede llamar la atención de posibles supervisores. Trabajar sobre un artículo también facilita escribir a sus autores con una duda concreta.',
-  },
-  {
-    titulo: 'Usar inteligencia artificial con criterio',
-    texto:
-      'La IA puede ayudar a buscar bibliografía, programar o revisar cálculos y argumentos. Decide tú qué pregunta importa y qué quieres comunicar, verifica cada paso antes de continuar —los errores se acumulan— y no le delegues la generación de un proyecto o de un artículo completo.',
-  },
-];
-
-export const oportunidades = [
-  {
-    nombre: 'USEQIP',
-    nombreCompleto: 'Undergraduate School on Experimental Quantum Information Processing',
-    idiomaNombre: 'en',
-    organiza: 'Institute for Quantum Computing, Universidad de Waterloo (Canadá)',
-    url: 'https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip',
-    descripcion:
-      'Escuela de dos semanas con clases y prácticas de laboratorio sobre procesamiento experimental de información cuántica, sin costo para los estudiantes y con becas de viaje. Quienes postulan pueden solicitar además una estancia de investigación pagada en el IQC entre mayo y agosto.',
-    estado: 'Edición 2027: del 31 de mayo al 11 de junio. Plazo de solicitud: 3 de enero de 2027.',
-    cierre: '2027-01-03',
-    estadoCerrado: 'El plazo de la edición 2027 cerró el 3 de enero de 2027. Consulta la página para la próxima edición.',
-    fuente: 'https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip',
-    revisado: '2026-11-01',
-  },
-  {
-    nombre: 'PSI Start',
-    nombreCompleto: 'Escuela de verano y PSI Start Research Internship',
-    organiza: 'Perimeter Institute for Theoretical Physics (Waterloo, Canadá)',
-    url: 'https://perimeterinstitute.ca/undergraduate-summer-programs',
-    descripcion:
-      'Escuela de verano de dos semanas en física teórica, sin costo y con viaje, alojamiento y comidas cubiertos. Algunos participantes realizan además una pasantía de investigación pagada de hasta 15 semanas. Para 2027 se pide conocer mecánica clásica y cuántica y planear un posgrado en física que comience en 2028 o después.',
-    estado: 'Escuela 2027: del 14 al 25 de junio. Según la página oficial, las solicitudes abrirán a finales de 2026.',
-    fuente: 'https://perimeterinstitute.ca/undergraduate-summer-programs',
-    revisado: '2026-11-01',
-  },
-  {
-    nombre: 'Journeys into Theoretical Physics',
-    organiza: 'Perimeter Institute e ICTP-SAIFR/IFT-UNESP (São Paulo, Brasil)',
-    url: 'https://journeys.ictp-saifr.org/',
-    descripcion:
-      'Escuela de una semana para estudiantes de Latinoamérica en el último año de la licenciatura, organizada por el Perimeter Institute y el Instituto Sudamericano de Investigación Fundamental del ICTP (ICTP-SAIFR) en el Instituto de Física Teórica de la Universidade Estadual Paulista (IFT-UNESP).',
-    estado: 'La edición más reciente fue del 6 al 12 de julio de 2026. Consulta la página para la próxima convocatoria.',
-    fuente: 'https://journeys.ictp-saifr.org/',
-    revisado: '2026-11-01',
-  },
-  {
-    nombre: 'Qiskit Global Summer School',
-    organiza: 'IBM Quantum',
-    url: 'https://www.ibm.com/quantum/blog/qiskit-summer-school-2026',
-    descripcion:
-      'Escuela de verano gratuita y en línea centrada en la computación cuántica, con clases y laboratorios para aprender a usar Qiskit y ejecutar circuitos en computadoras cuánticas de IBM.',
-    estado: 'La edición de 2026 se celebró en julio y sus inscripciones están cerradas. Consulta el blog de IBM Quantum para la próxima.',
-    fuente: 'https://www.ibm.com/quantum/blog/qiskit-summer-school-2026',
-    revisado: '2026-11-01',
-  },
-  {
-    nombre: 'Outsourcing Math Research',
-    organiza: 'Iniciativa voluntaria coordinada por Roberto Hernández Palomares (Universidad de Waterloo)',
-    url: 'https://sites.google.com/view/outsourcingmathresearch/home',
-    descripcion:
-      'Mentoría, seminarios e investigación colaborativa en matemática para estudiantes con recursos académicos limitados, en español y en inglés. Muestra cómo la mentoría a distancia puede impulsar la investigación matemática en Latinoamérica.',
-  },
-  {
-    nombre: 'Escuela de matemáticas cuánticas 2027',
-    organiza: 'Outsourcing Math Research y la Universidad del Sarre (Alemania)',
-    url: 'https://sites.google.com/view/escuelacuantica2027/inicio',
-    descripcion:
-      'Tres etapas: un curso virtual en español de introducción a la información cuántica (enero a abril de 2027), proyectos en grupos pequeños con mentores (mayo y junio, en línea) y un taller presencial en Saarbrücken (26 al 30 de julio de 2027) para participantes seleccionados.',
-    estado: 'Registro abierto hasta el 8 de noviembre de 2026.',
-    cierre: '2026-11-08',
-    estadoCerrado: 'El registro cerró el 8 de noviembre de 2026.',
-    fuente: 'https://sites.google.com/view/escuelacuantica2027/inicio',
-    revisado: '2026-11-01',
-  },
-];
-
-// Consejos para buscar posgrado y escribir a supervisores.
-export const consejosPosgrado = [
-  {
-    titulo: 'Escribir a posibles supervisores',
-    texto:
-      'Hay tres motivos habituales para escribir: una duda concreta sobre un artículo, una plaza de posgrado o una pasantía. Preséntate, explica en pocas líneas tu trabajo y tu interés, y formula una petición concreta. Si no hay respuesta, no lo tomes como algo personal: escribe a otras personas y aprovecha seminarios virtuales y comunidades académicas.',
-  },
-  {
-    titulo: 'Financiación de un posgrado',
-    texto:
-      'Para una maestría o un doctorado de investigación no siempre hace falta una beca externa: algunas plazas tienen financiación del grupo o del programa. Depende de cada supervisor y de cada programa, así que conviene escribir antes de solicitar la admisión y confirmarlo en cada caso.',
+    id: 'retorno',
+    indice: 'Volver a Panamá',
+    titulo: 'Volver a investigar en Panamá',
+    entrada: 'Contactos y convocatorias para colaborar con grupos del país durante el posgrado y después de regresar.',
+    recursos: [
+      {
+        nombre: 'Red de Científicos de Panamá en el Exterior',
+        url: 'https://panaciencia.senacyt.gob.pa/',
+        descripcion: 'La SENACYT invita a investigadores panameños que trabajan en el extranjero a registrar su especialidad e indicar cómo les gustaría colaborar con el país.',
+        enlaces: [
+          { texto: 'Líneas de investigación de la UP y la UTP', ruta: 'vision/#contexto' },
+        ],
+      },
+      {
+        nombre: 'Inserción profesional para panameños con doctorado',
+        url: 'https://www.senacyt.gob.pa/convocatoria-publica-para-la-insercion-de-profesionales-2026-ronda-ii/',
+        descripcion: 'Esta ronda reúne ofertas para quienes recibieron una beca de la SENACYT o se doctoraron en una de las primeras 200 universidades de la clasificación QS. La SENACYT recibe solicitudes hasta las 3 p. m., hora de Panamá, del día de cierre.',
+        cierre: '2027-02-17',
+      },
+    ],
+    acciones: [
+      { texto: 'Conversar sobre mi regreso', ruta: 'contacto/?motivo=retorno' },
+      { texto: 'Colaborar desde el posgrado', ruta: 'contacto/?motivo=posgrado' },
+    ],
   },
 ];

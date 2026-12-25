@@ -1,4 +1,4 @@
-# Quantum Panama
+# Red Panameña de Física y Matemática
 
 Sitio de la iniciativa de Danesh Morales Hashemi y Marc Urcia para fortalecer la investigación teórica en física y matemática en Panamá. Es un sitio estático: no tiene servidor, cuentas, bases de datos, analítica ni servicios externos (el video de YouTube solo se carga si alguien pulsa «Reproducir»).
 
@@ -25,15 +25,18 @@ npm run publicar   # genera ../quantum-panama/ (la versión que se publica) y la
 
 ## Dónde se edita cada cosa
 
-Todo el texto está en `src/contenido/`. Las plantillas (`src/plantillas/`) solo contienen el marcado y no hace falta tocarlas para cambiar contenido. Los textos admiten HTML sencillo (`<em>`, `<strong>`, `<a>`). Después de editar, `npm run dev` muestra el cambio y `npm run check` confirma que no se rompió nada.
+Los textos generales están en `src/contenido/`. En Recursos, el ejemplo del reloj reúne el modelo, la gráfica y su explicación en `src/plantillas/resonancia.mjs`. Los textos admiten HTML sencillo (`<em>`, `<strong>`, `<a>`). Después de editar, `npm run dev` muestra el cambio y `npm run check` confirma que no se rompió nada.
 
 | Qué | Archivo |
 | --- | --- |
 | Nombre, descriptor, dominio, WhatsApp, menú | `src/contenido/sitio.mjs` |
 | Perfiles, correos y fotos | `src/contenido/personas.mjs` |
 | Los 14 temas (catálogo, fichas, filtros y contacto) | `src/contenido/temas.mjs` |
+| Propuesta, fuentes panameñas y referencias de América Latina | `src/contenido/vision.mjs` |
+| Atractor de la portada | `src/estatico/js/lorenz.js` (modelo), `src/estatico/js/atractor.js` (animación) y `src/plantillas/atractor.mjs` (textos y SVG sin JavaScript) |
+| Propuesta para las universidades | `src/estatico/materiales/propuesta-red-panamena.pdf` |
 | Bibliografía | `src/contenido/referencias.mjs` |
-| Recursos, oportunidades y consejos | `src/contenido/recursos.mjs` |
+| Recursos nacionales, lecturas y oportunidades | `src/contenido/recursos.mjs` |
 | Charla, capítulos y materiales | `src/contenido/charla.mjs` |
 | Preguntas frecuentes | `src/contenido/preguntas.mjs` |
 | Textos de portada, visión, equipo, mentoría y contacto | `src/contenido/inicio.mjs`, `vision.mjs`, `equipo.mjs`, `mentoria.mjs`, `contacto.mjs` |
@@ -41,12 +44,14 @@ Todo el texto está en `src/contenido/`. Las plantillas (`src/plantillas/`) solo
 
 Notas útiles:
 
-- **Nombre y descriptor.** Cambiarlos en `sitio.mjs` los cambia en cabecera, pie, títulos de página y asunto de los correos.
+- **Nombre y descriptor.** Las dos líneas de `marca` en `sitio.mjs` forman el nombre, que aparece en la cabecera, el pie, los títulos y los asuntos de los correos. El descriptor se usa en el título de portada.
+- **Contacto.** Los enlaces con `?motivo=docente` y `?motivo=institucion` seleccionan una sugerencia de mensaje editable. Los textos están en `contacto.mjs`. El sitio no envía ni guarda mensajes.
+- **Atractor de Lorenz.** La portada integra el sistema de Lorenz con el método de Runge-Kutta de cuarto orden y proyecta su trayectoria en un lienzo. El nombre de la figura abre su explicación. Con movimiento reducido la animación comienza en pausa. El generador crea `img/atractor.svg` para mostrar la primera lámina aun sin JavaScript.
 - **Fotos.** Copia la imagen (cuadrada, mínimo 400 × 400 px) en `src/estatico/img/personas/` y pon su ruta en `foto` dentro de `personas.mjs`, por ejemplo `foto: 'img/personas/danesh.jpg'`. Sin foto se muestra un monograma con las iniciales.
 - **Temas.** Cada tema tiene un `slug` que forma su URL (`/temas/<slug>/`); no lo cambies una vez publicado. Las etiquetas de los filtros se definen al principio de `temas.mjs`. La compilación avisa si falta un campo o si una referencia no existe.
-- **Oportunidades con fecha.** Indica `fuente` y `revisado`. Si añades `cierre` (AAAA-MM-DD), el sitio muestra `estadoCerrado` cuando la fecha pasa.
+- **Oportunidades con fecha.** Indica `url` y actualiza `revisionOportunidades` al verificarlas. Si añades `cierre` (AAAA-MM-DD), el sitio marca la convocatoria como cerrada cuando la fecha pasa.
 - **WhatsApp.** Pega la invitación en `whatsapp` dentro de `sitio.mjs`; mientras esté vacío no aparece ningún botón.
-- **Materiales.** Los PDF están en `src/estatico/materiales/` y se listan en `charla.mjs`. Si falta un archivo, su enlace no se muestra.
+- **Materiales.** Los PDF están en `src/estatico/materiales/`. La charla lista sus descargas en `charla.mjs` y la propuesta se enlaza desde la portada y la iniciativa. Si falta un archivo, su enlace no se muestra.
 - **Documentos de origen.** `referencias/` guarda los documentos con los que se redactó el contenido.
 
 ## Publicar un cambio
@@ -58,7 +63,7 @@ cd _quantum-panama
 npm run publicar                      # regenera ../quantum-panama/ y comprueba los enlaces
 cd ..
 git add _quantum-panama quantum-panama
-git commit -m "Quantum Panama: describe el cambio"
+git commit -m "Red Panameña de Física y Matemática: describe el cambio"
 git push
 ```
 

@@ -50,6 +50,6 @@ http.createServer(async (req, res) => {
     const cuerpo = await readFile(path.join(DIST, '404.html')).catch(() => 'No encontrado');
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(cuerpo);
   }
-}).listen(PUERTO, () => {
+}).listen(PUERTO, '127.0.0.1', () => {
   console.log(`\nSitio disponible en http://localhost:${PUERTO}/  (Ctrl+C para detener)\n`);
 });

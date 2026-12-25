@@ -1,6 +1,6 @@
 // Temas posibles de tesis. Fuente: «Temas_tesis_cuantica_Panama» (referencias/).
 // Esta es la única fuente de datos de los temas: el catálogo, los filtros,
-// las fichas, la portada y el formulario de contacto se generan desde aquí.
+// las fichas y el formulario de contacto se generan desde aquí.
 //
 // Campos de cada tema:
 //   slug          identificador en la URL: /temas/<slug>/ (no cambiarlo una vez publicado)
@@ -74,7 +74,7 @@ export const temas = [
     perfil: 'Estudiantes de Matemática con álgebra lineal y algo de álgebra abstracta.',
     intereses: ['pura', 'programacion'],
     tipos: ['teoria', 'simulacion'],
-    entrada: 'El documento lo señala como buena entrada para estudiantes de Matemática. El curso de IBM sobre corrección de errores es un punto de partida.',
+    entrada: 'Puedes comenzar con el curso de IBM sobre corrección de errores.',
     referencias: ['css', 'ibmqec'],
   },
   {
@@ -184,7 +184,7 @@ export const temas = [
     intereses: ['aplicada', 'fisica', 'programacion'],
     tipos: ['simulacion', 'datos', 'ibm'],
     ibm: notaIBM,
-    entrada: 'El documento lo señala como una entrada accesible.',
+    entrada: 'Puedes simular la lectura de dos qubits con Python antes de trabajar con mediciones reales.',
     referencias: ['readout'],
   },
   {
@@ -363,8 +363,5 @@ export const temas = [
   },
 ];
 
-// Temas destacados en la portada (por slug).
-export const destacados = ['codigos-css', 'errores-lectura', 'codigo-repeticion-ibm', 'medida-haar'];
-
-// El número de cada tema es su posición en la lista (1 a 14).
+// El número de cada tema es su posición en la lista.
 temas.forEach((tema, i) => { tema.numero = i + 1; });

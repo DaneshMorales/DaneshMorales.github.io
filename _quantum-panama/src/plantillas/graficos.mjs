@@ -174,16 +174,3 @@ export function monograma(iniciales) {
     + `<text class="m-letras" x="60" y="72" text-anchor="middle">${iniciales}</text>`
     + `</svg>`;
 }
-
-// Marca: una compuerta CNOT. Dos hilos de qubit; el control (punto) está en
-// el superior y el objetivo (⊕) en el inferior. El hilo inferior forma la barra
-// horizontal del ⊕ y la línea de control, la vertical.
-export function marca() {
-  return `<svg class="marca__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false">`
-    + `<rect width="32" height="32" rx="7" class="mi-fondo"/>`
-    + `<path class="mi-hilo" d="M0 9.5H32M0 20.25H32"/>`
-    + `<path class="mi-trazo" d="M16 9.5V25.5M10.75 20.25H21.25"/>`
-    + `<circle class="mi-objetivo" cx="16" cy="20.25" r="5.25"/>`
-    + `<circle class="mi-control" cx="16" cy="9.5" r="2.5"/>`
-    + `</svg>`;
-}

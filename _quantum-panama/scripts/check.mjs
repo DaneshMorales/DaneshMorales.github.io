@@ -52,7 +52,9 @@ for (const archivo of paginas) {
   if (/<button\b(?![^>]*type=)/.test(html)) errores.push(`${rel}: <button> sin type`);
 
   // Enlaces y recursos
-  const refs = [...atributos(html, 'href'), ...atributos(html, 'src')];
+  const variantes = atributos(html, 'srcset').flatMap((lista) =>
+    lista.split(',').map((s) => s.trim().split(/\s+/)[0]));
+  const refs = [...atributos(html, 'href'), ...atributos(html, 'src'), ...variantes];
   for (const ref of refs) {
     if (/^(mailto:|tel:|data:)/.test(ref)) continue;
     if (/^https?:\/\//.test(ref)) { if (!urlsExternas.has(ref)) urlsExternas.set(ref, rel); continue; }

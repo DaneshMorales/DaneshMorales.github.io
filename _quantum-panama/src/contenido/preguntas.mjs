@@ -1,64 +1,69 @@
-// Preguntas frecuentes. `id` se usa como ancla: /preguntas/#<id>
-// Las respuestas admiten HTML sencillo. Para enlazar a otra página del sitio
-// usa {{raiz}}, que se sustituye por la ruta correcta: {{raiz}}temas/
-
+// Los identificadores son enlaces permanentes en /preguntas/#<id>.
 export const preguntas = [
   {
-    id: 'cuantica',
-    pregunta: '¿Necesito saber cuántica?',
-    respuesta: [
-      'No para empezar. En muchas líneas basta con álgebra lineal para trabajar con qubits y sistemas de dimensión finita. La mecánica cuántica y otras herramientas, como la teoría de grupos, se aprenden según lo que pida cada proyecto.',
-      'La preparación sí depende del tema: algunos, como el de la <a href="{{raiz}}temas/medida-haar/">medida de Haar</a>, casi no requieren formación cuántica; otros, como el de <a href="{{raiz}}temas/desacoplamiento-dinamico/">desacoplamiento dinámico</a>, piden mecánica cuántica desde el principio.',
-    ],
+    id: 'colegio',
+    indice: 'Colegio',
+    pregunta: '¿Puedo pedir orientación desde el colegio?',
+    respuesta: 'Sí. <a href="{{raiz}}contacto/?motivo=colegio">Indica qué tema te interesa</a> y qué has estudiado en clase para que podamos sugerirte una lectura adecuada.',
+  },
+  {
+    id: 'docente-colegio',
+    indice: 'Docentes de colegio',
+    pregunta: '¿Pueden orientar a docentes de colegio?',
+    respuesta: 'Sí. Podemos ayudarte a elegir un texto de física o matemática y a plantear una pregunta para tus estudiantes. <a href="{{raiz}}contacto/?motivo=docente-colegio">Escríbenos con el grado y el tema de la clase</a>.',
   },
   {
     id: 'centro-regional',
-    pregunta: '¿Puedo participar desde un centro regional?',
-    respuesta: [
-      'Sí. La investigación teórica requiere pocos recursos materiales y la orientación puede ser a distancia. Si el proyecto se convierte en tesis, se coordinaría con un docente de tu centro o de tu universidad.',
-    ],
+    indice: 'Centros regionales',
+    pregunta: '¿Puedo consultar desde un centro regional?',
+    respuesta: 'Sí, la orientación puede ser a distancia. Si preparas una tesis, consulta con tu escuela quién podría asesorarte en tu centro.',
   },
   {
     id: 'otro-tema',
-    pregunta: '¿Puedo proponer otro tema?',
-    respuesta: [
-      'Sí. Los temas del catálogo son puntos de partida. Si te interesa otra pregunta, cuéntanos: veremos si podemos orientarte o si conviene buscar a alguien con más experiencia en esa área. Nuestra orientación directa se concentra hoy en información cuántica, caracterización del ruido y corrección de errores.',
-    ],
-  },
-  {
-    id: 'programar',
-    pregunta: '¿Necesito programar?',
-    respuesta: [
-      'Depende del tema. Algunos son sobre todo teóricos —desarrollo matemático y demostraciones— y otros se apoyan en simulaciones, normalmente en Python. Si nunca has programado, puedes empezar por un tema más teórico y aprender en el camino. En el <a href="{{raiz}}temas/">catálogo</a> puedes filtrar por tipo de trabajo.',
-    ],
+    indice: 'Otras áreas',
+    pregunta: '¿Puedo proponer un tema fuera de la cuántica?',
+    respuesta: 'Sí. Puedes <a href="{{raiz}}contacto/?tema=otro">proponer una pregunta</a> de física teórica, matemática pura o matemática aplicada. Danesh también puede orientarte en sistemas dinámicos y geometría diferencial.',
   },
   {
     id: 'tesis',
-    pregunta: '¿Puedo hacer mi tesis con ustedes?',
-    respuesta: [
-      'Podemos orientarte y, según el caso, colaborar en tu proyecto. Una tesis requiere un asesor reconocido por tu universidad, así que cualquier coasesoría formal tendría que coordinarse con un docente local y cumplir los requisitos de la institución. Nuestra disponibilidad se conversa caso por caso.',
-    ],
+    indice: 'Asesoría de tesis',
+    pregunta: '¿Pueden asesorar mi tesis?',
+    respuesta: 'Podemos revisar contigo y con tu profesor el alcance de un <a href="{{raiz}}temas/">tema de tesis</a>. La asesoría formal depende de la aprobación de tu universidad y de nuestra disponibilidad.',
+  },
+  {
+    id: 'cuantica',
+    indice: 'Preparación',
+    pregunta: '¿Qué necesito saber para estudiar información cuántica?',
+    respuesta: 'Para empezar con un qubit te conviene repasar vectores, matrices y números complejos. Cada tema de tesis indica qué conocimientos hacen falta.',
+  },
+  {
+    id: 'programar',
+    indice: 'Programación',
+    pregunta: '¿Hace falta programar?',
+    respuesta: 'Para trabajar en una demostración puede bastar con lápiz y papel. Varias de las simulaciones que proponemos se pueden hacer en Python.',
   },
   {
     id: 'computadora-cuantica',
-    pregunta: '¿Puedo ejecutar experimentos en una computadora cuántica?',
-    respuesta: [
-      'Algunos temas contemplan una ejecución pequeña en equipos de IBM a través de la nube. Eso depende del acceso y de las capacidades disponibles en el momento, por lo que todos esos temas pueden completarse también mediante simulación.',
-    ],
+    indice: 'Equipos',
+    pregunta: '¿Necesito acceso a una computadora cuántica?',
+    respuesta: 'Puedes simular circuitos pequeños en una computadora común. Algunos temas incluyen la opción de probarlos en un procesador cuántico si tienes acceso.',
   },
   {
     id: 'posgrado',
-    pregunta: '¿Puede servir para preparar un posgrado?',
-    respuesta: [
-      'Puede ayudar. Un proyecto de investigación te enseña a leer artículos, formular preguntas y comunicar resultados, y te da algo concreto de qué hablar con posibles supervisores. No garantiza una admisión ni una beca: eso depende de cada programa.',
-      'Tampoco hace falta que tu tesis sea del mismo tema que tu futuro posgrado. La de Marc, por ejemplo, trató sobre formas diferenciales en física clásica; se acercó a la cuántica después, mediante cursos y comunidades académicas.',
-    ],
+    indice: 'Posgrado',
+    pregunta: '¿Cómo puedo colaborar si estoy en un posgrado?',
+    respuesta: '<a href="{{raiz}}contacto/?motivo=posgrado">Cuéntanos qué investigas</a> y qué lectura le recomendarías a un estudiante de licenciatura que quiera conocer tu área.',
+  },
+  {
+    id: 'retorno',
+    indice: 'Grupos de investigación',
+    pregunta: '¿Cómo encuentro investigadores de mi área en Panamá?',
+    respuesta: 'Consulta las <a href="{{raiz}}recursos/#explorar">líneas de investigación de la UP y la UTP</a>. Puedes escribir a los autores de trabajos afines al tuyo para conocer sus proyectos actuales.',
   },
   {
     id: 'primer-mensaje',
-    pregunta: '¿Qué incluyo en mi primer mensaje?',
-    respuesta: [
-      'Tu nombre, universidad o centro regional, carrera, materias cursadas e intereses, y el tema que te llamó la atención si ya tienes uno. El <a href="{{raiz}}contacto/">formulario de contacto</a> te ayuda a redactarlo. No envíes documentos de identidad, expedientes, contraseñas ni otros datos sensibles.',
-    ],
+    indice: 'Primer correo',
+    pregunta: '¿Qué incluyo en el primer correo?',
+    respuesta: 'Describe brevemente tu área de estudio o de docencia y el motivo de tu consulta. Si la pregunta se refiere a un artículo, incluye el enlace y la página.',
   },
 ];

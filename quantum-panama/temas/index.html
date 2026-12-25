@@ -1,246 +1,316 @@
 <!doctype html>
-<html lang="es" class="sin-js">
+<html lang="es-PA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Temas posibles de tesis · Quantum Panama</title>
-<meta name="description" content="Catorce temas de tesis de licenciatura en información cuántica, con su pregunta, alcance, preparación útil y bibliografía. Busca y filtra por interés y tipo de trabajo.">
-<meta name="theme-color" content="#f7f3eb">
+<title>Temas de tesis que podemos supervisar · Red Panameña de Computación e Información Cuántica</title>
+<meta name="description" content="Catorce temas de computación cuántica para tesis de licenciatura en Panamá, explicados en pasos sencillos, y algunas ideas de control, geometría diferencial, sistemas dinámicos y matemática pura.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PA">
-<meta property="og:site_name" content="Quantum Panama">
-<meta property="og:title" content="Temas posibles de tesis">
-<meta property="og:description" content="Catorce temas de tesis de licenciatura en información cuántica, con su pregunta, alcance, preparación útil y bibliografía. Busca y filtra por interés y tipo de trabajo.">
+<meta property="og:site_name" content="Red Panameña de Computación e Información Cuántica">
+<meta property="og:title" content="Temas de tesis que podemos supervisar">
+<meta property="og:description" content="Catorce temas de computación cuántica para tesis de licenciatura en Panamá, explicados en pasos sencillos, y algunas ideas de control, geometría diferencial, sistemas dinámicos y matemática pura.">
 <link rel="canonical" href="https://daneshmorales.github.io/quantum-panama/temas/">
 <meta property="og:url" content="https://daneshmorales.github.io/quantum-panama/temas/">
-<meta property="og:image" content="https://daneshmorales.github.io/quantum-panama/img/social.png">
+<meta property="og:image" content="https://daneshmorales.github.io/quantum-panama/img/social.png?v=0485c0685b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Circuito cuántico sobre fondo marfil con el lema «Investigar en física y matemática desde Panamá».">
+<meta property="og:image:alt" content="Mapa de Panamá con el título «Investigación cuántica desde Panamá».">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="preload" href="../fuentes/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fuentes/domitian-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/estilos.css?v=5d340f4841">
-<script>document.documentElement.className='js'</script>
-<script src="../js/sitio.js?v=f0fc0ec150" defer></script>
+<link rel="icon" href="../img/favicon.svg?v=736ecfcb54" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png?v=736ecfcb54" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=736ecfcb54">
+<link rel="preload" href="../fuentes/alegreya-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/alegreya-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/estilos.css?v=fc11d7bd86">
+<script src="../js/sitio.js?v=fd926616c3" defer></script>
+<script type="module" src="../js/aparecer.js?v=fd926616c3"></script>
+<script type="module" src="../js/toro.js?v=fd926616c3"></script>
+<script type="module" src="../js/ruido.js?v=fd926616c3"></script>
+<script type="module" src="../js/esferas.js?v=fd926616c3"></script>
+<script type="module" src="../js/brazo.js?v=fd926616c3"></script>
 </head>
-<body class="">
+<body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-  <div class="envoltura cabecera__fila">
-    <a class="marca" href="../">
-      <svg class="marca__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" class="mi-fondo"/><path class="mi-hilo" d="M0 9.5H32M0 20.25H32"/><path class="mi-trazo" d="M16 9.5V25.5M10.75 20.25H21.25"/><circle class="mi-objetivo" cx="16" cy="20.25" r="5.25"/><circle class="mi-control" cx="16" cy="9.5" r="2.5"/></svg>
-      <span class="marca__texto"><span class="marca__nombre" lang="en">Quantum Panama</span><span class="marca__descriptor">Física, matemática e información cuántica</span></span>
-    </a>
-    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-boton>
-      <span class="menu-boton__icono" aria-hidden="true"></span>Menú
-    </button>
-    <nav id="menu-principal" class="menu" aria-label="Principal">
-      <ul class="menu__lista"><li><a href="../vision/">Visión</a></li><li><a href="../equipo/">Equipo</a></li><li><a href="../mentoria/">Mentoría</a></li><li><a href="../temas/" aria-current="page">Temas</a></li><li><a href="../recursos/">Recursos</a></li><li><a href="../charla/">Charla</a></li><li><a href="../preguntas/">Preguntas</a></li></ul>
-      <a class="boton boton--pequeno menu__contacto" href="../contacto/">Contacto</a>
-    </nav>
-  </div>
+<header class="caja cabecera">
+  <a class="nombre" href="../"><span>Red Panameña de Computación e Información Cuántica</span></a>
+  <nav class="menu" aria-label="Páginas del sitio"><ul><li><a href="../">La propuesta</a></li><li><a href="../temas/" aria-current="page">Temas de tesis</a></li><li><a href="../estudiantes/">Para estudiantes</a></li></ul></nav>
 </header>
 <main id="contenido" tabindex="-1">
+<div class="caja">
+<div class="portada">
+  <h1>Temas de tesis que podemos supervisar</h1>
+  <p class="entrada">Catorce temas de computación cuántica para una tesis de licenciatura y, al final, ideas de otras áreas que podemos apoyar. Ninguno necesita laboratorio: se trabajan con lápiz, papel y una laptop.</p>
+  <ul class="accesos"><li><a href="../materiales/temas-tesis-informacion-cuantica.pdf">Todos los temas en un PDF</a> (114 KB)</li></ul>
+</div>
 
-<header class="cabecera-pagina">
-  <div class="envoltura">
-    
-    <p class="etiqueta">Investigar</p>
-    <h1>Temas posibles de tesis</h1>
-    <p class="entrada">14 puntos de partida en información cuántica, pensados para una tesis de licenciatura. Cada uno parte de una pregunta acotada y se ajusta a tu preparación, tu tiempo y los requisitos de tu universidad.</p>
-    
-  </div>
-</header>
+<section class="seccion" aria-labelledby="trabajamos">
+  <h2 id="trabajamos">Cómo trabajamos</h2>
+  <p>Escoges un tema o traes el tuyo. Te damos lecturas para empezar, nos reunimos por videollamada cada semana o cada dos y revisamos tus borradores. No cobramos.</p>
+<p>El asesor oficial de la tesis es un profesor de tu universidad; si no tienes uno, te ayudamos a buscarlo y a explicarle el tema. Cuántas tesis podemos llevar a la vez depende del semestre, así que escríbenos con tiempo.</p>
+</section>
 
-<section class="seccion seccion--sin-borde">
-  <div class="envoltura catalogo">
-    <div class="catalogo__principal">
-      <form class="filtros" data-filtros hidden role="search" aria-label="Buscar y filtrar temas">
-        <div class="filtros__busqueda">
-          <label for="buscar-temas">Buscar en los temas</label>
-          <input id="buscar-temas" type="search" name="q" placeholder="Por ejemplo: Haar, lectura, topología" autocomplete="off" spellcheck="false">
-        </div>
-        <fieldset class="filtros__grupo">
-          <legend>Encaja con</legend>
-          <div class="filtros__opciones"><label class="filtro"><input type="checkbox" name="interes" value="pura"><span>Matemática pura</span></label><label class="filtro"><input type="checkbox" name="interes" value="aplicada"><span>Matemática aplicada</span></label><label class="filtro"><input type="checkbox" name="interes" value="fisica"><span>Física</span></label><label class="filtro"><input type="checkbox" name="interes" value="programacion"><span>Programación</span></label></div>
-        </fieldset>
-        <fieldset class="filtros__grupo">
-          <legend>Tipo de trabajo</legend>
-          <div class="filtros__opciones"><label class="filtro"><input type="checkbox" name="tipo" value="teoria"><span>Teoría</span></label><label class="filtro"><input type="checkbox" name="tipo" value="simulacion"><span>Simulación y cómputo</span></label><label class="filtro"><input type="checkbox" name="tipo" value="datos"><span>Análisis de datos</span></label><label class="filtro"><input type="checkbox" name="tipo" value="ibm"><span>Posible ejecución en IBM</span></label></div>
-        </fieldset>
-        <div class="filtros__estado">
-          <p data-conteo role="status">Se muestran los 14 temas.</p>
-          <button class="boton-texto" type="button" data-limpiar hidden>Limpiar filtros</button>
-        </div>
-      </form>
-
-      <ol class="lista-temas" data-catalogo>
-        <li class="fila-tema" data-tema data-intereses="pura programacion" data-tipos="teoria simulacion" data-texto="de codigos clasicos a codigos cuanticos: construccion css ¿como se transforma un codigo corrector clasico en uno que protege informacion cuantica? muchos codigos cuanticos se construyen a partir de dos codigos clasicos. este tema recorre esa construccion, llamada css (calderbank–shor–steane), con el codigo de steane como ejemplo central. algebra lineal algo de algebra abstracta codigos lineales binarios y matrices de chequeo formalismo de estabilizadores construccion css y codigo de steane matematica pura programacion teoria simulacion y computo">
-  <span class="fila-tema__numero" aria-hidden="true">01</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/codigos-css/"><span class="visualmente-oculto">Tema 1: </span>De códigos clásicos a códigos cuánticos: construcción CSS</a></h2>
-    <p class="fila-tema__pregunta">¿Cómo se transforma un código corrector clásico en uno que protege información cuántica?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática pura</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Teoría</li><li class="chip chip--tipo">Simulación y cómputo</li></ul>
-    <p class="fila-tema__nota">Buena entrada</p>
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="aplicada fisica programacion" data-tipos="teoria simulacion" data-texto="decodificacion adaptada al ruido ¿cuanto ayuda conocer las probabilidades de los errores para elegir una recuperacion? tras detectar un error, un decodificador debe decidir como corregirlo. este tema compara una regla sencilla con otra que aprovecha lo que se sabe del ruido. probabilidad algebra lineal programacion formalismo de estabilizadores decodificacion de peso minimo y de maxima probabilidad modelos de ruido de pauli con sesgo matematica aplicada fisica programacion teoria simulacion y computo">
-  <span class="fila-tema__numero" aria-hidden="true">02</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/decodificacion-adaptada/"><span class="visualmente-oculto">Tema 2: </span>Decodificación adaptada al ruido</a></h2>
-    <p class="fila-tema__pregunta">¿Cuánto ayuda conocer las probabilidades de los errores para elegir una recuperación?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática aplicada</li><li class="chip chip--interes">Física</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Teoría</li><li class="chip chip--tipo">Simulación y cómputo</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="pura programacion" data-tipos="teoria simulacion" data-texto="topologia y proteccion de informacion: el codigo torico ¿como se relacionan los ciclos de una superficie con los errores logicos de un codigo cuantico? en el codigo torico los qubits viven en las aristas de una red dibujada sobre un toro, y los errores logicos son cadenas que dan la vuelta completa a la superficie. algebra lineal interes en topologia y teoria de grafos homologia elemental formalismo de estabilizadores visualizacion de cadenas de errores matematica pura programacion teoria simulacion y computo">
-  <span class="fila-tema__numero" aria-hidden="true">03</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/codigo-torico/"><span class="visualmente-oculto">Tema 3: </span>Topología y protección de información: el código tórico</a></h2>
-    <p class="fila-tema__pregunta">¿Cómo se relacionan los ciclos de una superficie con los errores lógicos de un código cuántico?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática pura</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Teoría</li><li class="chip chip--tipo">Simulación y cómputo</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="aplicada fisica" data-tipos="simulacion datos ibm" data-texto="tomografia de un qubit y modelos de ruido ¿cuando basta un modelo de errores de pauli para describir un proceso cuantico? la tomografia reconstruye un proceso cuantico a partir de mediciones. este tema compara un modelo sencillo del ruido con uno general y mide cuanto se pierde al simplificar. algebra lineal estadistica metodos numericos canales cuanticos y tomografia de procesos ajustes con restricciones fisicas (optimizacion convexa) validacion con datos reservados matematica aplicada fisica simulacion y computo analisis de datos posible ejecucion en ibm">
-  <span class="fila-tema__numero" aria-hidden="true">04</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/tomografia-qubit/"><span class="visualmente-oculto">Tema 4: </span>Tomografía de un qubit y modelos de ruido</a></h2>
-    <p class="fila-tema__pregunta">¿Cuándo basta un modelo de errores de Pauli para describir un proceso cuántico?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática aplicada</li><li class="chip chip--interes">Física</li><li class="chip chip--tipo">Simulación y cómputo</li><li class="chip chip--tipo">Análisis de datos</li><li class="chip chip--tipo chip--ibm">Posible ejecución en IBM</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="fisica programacion" data-tipos="simulacion datos" data-texto="benchmarking y prediccion del rendimiento ¿pueden dos modelos con infidelidad media similar producir resultados distintos en un circuito? el benchmarking resume el ruido de un dispositivo en un numero promedio. este tema examina cuando ese numero basta para anticipar el rendimiento de un circuito concreto. estadistica metodos numericos mecanica cuantica basica randomized benchmarking errores coherentes frente a errores estocasticos ajuste de decaimientos e incertidumbre fisica programacion simulacion y computo analisis de datos">
-  <span class="fila-tema__numero" aria-hidden="true">05</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/benchmarking-rendimiento/"><span class="visualmente-oculto">Tema 5: </span>Benchmarking y predicción del rendimiento</a></h2>
-    <p class="fila-tema__pregunta">¿Pueden dos modelos con infidelidad media similar producir resultados distintos en un circuito?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Física</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Simulación y cómputo</li><li class="chip chip--tipo">Análisis de datos</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="aplicada fisica programacion" data-tipos="simulacion datos ibm" data-texto="errores de lectura correlacionados y mitigacion ¿cuando es insuficiente calibrar la lectura de cada qubit por separado? al medir varios qubits a la vez, los errores de lectura pueden estar correlacionados. este tema compara modelos para corregirlos segun su precision y su costo experimental. probabilidad algebra lineal python matrices de confusion y mitigacion de lectura estimacion con un numero finito de mediciones diseno de experimentos de calibracion matematica aplicada fisica programacion simulacion y computo analisis de datos posible ejecucion en ibm">
-  <span class="fila-tema__numero" aria-hidden="true">06</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/errores-lectura/"><span class="visualmente-oculto">Tema 6: </span>Errores de lectura correlacionados y mitigación</a></h2>
-    <p class="fila-tema__pregunta">¿Cuándo es insuficiente calibrar la lectura de cada qubit por separado?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática aplicada</li><li class="chip chip--interes">Física</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Simulación y cómputo</li><li class="chip chip--tipo">Análisis de datos</li><li class="chip chip--tipo chip--ibm">Posible ejecución en IBM</li></ul>
-    <p class="fila-tema__nota">Buena entrada</p>
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="aplicada fisica programacion" data-tipos="simulacion ibm" data-texto="codigo de repeticion en ibm: frecuencia de recuperacion ¿cuando compensa corregir con mayor frecuencia el ruido anadido por la recuperacion? corregir errores tambien introduce errores. con el codigo de repeticion, el mas sencillo, este tema busca el punto en que corregir mas a menudo deja de ayudar. programacion algebra lineal fundamentos de circuitos cuanticos medicion de sindromes y circuitos dinamicos ejecucion remota en procesadores de ibm diferencia entre proteger bits clasicos y proteger coherencia matematica aplicada fisica programacion simulacion y computo posible ejecucion en ibm">
-  <span class="fila-tema__numero" aria-hidden="true">07</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/codigo-repeticion-ibm/"><span class="visualmente-oculto">Tema 7: </span>Código de repetición en IBM: frecuencia de recuperación</a></h2>
-    <p class="fila-tema__pregunta">¿Cuándo compensa corregir con mayor frecuencia el ruido añadido por la recuperación?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática aplicada</li><li class="chip chip--interes">Física</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Simulación y cómputo</li><li class="chip chip--tipo chip--ibm">Posible ejecución en IBM</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="aplicada fisica programacion" data-tipos="teoria simulacion" data-texto="compilacion aleatorizada y acumulacion del error ¿como cambia la acumulacion del error al aleatorizar la implementacion de un circuito? los errores coherentes pueden sumarse de forma constructiva a lo largo de un circuito. la compilacion aleatorizada los convierte en ruido estocastico, mas predecible; este tema mide cuanto ayuda y cuanto cuesta. algebra lineal probabilidad nociones de grupos aleatorizacion de pauli y adaptacion del ruido errores coherentes frente a errores estocasticos variabilidad con un numero finito de muestras matematica aplicada fisica programacion teoria simulacion y computo">
-  <span class="fila-tema__numero" aria-hidden="true">08</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/compilacion-aleatorizada/"><span class="visualmente-oculto">Tema 8: </span>Compilación aleatorizada y acumulación del error</a></h2>
-    <p class="fila-tema__pregunta">¿Cómo cambia la acumulación del error al aleatorizar la implementación de un circuito?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática aplicada</li><li class="chip chip--interes">Física</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Teoría</li><li class="chip chip--tipo">Simulación y cómputo</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="aplicada fisica programacion" data-tipos="teoria simulacion" data-texto="memoria del entorno y eficacia de qec ¿como cambia la recuperacion cuando el entorno conserva informacion entre dos intervalos? los modelos habituales de correccion cuantica de errores (qec, por sus siglas en ingles) suponen que el ruido no recuerda el pasado. este tema estudia que ocurre cuando el entorno si guarda memoria. mecanica cuantica algebra lineal solida programacion cientifica sistemas cuanticos abiertos y ruido con memoria (no markoviano) fidelidad logica y estadistica de sindromes matematica aplicada fisica programacion teoria simulacion y computo">
-  <span class="fila-tema__numero" aria-hidden="true">09</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/memoria-entorno-qec/"><span class="visualmente-oculto">Tema 9: </span>Memoria del entorno y eficacia de QEC</a></h2>
-    <p class="fila-tema__pregunta">¿Cómo cambia la recuperación cuando el entorno conserva información entre dos intervalos?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática aplicada</li><li class="chip chip--interes">Física</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Teoría</li><li class="chip chip--tipo">Simulación y cómputo</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="aplicada fisica programacion" data-tipos="simulacion ibm" data-texto="desacoplamiento dinamico durante tiempos de espera ¿cuando ayudan las secuencias de control a preservar la coherencia de un qubit? mientras un qubit espera, se le puede aplicar una secuencia de pulsos que cancela parte del ruido. este tema delimita cuando esas secuencias ayudan y cuando perjudican. mecanica cuantica ecuaciones diferenciales programacion desacoplamiento dinamico: eco y xy4 modelos de desfase y ruido correlacionado en el tiempo efecto de pulsos de control imperfectos matematica aplicada fisica programacion simulacion y computo posible ejecucion en ibm">
-  <span class="fila-tema__numero" aria-hidden="true">10</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/desacoplamiento-dinamico/"><span class="visualmente-oculto">Tema 10: </span>Desacoplamiento dinámico durante tiempos de espera</a></h2>
-    <p class="fila-tema__pregunta">¿Cuándo ayudan las secuencias de control a preservar la coherencia de un qubit?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática aplicada</li><li class="chip chip--interes">Física</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Simulación y cómputo</li><li class="chip chip--tipo chip--ibm">Posible ejecución en IBM</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="pura programacion" data-tipos="teoria simulacion" data-texto="medida de haar y operaciones cuanticas aleatorias ¿que significa elegir uniformemente una operacion cuantica y como se genera esa distribucion? muchas tecnicas de caracterizacion usan operaciones cuanticas «al azar». este tema define con precision que significa eso y muestra un error comun al generarlas. algebra lineal probabilidad interes en teoria de la medida y grupos medida de haar en grupos unitarios factorizacion qr y muestreo de matrices aleatorias pruebas numericas de invariancia matematica pura programacion teoria simulacion y computo">
-  <span class="fila-tema__numero" aria-hidden="true">11</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/medida-haar/"><span class="visualmente-oculto">Tema 11: </span>Medida de Haar y operaciones cuánticas aleatorias</a></h2>
-    <p class="fila-tema__pregunta">¿Qué significa elegir uniformemente una operación cuántica y cómo se genera esa distribución?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática pura</li><li class="chip chip--interes">Programación</li><li class="chip chip--tipo">Teoría</li><li class="chip chip--tipo">Simulación y cómputo</li></ul>
-    <p class="fila-tema__nota">Buena entrada</p>
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="pura aplicada" data-tipos="teoria simulacion" data-texto="disenos unitarios y estimacion de fidelidad ¿que promedios de haar puede reproducir un conjunto finito de operaciones? promediar sobre todas las operaciones cuanticas posibles es costoso. un diseno unitario es un conjunto finito que reproduce ciertos promedios de forma exacta, y sirve para estimar la fidelidad de un proceso. algebra lineal probabilidad algo de algebra abstracta disenos unitarios y momentos grupos de pauli y de clifford fidelidad promedio de un canal matematica pura matematica aplicada teoria simulacion y computo">
-  <span class="fila-tema__numero" aria-hidden="true">12</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/disenos-unitarios/"><span class="visualmente-oculto">Tema 12: </span>Diseños unitarios y estimación de fidelidad</a></h2>
-    <p class="fila-tema__pregunta">¿Qué promedios de Haar puede reproducir un conjunto finito de operaciones?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática pura</li><li class="chip chip--interes">Matemática aplicada</li><li class="chip chip--tipo">Teoría</li><li class="chip chip--tipo">Simulación y cómputo</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="pura fisica" data-tipos="teoria simulacion" data-texto="simetrias y subespacios libres de decoherencia ¿como protege una simetria la informacion y que ocurre cuando se rompe ligeramente? si dos qubits sufren exactamente el mismo desfase, hay un subespacio de estados que no lo nota. este tema demuestra esa proteccion y mide cuanto resiste cuando la simetria no es perfecta. algebra lineal mecanica cuantica basica subespacios libres de decoherencia simetrias y subespacios invariantes sistemas cuanticos abiertos matematica pura fisica teoria simulacion y computo">
-  <span class="fila-tema__numero" aria-hidden="true">13</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/subespacios-libres-decoherencia/"><span class="visualmente-oculto">Tema 13: </span>Simetrías y subespacios libres de decoherencia</a></h2>
-    <p class="fila-tema__pregunta">¿Cómo protege una simetría la información y qué ocurre cuando se rompe ligeramente?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática pura</li><li class="chip chip--interes">Física</li><li class="chip chip--tipo">Teoría</li><li class="chip chip--tipo">Simulación y cómputo</li></ul>
-    
-  </div>
-</li><li class="fila-tema" data-tema data-intereses="pura fisica" data-tipos="teoria simulacion" data-texto="estados aleatorios y entrelazamiento bipartito ¿como depende el entrelazamiento tipico de un estado puro aleatorio de las dimensiones de sus subsistemas? un estado cuantico elegido al azar suele estar entrelazado, y casi al maximo cuando sus partes son grandes. este tema calcula cuanto, en promedio, segun las dimensiones, y lo contrasta con simulaciones. algebra lineal probabilidad descomposicion de schmidt y pureza estados aleatorios de haar entropia de von neumann (extension) matematica pura fisica teoria simulacion y computo">
-  <span class="fila-tema__numero" aria-hidden="true">14</span>
-  <div class="fila-tema__cuerpo">
-    <h2 class="fila-tema__titulo"><a href="../temas/estados-aleatorios-entrelazamiento/"><span class="visualmente-oculto">Tema 14: </span>Estados aleatorios y entrelazamiento bipartito</a></h2>
-    <p class="fila-tema__pregunta">¿Cómo depende el entrelazamiento típico de un estado puro aleatorio de las dimensiones de sus subsistemas?</p>
-    <ul class="chips chips--compactas" aria-label="Etiquetas"><li class="chip chip--interes">Matemática pura</li><li class="chip chip--interes">Física</li><li class="chip chip--tipo">Teoría</li><li class="chip chip--tipo">Simulación y cómputo</li></ul>
-    
-  </div>
-</li>
-      </ol>
-
-      <div class="sin-resultados" data-sin-resultados hidden>
-        <p class="destacado">Ningún tema coincide con la búsqueda y los filtros elegidos.</p>
-        <p><button class="boton boton--secundario" type="button" data-limpiar>Limpiar filtros</button></p>
-        <p>¿Tienes otra idea? <a href="../contacto/?tema=otro">Propón tu propio tema</a>.</p>
+<section class="seccion" aria-labelledby="corregir">
+  <h2 id="corregir">Corregir errores</h2>
+  <p>Una computadora cuántica se equivoca mucho más que una común. Estos temas estudian cómo guardar la información para que los errores se puedan arreglar.</p>
+  <figure class="figura-grupo figura-grupo--toro" data-animacion="toro">
+    <p class="figura-titulo">El código tórico en acción</p>
+    <div class="marco"><svg class="figura-panel" viewBox="0 0 344 344" data-l="8" data-paso="40" data-margen="12" role="img" aria-labelledby="toro-t toro-d"><title id="toro-t">El código tórico en acción</title><desc id="toro-d">Red cuadrada cuyos bordes opuestos están pegados, como en una rosca. Los errores, en rojo, se corrigen uniendo sus extremos con caminos azules. Si el resultado da la vuelta completa a la red, la información se pierde.</desc><path class="m-lineas" stroke-width="2.4" d="M12 32H332M32 12V332M12 72H332M72 12V332M12 112H332M112 12V332M12 152H332M152 12V332M12 192H332M192 12V332M12 232H332M232 12V332M12 272H332M272 12V332M12 312H332M312 12V332"/><path class="g-borde" d="M12 12H332V332H12z"/><path class="g-trazo" transform="translate(172 12) rotate(0)" d="M-5 -5L1 0L-5 5M1 -5L7 0L1 5"/><path class="g-trazo" transform="translate(172 332) rotate(0)" d="M-5 -5L1 0L-5 5M1 -5L7 0L1 5"/><path class="g-trazo" transform="translate(12 172) rotate(-90)" d="M-5 -5L1 0L-5 5"/><path class="g-trazo" transform="translate(332 172) rotate(-90)" d="M-5 -5L1 0L-5 5"/><path class="m-puntos" stroke-width="9" d="M32 32h0M72 32h0M112 32h0M152 32h0M192 32h0M232 32h0M272 32h0M312 32h0M32 72h0M72 72h0M112 72h0M152 72h0M192 72h0M232 72h0M272 72h0M312 72h0M32 112h0M72 112h0M112 112h0M152 112h0M192 112h0M232 112h0M272 112h0M312 112h0M32 152h0M72 152h0M112 152h0M152 152h0M192 152h0M232 152h0M272 152h0M312 152h0M32 192h0M72 192h0M112 192h0M152 192h0M192 192h0M232 192h0M272 192h0M312 192h0M32 232h0M72 232h0M112 232h0M152 232h0M192 232h0M232 232h0M272 232h0M312 232h0M32 272h0M72 272h0M112 272h0M152 272h0M192 272h0M232 272h0M272 272h0M312 272h0M32 312h0M72 312h0M112 312h0M152 312h0M192 312h0M232 312h0M272 312h0M312 312h0"/><g class="fijo"><path class="m-error" stroke-width="8" d="M32 32l40 0M72 32l0 40M312 72l20 0M12 72h20M312 72l0 40M152 112l0 40M72 152l0 40M112 152l40 0M312 232l0 40M272 272l40 0"/><path class="m-arreglo" stroke-width="8" d="M32 72l40 0M312 112l20 0M12 112h20M32 72l0 40M32 32l0 40M112 112l0 40M112 112l40 0M72 152l0 40M272 232l0 40M272 232l40 0"/><circle class="m-luz" cx="32" cy="32" r="9.6"/><circle class="m-luz" cx="32" cy="72" r="9.6"/><circle class="m-luz" cx="72" cy="72" r="9.6"/><circle class="m-luz" cx="152" cy="112" r="9.6"/><circle class="m-luz" cx="312" cy="112" r="9.6"/><circle class="m-luz" cx="72" cy="152" r="9.6"/><circle class="m-luz" cx="112" cy="152" r="9.6"/><circle class="m-luz" cx="72" cy="192" r="9.6"/><circle class="m-luz" cx="312" cy="232" r="9.6"/><circle class="m-luz" cx="272" cy="272" r="9.6"/></g></svg></div>
+    <figcaption>
+      <p>Los bordes opuestos están pegados, como en una rosca. Rojo: qubits que fallaron. Puntos oscuros: lo único que se ve al revisar. Azul: la corrección. Si el rojo y el azul juntos dan la vuelta completa, se pierde la información.</p>
+      <div class="mando mando--deslizar" data-con-js hidden>
+        <label for="fallan">Qubits que fallan: <strong data-valor>6 %</strong></label>
+        <input id="fallan" type="range" min="1" max="20" value="6" aria-valuetext="6 por ciento">
+        <p class="cuentas"><span>Corregidos: <strong data-bien>0</strong></span> <span>Perdidos: <strong data-mal>0</strong></span></p>
+        <p class="aviso" data-aviso data-bien="Corregido: los lazos que quedan no dan la vuelta." data-mal="Se perdió: un lazo dio la vuelta completa."></p>
+        <p>Prueba con 5&nbsp;% y con 14&nbsp;%. En una red muy grande, esta corrección funciona mientras falle menos del 10&nbsp;% de los qubits.</p>
       </div>
-    </div>
+      <p class="mando"><button class="mando__boton" type="button" data-cien data-con-js hidden>Hacer 100 intentos</button> <button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Animar" hidden>Pausar</button></p>
+    </figcaption>
+  </figure>
+  <div class="ancho">
+<details class="desplegable desplegable--tema" id="codigos-css">
+<summary><h3>De un código clásico a uno cuántico</h3><span class="tema__pregunta">¿Cómo se convierte un código como el que protege la memoria de una computadora en uno que protege qubits?<span class="nota">Buen primer tema</span></span></summary>
+<div class="desplegable__cuerpo">
+<p>El código de Hamming corrige errores en la memoria de las computadoras desde hace décadas. Con códigos clásicos que encajen bien entre sí se puede armar uno cuántico; el método se llama CSS, por Calderbank, Shor y Steane.</p>
+<ol class="tema__pasos"><li>Aprende cómo el código de Hamming encuentra y corrige un bit dañado.</li><li>Construye con él el código de Steane, que guarda un qubit en siete.</li><li>Escribe un programa que diga, para códigos pequeños, si la construcción funciona y cuántos errores corrige.</li></ol>
 
-    <aside class="catalogo__lateral">
-      <figure class="lamina lamina--pequena">
-        <svg class="grafico grafico--toro" viewBox="0 0 220 220" role="img" aria-labelledby="toro-catalogo-t toro-catalogo-d"><title id="toro-catalogo-t">Red del código tórico</title><desc id="toro-catalogo-d">Una red cuadrada de 4 por 4 cuyos bordes opuestos se identifican, como en un toro. Una línea discontinua rodea una sola cara: es un ciclo trivial. Una línea gruesa recorre una fila completa de borde a borde: es un ciclo no trivial, que actúa como operador lógico.</desc><path class="g-red" d="M26 26H194M26 26V194M26 68H194M68 26V194M26 110H194M110 26V194M26 152H194M152 26V194M26 194H194M194 26V194"/><rect class="g-borde" x="26" y="26" width="168" height="168"/><path class="g-ciclo-trivial" d="M68 68h42v42h-42z"/><path class="g-ciclo-logico" d="M26 152H194"/><circle class="g-vertice" cx="26" cy="26" r="2.6"/><circle class="g-vertice" cx="68" cy="26" r="2.6"/><circle class="g-vertice" cx="110" cy="26" r="2.6"/><circle class="g-vertice" cx="152" cy="26" r="2.6"/><circle class="g-vertice" cx="26" cy="68" r="2.6"/><circle class="g-vertice" cx="68" cy="68" r="2.6"/><circle class="g-vertice" cx="110" cy="68" r="2.6"/><circle class="g-vertice" cx="152" cy="68" r="2.6"/><circle class="g-vertice" cx="26" cy="110" r="2.6"/><circle class="g-vertice" cx="68" cy="110" r="2.6"/><circle class="g-vertice" cx="110" cy="110" r="2.6"/><circle class="g-vertice" cx="152" cy="110" r="2.6"/><circle class="g-vertice" cx="26" cy="152" r="2.6"/><circle class="g-vertice" cx="68" cy="152" r="2.6"/><circle class="g-vertice" cx="110" cy="152" r="2.6"/><circle class="g-vertice" cx="152" cy="152" r="2.6"/><path class="g-flecha" transform="translate(110 26) rotate(0)" d="M-5 -4L1 0L-5 4M-1 -4L5 0L-1 4"/><path class="g-flecha" transform="translate(110 194) rotate(0)" d="M-5 -4L1 0L-5 4M-1 -4L5 0L-1 4"/><path class="g-flecha" transform="translate(26 110) rotate(90)" d="M-5 -4L1 0L-5 4"/><path class="g-flecha" transform="translate(194 110) rotate(90)" d="M-5 -4L1 0L-5 4"/></svg>
-        <figcaption>Código tórico (<a href="../temas/codigo-torico/">tema 3</a>): los bordes opuestos de la red se pegan como en un toro. Un ciclo que rodea una cara es producto de estabilizadores y no daña la información; uno que da la vuelta completa actúa como operador lógico.</figcaption>
-      </figure>
-      <div class="catalogo__ayuda">
-        <h2 class="subtitulo">Cómo leer el catálogo</h2>
-        <ul class="lista-simple">
-          <li><strong>Encaja con</strong> indica para qué intereses está pensado cada tema.</li>
-          <li><strong>Tipo de trabajo</strong> distingue teoría, simulación, análisis de datos y una posible ejecución en IBM.</li>
-          <li><strong>Buena entrada</strong> marca los temas que el documento original recomienda para empezar.</li>
-        </ul>
-        <p>Este tema es una propuesta inicial: el alcance se ajusta contigo según tu preparación, tu tiempo y los requisitos de tu universidad. No es una plaza abierta ni garantiza un resultado novedoso; parte del trabajo consiste en situarlo en la literatura.</p>
-        <p><a class="enlace-flecha" href="../materiales/temas-tesis-informacion-cuantica.pdf">Descargar los 14 temas en PDF<span aria-hidden="true"> →</span></a></p>
-        <p>¿Ninguno te convence? <a href="../contacto/?tema=otro">Cuéntanos tu idea</a>.</p>
-      </div>
-    </aside>
+<dl class="ficha"><dt>Necesitas</dt><dd>Álgebra lineal. Ayuda haber visto grupos.</dd><dt>Al final tendrás</dt><dd>Una exposición con sus demostraciones y un programa que otros puedan usar.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>A. R. Calderbank y P. W. Shor (1996). <cite lang="en">Good quantum error-correcting codes exist</cite>. <em>Physical Review A</em> <strong>54</strong>, 1098. <a href="https://doi.org/10.1103/PhysRevA.54.1098">DOI</a>, <a href="https://arxiv.org/abs/quant-ph/9512032">arXiv:quant-ph/9512032</a>.</li><li>IBM Quantum Learning. <cite>Fundamentos de la corrección de errores cuánticos</cite>. Curso en línea. Estabilizadores, códigos CSS y código tórico. El texto está en español. <a href="https://quantum.cloud.ibm.com/learning/es/courses/foundations-of-quantum-error-correction">Abrir</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="codigo-torico">
+<summary><h3>Guardar información en una rosca: el código tórico</h3><span class="tema__pregunta">¿Por qué la forma de una superficie puede proteger la información?</span></summary>
+<div class="desplegable__cuerpo">
+<p>Los qubits se ponen en las líneas de una red dibujada sobre una rosca. Si los errores cierran un lazo pequeño, no pasa nada. La información solo se daña cuando dan la vuelta completa.</p>
+<ol class="tema__pasos"><li>Dibuja el código en una red pequeña y comprueba que todas sus revisiones se pueden hacer a la vez.</li><li>Explica por qué solo importan los lazos que le dan la vuelta a la rosca.</li><li>Programa la red, ponle errores al azar y cuenta cuántas veces se pierde la información.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Álgebra lineal y curiosidad por la topología.</dd><dt>Al final tendrás</dt><dd>Una explicación matemática del código y un programa que dibuja sus errores.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>A. Yu. Kitaev (2003). <cite lang="en">Fault-tolerant quantum computation by anyons</cite>. <em>Annals of Physics</em> <strong>303</strong>, 2–30. <a href="https://doi.org/10.1016/S0003-4916(02)00018-0">DOI</a>, <a href="https://arxiv.org/abs/quant-ph/9707021">arXiv:quant-ph/9707021</a>.</li><li>IBM Quantum Learning. <cite>Fundamentos de la corrección de errores cuánticos</cite>. Curso en línea. Estabilizadores, códigos CSS y código tórico. El texto está en español. <a href="https://quantum.cloud.ibm.com/learning/es/courses/foundations-of-quantum-error-correction">Abrir</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="decodificacion-adaptada">
+<summary><h3>Corregir mejor cuando se conoce el ruido</h3><span class="tema__pregunta">Si sabes qué errores son más probables, ¿cuánto mejor puedes corregir?</span></summary>
+<div class="desplegable__cuerpo">
+<p>Cuando algo falla hay que deducir qué error lo causó. La regla sencilla apuesta por el menor número de errores. Otra más fina usa la probabilidad de cada uno.</p>
+<ol class="tema__pasos"><li>Estudia el código de cinco qubits, el más pequeño que corrige cualquier error en uno de ellos.</li><li>Enumera todos sus errores con un programa y compara las dos reglas.</li><li>Cambia el ruido y mira qué pasa cuando las probabilidades se conocen mal.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Probabilidad, álgebra lineal y programación.</dd><dt>Al final tendrás</dt><dd>Un mapa que diga cuándo vale la pena la regla más fina.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>A. S. Fletcher, P. W. Shor y M. Z. Win (2008). <cite lang="en">Structured near-optimal channel-adapted quantum error correction</cite>. <em>Physical Review A</em> <strong>77</strong>, 012320. <a href="https://doi.org/10.1103/PhysRevA.77.012320">DOI</a>, <a href="https://arxiv.org/abs/0708.3658">arXiv:0708.3658</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="codigo-repeticion-ibm">
+<summary><h3>¿Cada cuánto conviene corregir?</h3><span class="tema__pregunta">Corregir también introduce errores. ¿Con qué frecuencia conviene hacerlo?</span></summary>
+<div class="desplegable__cuerpo">
+<p>El código de repetición guarda un bit en tres qubits, como cuando repites una palabra porque la llamada se oye mal. Cada revisión ayuda, pero agrega operaciones que también fallan.</p>
+<ol class="tema__pasos"><li>Programa el código con tres qubits de datos y dos que los revisan.</li><li>Compara en simulación: corregir una vez al final o varias por el camino, con la misma duración total.</li><li>Si hay acceso, repite la prueba en una computadora cuántica de IBM.</li></ol>
+<figure><svg class="figura-tema" viewBox="0 0 404 206" role="img" aria-labelledby="circuito-t circuito-d"><title id="circuito-t">Circuito de un código de repetición de tres qubits</title><desc id="circuito-d">Tres qubits de datos, q0, q1 y q2, y dos qubits auxiliares, a0 y a1, preparados en el estado cero. Cuatro compuertas CNOT copian en a0 la paridad de q0 y q1, y en a1 la paridad de q1 y q2. Al medir los auxiliares se obtienen los bits de síndrome s0 y s1 sin medir los qubits de datos.</desc><path class="g-linea" d="M40 24H400"/><path class="g-linea" d="M40 60H400"/><path class="g-linea" d="M40 96H400"/><path class="g-linea" d="M78 146H322"/><path class="g-linea" d="M350 144H400M350 148H400"/><path class="g-linea" d="M78 186H322"/><path class="g-linea" d="M350 184H400M350 188H400"/><path class="g-trazo" d="M130 24V156M120 146H140"/><circle class="g-relleno" cx="130" cy="24" r="4.5"/><circle class="g-trazo" cx="130" cy="146" r="10"/><path class="g-trazo" d="M180 60V156M170 146H190"/><circle class="g-relleno" cx="180" cy="60" r="4.5"/><circle class="g-trazo" cx="180" cy="146" r="10"/><path class="g-trazo" d="M230 60V196M220 186H240"/><circle class="g-relleno" cx="230" cy="60" r="4.5"/><circle class="g-trazo" cx="230" cy="186" r="10"/><path class="g-trazo" d="M280 96V196M270 186H290"/><circle class="g-relleno" cx="280" cy="96" r="4.5"/><circle class="g-trazo" cx="280" cy="186" r="10"/><rect class="g-caja" x="322" y="134" width="28" height="24"/><path class="g-linea" d="M328 151a8 8 0 0 1 16 0M336 152l6 -10"/><rect class="g-caja" x="322" y="174" width="28" height="24"/><path class="g-linea" d="M328 191a8 8 0 0 1 16 0M336 192l6 -10"/><text class="g-eje" x="30" y="29" text-anchor="end">q<tspan class="g-sub" dy="3">0</tspan></text><text class="g-eje" x="30" y="65" text-anchor="end">q<tspan class="g-sub" dy="3">1</tspan></text><text class="g-eje" x="30" y="101" text-anchor="end">q<tspan class="g-sub" dy="3">2</tspan></text><text class="g-eje" x="30" y="151" text-anchor="end">a<tspan class="g-sub" dy="3">0</tspan></text><text class="g-eje" x="44" y="151">|0⟩</text><text class="g-eje" x="400" y="137" text-anchor="end">s<tspan class="g-sub" dy="3">0</tspan></text><text class="g-eje" x="30" y="191" text-anchor="end">a<tspan class="g-sub" dy="3">1</tspan></text><text class="g-eje" x="44" y="191">|0⟩</text><text class="g-eje" x="400" y="177" text-anchor="end">s<tspan class="g-sub" dy="3">1</tspan></text></svg><figcaption>El circuito del tema. Los dos qubits auxiliares, a₀ y a₁, comparan qubits vecinos: si alguno pasó de 0 a 1 o al revés, la medida lo delata sin leer la información guardada.</figcaption></figure>
+<dl class="ficha"><dt>Necesitas</dt><dd>Programación en Python y álgebra lineal.</dd><dt>Al final tendrás</dt><dd>Una curva que muestra cuándo corregir más deja de ayudar.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>J. R. Wootton y D. Loss (2018). <cite lang="en">Repetition code of 15 qubits</cite>. <em>Physical Review A</em> <strong>97</strong>, 052313. <a href="https://doi.org/10.1103/PhysRevA.97.052313">DOI</a>, <a href="https://arxiv.org/abs/1709.00990">arXiv:1709.00990</a>.</li><li>IBM Quantum Documentation. <cite lang="en">Repetition codes</cite>. Tutorial de circuitos dinámicos. En inglés. <a href="https://quantum.cloud.ibm.com/docs/en/tutorials/repetition-codes">Abrir</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="memoria-entorno-qec">
+<summary><h3>Cuando el ruido tiene memoria</h3><span class="tema__pregunta">¿Qué pasa con la corrección si el ruido de ahora depende del de antes?</span></summary>
+<div class="desplegable__cuerpo">
+<p>Casi toda la teoría supone que cada error es independiente del anterior. En un aparato real, lo que rodea al qubit puede guardar memoria de un momento al siguiente.</p>
+<ol class="tema__pasos"><li>Simula un código pequeño unido a un qubit que hace de entorno.</li><li>Compara dos casos: el entorno se reinicia entre una corrección y otra, o conserva su memoria.</li><li>Mide cuánto cambia la protección.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Mecánica cuántica, álgebra lineal sólida y programación. Es de los más exigentes.</dd><dt>Al final tendrás</dt><dd>Un estudio corto de cómo afecta la memoria a la corrección.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>O. Oreshkov y T. A. Brun (2007). <cite lang="en">Continuous quantum error correction for non-Markovian decoherence</cite>. <em>Physical Review A</em> <strong>76</strong>, 022318. <a href="https://doi.org/10.1103/PhysRevA.76.022318">DOI</a>, <a href="https://arxiv.org/abs/0705.2342">arXiv:0705.2342</a>.</li></ul>
+</div>
+</details>
   </div>
 </section>
-</main>
-<footer class="pie">
-  <div class="envoltura pie__rejilla">
-    <div class="pie__marca">
-      <p class="pie__nombre" lang="en">Quantum Panama</p>
-      <p class="pie__descriptor">Física, matemática e información cuántica</p>
-      <p>Iniciativa académica en formación de Danesh Morales Hashemi y Marc Urcia para fortalecer la investigación teórica en Panamá.</p>
-    </div>
-    <nav class="pie__nav" aria-label="Pie de página">
-      <div class="pie__columna"><h2 class="pie__titulo">Explorar</h2><ul><li><a href="../temas/">Temas de tesis</a></li><li><a href="../recursos/">Recursos</a></li><li><a href="../charla/">La charla</a></li></ul></div>
-      <div class="pie__columna"><h2 class="pie__titulo">Participar</h2><ul><li><a href="../mentoria/">Mentoría</a></li><li><a href="../preguntas/">Preguntas frecuentes</a></li><li><a href="../contacto/">Contacto</a></li></ul></div>
-      <div class="pie__columna"><h2 class="pie__titulo">La iniciativa</h2><ul><li><a href="../vision/">Visión</a></li><li><a href="../equipo/">Quiénes somos</a></li></ul></div>
-    </nav>
-    <div class="pie__columna">
-      <h2 class="pie__titulo">Escríbenos</h2>
-      <ul><li><a href="mailto:danesh.moraleshashemi@uwaterloo.ca">danesh.moraleshashemi@uwaterloo.ca</a></li><li><a href="mailto:marc.urciasoto@uwaterloo.ca">marc.urciasoto@uwaterloo.ca</a></li></ul>
-    </div>
+
+<section class="seccion" aria-labelledby="ruido">
+  <h2 id="ruido">Medir y reducir el ruido</h2>
+  <p>Antes de arreglar un error hay que conocerlo. Aquí se usan estadística y simulaciones, y varios temas se pueden probar en las computadoras cuánticas de IBM.</p>
+  <figure class="figura-grupo" data-animacion="ruido">
+    <p class="figura-titulo">Dos errores con el mismo promedio</p>
+    <div class="marco"><svg class="figura-panel" viewBox="0 0 480 226" role="img" aria-labelledby="ruido-t ruido-d"><title id="ruido-t">Dos errores con el mismo promedio</title><desc id="ruido-d">Dos círculos con una aguja que debería quedarse en su sitio después de cada operación. En el primero, cada error la empuja siempre hacia el mismo lado y se aleja deprisa. En el segundo, los errores van a un lado o al otro al azar y se aleja mucho más despacio.</desc><circle class="p-esfera" cx="120" cy="122" r="97"/><circle class="p-esfera" cx="360" cy="122" r="97"/><g class="fijo"><path class="p-sector" d="M120 122V25A97 97 0 0 1 168.5 206z"/><path class="p-arco" d="M120 25A97 97 0 0 1 168.5 206"/><path class="p-aguja" d="M120 122L168.5 206"/><circle class="p-punta" cx="168.5" cy="206" r="7"/><path class="p-marcas" d="M333.3 22.5L331 13.8M343.9 20.3L342.5 11.4M354.6 19.1L354.1 10.2M370.8 19.6L371.7 10.6M349.2 19.6L348.3 10.6M391.8 24L394.6 15.5M391.8 24L394.6 15.5M360 19L360 10M338.6 21.3L336.7 12.4M323.1 25.8L319.9 17.4M343.9 20.3L342.5 11.4M318.1 27.9L314.4 19.7M381.4 21.3L383.3 12.4M323.1 25.8L319.9 17.4M333.3 22.5L331 13.8M354.6 19.1L354.1 10.2M328.2 24L325.4 15.5M343.9 20.3L342.5 11.4M365.4 19.1L365.9 10.2M349.2 19.6L348.3 10.6"/><path class="p-sector" d="M360 122V25A97 97 0 0 1 380.2 27.1z"/><path class="p-arco" d="M360 25A97 97 0 0 1 380.2 27.1"/><path class="p-aguja" d="M360 122L380.2 27.1"/><circle class="p-punta" cx="380.2" cy="27.1" r="7"/></g></svg></div>
+    <div class="par-rotulos"><p>Siempre hacia el mismo lado</p><p>A un lado o al otro, al azar</p></div>
+    <figcaption><p>Las dos agujas se equivocan lo mismo en cada operación. Tras 100 operaciones, el error que siempre va al mismo lado es unas diez veces mayor.</p><p class="mando"><button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Animar" hidden>Pausar</button><span data-con-js hidden><strong data-cuenta>100</strong> operaciones</span></p></figcaption>
+  </figure>
+  <div class="ancho">
+<details class="desplegable desplegable--tema" id="errores-lectura">
+<summary><h3>Errores al leer los qubits</h3><span class="tema__pregunta">Al leer varios qubits a la vez, ¿basta con corregir cada uno por separado?<span class="nota">Buen primer tema</span></span></summary>
+<div class="desplegable__cuerpo">
+<p>Leer un qubit también falla, y a veces el error de uno depende de su vecino. Tratarlos juntos es más preciso, pero cuesta más mediciones.</p>
+<ol class="tema__pasos"><li>Simula la lectura de dos o tres qubits con errores.</li><li>Compara tres opciones: no corregir, corregir cada qubit por separado y corregirlos juntos.</li><li>Cuenta cuántas mediciones gasta cada una y, si hay acceso, pruébalas en una computadora de IBM.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Probabilidad, álgebra lineal y algo de Python.</dd><dt>Al final tendrás</dt><dd>Una recomendación: qué método usar según las mediciones que tengas.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>F. B. Maciejewski, Z. Zimborás y M. Oszmaniec (2020). <cite lang="en">Mitigation of readout noise in near-term quantum devices by classical post-processing based on detector tomography</cite>. <em>Quantum</em> <strong>4</strong>, 257. <a href="https://doi.org/10.22331/q-2020-04-24-257">DOI</a>, <a href="https://arxiv.org/abs/1907.08518">arXiv:1907.08518</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="benchmarking-rendimiento">
+<summary><h3>Dos máquinas con la misma nota</h3><span class="tema__pregunta">Si dos computadoras cuánticas tienen el mismo error promedio, ¿funcionan igual de bien?</span></summary>
+<div class="desplegable__cuerpo">
+<p>La calidad de una máquina se suele resumir en un número. Pero un error que siempre empuja hacia el mismo lado se acumula más rápido que uno al azar, aunque el promedio sea igual.</p>
+<ol class="tema__pasos"><li>Programa la prueba más usada para un qubit, el <em lang="en">randomized benchmarking</em>.</li><li>Aplícala a dos ruidos: un giro que siempre se pasa un poco y errores al azar.</li><li>Corre los dos en circuitos cada vez más largos y compara.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Estadística, programación y cuántica básica.</dd><dt>Al final tendrás</dt><dd>Ejemplos con números de lo que ese promedio dice y de lo que esconde.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>E. Magesan, J. M. Gambetta y J. Emerson (2011). <cite lang="en">Scalable and Robust Randomized Benchmarking of Quantum Processes</cite>. <em>Physical Review Letters</em> <strong>106</strong>, 180504. <a href="https://doi.org/10.1103/PhysRevLett.106.180504">DOI</a>, <a href="https://arxiv.org/abs/1009.3639">arXiv:1009.3639</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="compilacion-aleatorizada">
+<summary><h3>Desordenar los errores para que no se acumulen</h3><span class="tema__pregunta">¿Se puede cambiar un error que se acumula por otro que crece más despacio?</span></summary>
+<div class="desplegable__cuerpo">
+<p>Hay una técnica que agrega operaciones al azar y después las compensa. El cálculo no cambia, pero los errores dejan de sumarse en la misma dirección.</p>
+<ol class="tema__pasos"><li>Reproduce la técnica, llamada <em lang="en">randomized compiling</em>, en circuitos pequeños.</li><li>Comprueba que el circuito sin ruido sigue dando lo mismo.</li><li>Con un número fijo de mediciones, averigua cuántas versiones distintas conviene correr.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Álgebra lineal, probabilidad y nociones de grupos.</dd><dt>Al final tendrás</dt><dd>Un programa y curvas de precisión contra costo.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>J. J. Wallman y J. Emerson (2016). <cite lang="en">Noise tailoring for scalable quantum computation via randomized compiling</cite>. <em>Physical Review A</em> <strong>94</strong>, 052325. <a href="https://doi.org/10.1103/PhysRevA.94.052325">DOI</a>, <a href="https://arxiv.org/abs/1512.01098">arXiv:1512.01098</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="tomografia-qubit">
+<summary><h3>Reconstruir lo que le pasa a un qubit</h3><span class="tema__pregunta">¿Cuándo basta un modelo sencillo del ruido y cuándo hace falta el completo?</span></summary>
+<div class="desplegable__cuerpo">
+<p>La tomografía reconstruye una operación a partir de muchas mediciones, como un escáner arma una imagen a partir de muchas tomas. Un modelo sencillo pide menos, pero algo se pierde.</p>
+<ol class="tema__pasos"><li>Simula un qubit con ruido, prepáralo de varias formas y mídelo.</li><li>Ajusta dos modelos: uno sencillo, de tres números, y uno completo, de doce.</li><li>Mira cuál predice mejor los datos que no usaste en el ajuste.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Álgebra lineal, estadística y métodos numéricos.</dd><dt>Al final tendrás</dt><dd>Una comparación de cuánto acierta y cuánto cuesta cada modelo.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>I. L. Chuang y M. A. Nielsen (1997). <cite lang="en">Prescription for experimental determination of the dynamics of a quantum black box</cite>. <em>Journal of Modern Optics</em> <strong>44</strong>, 2455–2467. <a href="https://doi.org/10.1080/09500349708231894">DOI</a>, <a href="https://arxiv.org/abs/quant-ph/9610001">arXiv:quant-ph/9610001</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="desacoplamiento-dinamico">
+<summary><h3>Cuidar a un qubit mientras espera</h3><span class="tema__pregunta">¿Cuándo conviene darle pulsos a un qubit que está en espera?</span></summary>
+<div class="desplegable__cuerpo">
+<p>Un qubit quieto pierde su información poco a poco. Una serie de pulsos puede cancelar parte del ruido, pero cada pulso también falla.</p>
+<ol class="tema__pasos"><li>Simula un qubit en espera con un ruido que cambia despacio.</li><li>Compara tres opciones de igual duración: no hacer nada, un eco y la secuencia XY4.</li><li>Agrega errores a los pulsos y busca cuándo hacen más daño que bien.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Mecánica cuántica, ecuaciones diferenciales y programación.</dd><dt>Al final tendrás</dt><dd>Un mapa de cuándo ayudan los pulsos.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>L. Viola y S. Lloyd (1998). <cite lang="en">Dynamical suppression of decoherence in two-state quantum systems</cite>. <em>Physical Review A</em> <strong>58</strong>, 2733–2744. <a href="https://doi.org/10.1103/PhysRevA.58.2733">DOI</a>, <a href="https://arxiv.org/abs/quant-ph/9803057">arXiv:quant-ph/9803057</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="subespacios-libres-decoherencia">
+<summary><h3>Esconder información donde el ruido no llega</h3><span class="tema__pregunta">Si dos qubits sufren el mismo ruido, ¿se puede usar esa simetría para protegerlos?</span></summary>
+<div class="desplegable__cuerpo">
+<p>Cuando el ruido afecta igual a los dos qubits, hay estados que no lo notan. En la práctica nunca los afecta exactamente igual.</p>
+<ol class="tema__pasos"><li>Demuestra qué estados de dos qubits quedan protegidos.</li><li>Haz que el ruido sea un poco distinto en cada uno.</li><li>Calcula cuánto dura la protección.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Álgebra lineal y cuántica básica.</dd><dt>Al final tendrás</dt><dd>Una demostración y un cálculo de cuánto aguanta la protección.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>D. A. Lidar (2014). <cite lang="en">Review of Decoherence-Free Subspaces, Noiseless Subsystems, and Dynamical Decoupling</cite>. <em>Advances in Chemical Physics</em> <strong>154</strong>, 295–354. <a href="https://doi.org/10.1002/9781118742631.ch11">DOI</a>, <a href="https://arxiv.org/abs/1208.5791">arXiv:1208.5791</a>.</li></ul>
+</div>
+</details>
   </div>
-  <div class="envoltura pie__legal">
-    <p>Las afiliaciones mencionadas describen a las personas y no implican patrocinio institucional.</p>
-    <p>Contenido revisado el 1 de noviembre de 2026.</p>
+</section>
+
+<section class="seccion" aria-labelledby="matematica">
+  <h2 id="matematica">La matemática de la cuántica</h2>
+  <p>Van bien para estudiantes de Matemática: hay demostraciones y programas cortos para comprobarlas.</p>
+  <figure class="figura-grupo" data-animacion="esferas">
+    <p class="figura-titulo">Dos maneras de sortear puntos en una esfera</p>
+    <div class="marco"><svg class="figura-panel" viewBox="0 0 480 226" role="img" aria-labelledby="esferas-t esferas-d"><title id="esferas-t">Dos maneras de sortear puntos en una esfera</title><desc id="esferas-d">Dos esferas que giran, con cientos de puntos cada una. En la primera se sortearon la latitud y la longitud, y los puntos se amontonan en los polos. En la segunda están repartidos por igual.</desc><circle class="p-esfera" cx="120" cy="118" r="104"/><g class="fijo"><path class="p-lejos" d="M119.4 209.3h0M48.4 148.8h0M20.2 95.6h0M40.1 53.7h0M22.8 100h0M219.3 133.5h0M139.2 195h0M119.8 83.6h0M131.7 199.2h0M171.6 196.6h0M93.8 64.7h0M185 193.6h0M203.6 98.7h0M18 112.7h0M85.7 20.1h0M25 119.5h0M107.7 16.1h0M130.4 191.4h0M122 206.7h0M175.4 54h0M173.1 205.5h0M155.8 197.4h0M80.1 29.3h0M33.1 64.1h0M36.3 83.3h0M128.7 203.4h0M126 149.8h0M37.9 58.2h0M30.3 149.4h0M135.9 128.8h0M106.7 190.6h0M136.8 172.5h0M41.1 184.9h0M206.9 128.1h0M30.5 163.6h0M111.2 219h0M142.5 204.9h0M111.6 201.8h0M88.4 40.7h0M202.1 181.7h0M123.3 154h0M139.8 169.7h0M94 196.5h0M85.1 206.4h0M98.3 172.4h0M83.5 46h0M171.7 152.8h0M139.3 214.6h0M117.2 35.3h0M48.4 57.5h0M46.3 191.3h0M92.9 218.4h0M43.6 125.9h0M117.9 123.9h0M62.2 195.9h0M35.3 61.5h0M94.5 110.4h0M122.1 194.9h0M163.8 192.8h0M139.7 211.5h0M161.5 83.1h0M193.9 162.9h0M122.8 220.1h0M86 181.7h0M119.9 208.5h0M140.6 219.9h0M114.4 198.6h0M28.5 126.4h0M140 215.6h0M80.7 206.5h0M188.3 74h0M205.5 103h0M145 61.4h0M136.7 153.7h0M65.6 29.7h0M156.4 165.9h0M216.5 89.4h0M119.3 213h0M151.6 204.1h0M191 192.2h0M119.9 162.1h0M84.8 97h0M85.6 208.4h0M135.7 18.9h0M89.5 104.1h0M110.6 212.6h0M33.2 114.5h0M183.4 196.9h0M123.4 130.1h0M161.5 141.3h0M99.4 16.1h0M85.6 205.9h0M34.1 176.4h0M214.8 158.8h0M140.1 207.2h0M123 71.9h0M137.2 218.1h0M207.1 97.4h0M106.9 206.8h0M207.2 105.2h0M151.9 206.6h0M76.3 194.5h0M131.5 221.3h0M118.3 207.8h0M123.2 23.8h0M136 219.2h0M83.2 215.2h0M114.3 210.8h0M149.2 201.1h0M146 65.5h0M51.1 152.3h0M140.8 70.9h0M119.9 208.9h0M157.4 190.3h0M120.7 191.6h0M88.4 59.4h0M150.3 192h0M113.1 205.4h0M123.3 15.6h0M113.2 203.6h0M115.5 191.8h0M106 220.8h0M216.1 91.2h0M150.6 120.1h0M203 163.6h0M131.2 206h0M211.4 132.6h0M51.8 85.7h0M168.8 208.6h0M115.5 202.8h0M96.8 203.6h0M128.6 206.5h0M160.4 184.8h0M56.8 161.7h0M121.1 19.8h0M55.5 194h0M185.7 191.7h0M61.6 183.3h0M146.9 22h0M131 28.1h0M92.6 168.6h0M22.9 139.4h0M19.5 104.2h0M120.7 209.9h0M109.9 220.9h0M198.2 84.2h0M89.4 171.4h0M122.3 209.7h0M107.5 170.7h0M129.9 202.2h0M159.8 114.7h0M137.4 137.7h0M222.9 128.1h0M178.7 130.8h0M103.3 208.7h0M119.1 182.5h0M166.8 114.2h0M39.5 100.5h0M147.9 189.3h0M120.8 209.5h0M67.1 28.9h0M119 208.1h0M158.4 29.7h0M115.9 175.4h0M178.3 34.7h0M109.4 215.9h0M43.2 178.5h0M130.7 23.4h0M221 136.2h0M83.5 141.7h0M177.6 185.2h0M115.9 35.3h0M133 213.1h0M93 179.1h0M135.1 78.8h0M85.2 206.7h0M107 96.8h0M93.2 212.3h0M68.1 184.2h0M204.8 173h0M130.4 16.8h0M223.7 126.4h0M60.8 199h0M55.2 158.9h0M20.9 144.7h0M143.7 36.6h0M150.9 23.3h0M164.1 187.3h0M103.6 207.4h0M182.1 192.2h0M153.2 214.3h0M146.1 189.5h0M124.4 214.4h0M156.7 193.9h0M109.8 190.5h0M165.4 51h0M121.2 208.3h0M193.1 152.3h0M118.8 213.3h0M140.4 162.7h0M121.6 211.2h0M145.8 146.2h0"/><path class="p-cerca" d="M147.9 215.7h0M148.8 40h0M112.5 64.1h0M66.9 137.1h0M102.5 39.2h0M118.1 14.7h0M135.6 215.9h0M207.3 68.8h0M72.3 28h0M56.5 35.7h0M179.2 122.6h0M124.2 39.6h0M93.7 34.6h0M136.8 37.1h0M117.2 28.9h0M101.2 38.9h0M169.9 29.1h0M128 70.8h0M193.9 49.1h0M116.6 16.8h0M149.8 211.7h0M74.1 156.8h0M100.5 19.2h0M169.7 37.6h0M139.8 126.9h0M212 122.7h0M156.8 26.7h0M74.6 37.6h0M167.2 66.3h0M99.9 219.9h0M179.7 35.2h0M147.4 204.1h0M192.4 188.5h0M136.6 80.1h0M130 45.8h0M93.3 214.3h0M111.5 123h0M71.1 60.3h0M223.7 110.6h0M180.2 67.4h0M71.7 203.3h0M91.8 42.9h0M132 178.5h0M28.8 68.1h0M93.8 47.9h0M196.6 62h0M78.8 112.5h0M125.8 52.8h0M198.9 69.8h0M18.8 138.1h0M165.2 24.7h0M22.2 83.3h0M147.5 184.7h0M91.5 216.5h0M130.8 28.9h0M61.6 47.2h0M113.6 21.4h0M91.7 32.7h0M112.4 54.8h0M125.4 18.6h0M156.8 26.3h0M56.4 196.9h0M116.2 20.2h0M183.7 40.9h0M93.1 95.7h0M220 122.3h0M50.9 164.6h0M128.7 26h0M90.5 215h0M73.9 117.6h0M78.1 30.6h0M109.5 28.4h0M61.3 139.9h0M78.3 26.8h0M34.2 175.2h0M88 27h0M63.1 31.6h0M100.5 48.1h0M184.1 198.8h0M149 217.2h0M121.4 25.8h0M171.1 34.2h0M114.4 33.3h0M158.6 25.6h0M168.4 210.1h0M147.2 107.7h0M119.1 47.6h0M40.9 53h0M150.5 22.6h0M135.2 74.5h0M125.9 221.8h0M109 221.3h0M142.9 123.3h0M83.2 197.7h0M142.3 219.6h0M84.9 91.9h0M150.4 216.3h0M43 49.7h0M178 109h0M101.7 47.8h0M62 193.8h0M110.6 37h0M65 74.4h0M120.9 29.8h0M113.2 37.1h0M184.5 76.6h0M152.4 63.8h0M48.3 86.4h0M75.3 35h0M198.2 185.7h0M106.8 160.1h0M158 69h0M223 103.8h0M160.3 210.1h0M118.3 219.2h0M210.3 149.8h0M120.2 28.1h0M211.2 166.1h0M66.9 54.5h0M200.8 77.4h0M94.4 218.6h0M139.9 16.2h0M172.2 164.6h0M119.6 26.2h0M93.2 101.4h0M89.5 217.2h0M169.2 209.5h0M92.1 21.1h0M26.6 73.4h0M120.7 75.2h0M144.6 26.8h0M140.4 54.2h0M211.3 68.5h0M154.2 45.6h0M51.6 43.2h0M165 42.9h0M152.8 60h0M155.3 183.5h0M191.9 46.7h0M45.2 164.3h0M133.6 152h0M86.6 181.2h0M51.8 93.3h0M121.7 34.9h0M214.1 75.2h0M221.6 128.4h0M17.1 102.9h0M23 150.9h0M124 30h0M114.3 29.4h0M136.4 122.5h0M97.7 37.5h0M193.1 186.8h0M109.9 41.9h0M85.4 25.5h0M138.6 151.6h0M24.8 159.1h0M77.1 79.6h0M131.2 54.6h0M139.3 17.8h0M47.8 43.3h0M166.7 204.2h0M74.7 81.6h0M32.2 62.5h0M63.9 204.2h0M171.4 72.6h0M136.2 15.6h0M92.6 218.1h0M144.1 142.1h0M90.2 30.8h0M139.5 22.6h0M53.2 176.3h0M165.6 26h0M172.2 155.6h0M134.5 29.9h0M121.2 18.7h0M193.6 55.6h0M112.3 48.1h0M126.2 42.5h0M38.3 90.5h0M48.8 49.7h0M152.9 60h0M206.6 119.3h0M93.7 103.4h0M222.6 117.4h0M117.2 28.6h0M138 31.4h0M209.8 65.6h0M68.7 68.7h0M142.8 90.3h0M171.1 158.5h0M171.3 29.4h0M174.1 66.2h0M36.1 56.9h0M178.2 42.3h0M121 19.3h0M163.4 55.6h0M210.9 69.3h0M160.4 24.4h0M73.3 77.7h0M43.8 57.5h0M64.2 43.5h0M58.2 67.5h0M89 215.8h0M172.1 41.9h0M169.9 95.4h0M90.3 217.3h0M97.6 29.5h0M76.3 211.6h0M61 164.5h0M189.7 120h0M179 202.4h0M139.3 71.7h0M183.9 168.9h0M116 26.3h0M90.9 170h0M203.7 170.3h0M192.9 55.6h0"/></g><circle class="p-esfera" cx="360" cy="118" r="104"/><g class="fijo"><path class="p-lejos" d="M351.4 209.4h0M279.3 129.1h0M259.9 98.9h0M274.2 66.4h0M262.8 100.1h0M356.7 16.5h0M461.3 125.1h0M399.2 171.1h0M282.1 50.7h0M359.8 77.9h0M388.7 177.5h0M437.2 178.1h0M333.8 66.5h0M444.8 175.8h0M443.8 95h0M257.9 111.2h0M314.3 30.8h0M263.8 112.4h0M343.8 25.6h0M380.7 164.3h0M369.6 194.2h0M416.6 61.6h0M423.8 177.7h0M315 41.7h0M352.9 14.7h0M269.3 74.9h0M276.2 85.2h0M386.4 186h0M367.5 122.5h0M321.6 21.4h0M273.4 69.6h0M263.8 134.5h0M377.8 107.4h0M334.2 163.6h0M384.8 142.7h0M450.2 116.3h0M262.2 148.1h0M412.4 191.3h0M336.2 182.2h0M327 50.4h0M364.2 125.7h0M388.4 140.3h0M308.9 174.8h0M295.6 193.9h0M328.3 143.1h0M322.4 54.5h0M421.9 128.9h0M402.2 212.6h0M263.1 80.8h0M357.1 45.6h0M286.3 66.3h0M279.7 112.2h0M357.7 103.7h0M423.1 36.6h0M278.9 177.9h0M271.3 72.5h0M333.1 95.5h0M364.8 169.1h0M429.7 171.4h0M407.3 207.3h0M401.7 79.1h0M446.6 142.4h0M307.5 154.9h0M359.2 201.4h0M345.8 175.4h0M266 116.4h0M372.9 14.8h0M401.3 213.4h0M292.6 193.6h0M428.4 76.3h0M446 98.3h0M385 64.3h0M381.2 126h0M293.1 43.3h0M408.7 138.5h0M456.9 93.3h0M357.2 220.4h0M285.4 46h0M421.9 189.7h0M446.6 175.5h0M359.9 132.5h0M324 87.5h0M297 197.5h0M379.3 30h0M328.4 91.7h0M330 215h0M271.8 106.4h0M442.9 180.2h0M363.8 108h0M407.9 118.3h0M330.7 24.2h0M295.8 193h0M459.9 146.3h0M410.1 197.1h0M363 70.5h0M447.2 95h0M319.8 196.4h0M447.7 100.2h0M422 194.5h0M289.6 174h0M349.7 198.4h0M363.7 35.6h0M335 213.2h0M418.3 183.7h0M386 67h0M280.9 131.5h0M380.8 70.3h0M358.6 203.8h0M421.6 166.7h0M361.4 164.1h0M328.3 63.3h0M413.7 168.1h0M335.3 191.3h0M364.4 24.9h0M338.3 186.2h0M350.8 164.5h0M391.7 21.6h0M456.3 94.2h0M393 102.2h0M453.8 145.6h0M395.9 194h0M454.8 121.1h0M291.7 83.8h0M346 183.9h0M307.5 188.4h0M457.4 81.6h0M391 195.2h0M422 159.7h0M283.6 138.9h0M361.4 31.2h0M275.5 176.3h0M445.6 173.4h0M280.5 161.1h0M392.1 33.8h0M372.1 39.7h0M321.8 139.9h0M259.7 128.8h0M259.5 104.5h0M256.5 107.4h0M366.6 214.2h0M438.2 84.5h0M316.6 143.1h0M376.7 211h0M341.7 140.7h0M388 183.5h0M402.1 99.4h0M380.2 113.7h0M395.3 20.7h0M275.2 58.8h0M463.5 123.6h0M423.8 112.7h0M264.6 76.8h0M386.3 20.2h0M314.2 201.6h0M358.5 152.6h0M409.2 99.6h0M279 95.6h0M426.3 38h0M408.6 163.8h0M369.8 211.5h0M295.1 42.3h0M362.9 14h0M353.1 199.8h0M403 42h0M353.7 145h0M426.6 48.1h0M333.8 218.5h0M268.3 159.8h0M372.3 35.2h0M462.7 128.6h0M317.6 118.1h0M439.5 163.3h0M355.6 45.6h0M395.7 213.7h0M456.1 78.8h0M318.3 150.8h0M375.2 75.1h0M295.8 194.5h0M432.1 43h0M266.9 71.9h0M346.6 86.3h0M306.6 206.1h0M286.1 161h0M455.5 156.3h0M373.4 26.9h0M279.4 182.5h0M282.9 136.6h0M258 134.9h0M422.6 35h0M385 47h0M396.6 35.4h0M427.5 163.6h0M314.5 197.9h0M443.7 173.5h0M406.2 163.7h0M373.8 220.4h0M422.8 172h0M340.1 163.1h0M406.4 58.7h0M369.2 200.9h0M443 132.4h0M355.6 220.5h0M387.5 133.8h0M368.7 217.6h0M391 120.6h0"/><path class="p-cerca" d="M394.5 204.3h0M414.6 61.6h0M348.8 94.4h0M305.9 145.7h0M322.2 62.1h0M378.7 204.5h0M456.8 85h0M290.2 40.9h0M421.6 135.4h0M369.8 64.4h0M304.9 52h0M398.4 58.3h0M345.7 39.8h0M319.6 61.3h0M431.6 42.6h0M433.7 191.4h0M371.2 100.7h0M449.7 66.7h0M394.6 199.6h0M314 159h0M435.9 55.4h0M380.8 141.6h0M452.9 128.9h0M423.8 37.4h0M287.1 55.7h0M422.7 92.2h0M331.5 211.8h0M269.4 168.9h0M439.3 50.8h0M342.2 220h0M389.7 192.6h0M438.3 175.9h0M381.4 108.2h0M451.6 166.7h0M379.5 73.3h0M328 202.5h0M351 139.4h0M292.8 85.6h0M463.9 113.1h0M435.9 91h0M306 190.7h0M308.3 66.5h0M372.1 174.6h0M314.6 74.2h0M451.2 81.5h0M274.7 176.1h0M320.4 210.2h0M315.4 130.6h0M370 82.5h0M451.3 89.1h0M258.4 134.5h0M258.9 93.6h0M387.9 178.3h0M323.7 205.6h0M396.3 38.5h0M278.9 67.8h0M341.1 16.4h0M365.4 220.8h0M301.6 47.9h0M391.4 213.4h0M347.3 84.6h0M423.5 36.8h0M289 183.6h0M349.3 14.7h0M443.9 58.3h0M328.6 119.8h0M460.3 125.4h0M290.6 161.2h0M393 27.7h0M323.8 203.3h0M311 133.6h0M290.4 44.3h0M323.7 36.7h0M300.6 146.9h0M293.5 38.4h0M269.1 163.1h0M299.1 37.1h0M325.1 75.4h0M433.9 184.8h0M398.3 206.9h0M370.2 20.9h0M436.1 50.1h0M342.7 52.3h0M423.7 36.1h0M422.9 197.4h0M390.2 128.4h0M358.2 76.2h0M268.1 69.8h0M414.7 29.7h0M380.4 103.6h0M369 216.1h0M344 214.5h0M384.2 139.1h0M321 187.1h0M392.4 211.8h0M318.7 116.2h0M399 205.3h0M265.9 161.9h0M269.8 66.2h0M422.5 126.1h0M327 75.2h0M298 182.2h0M336.6 59.4h0M392.8 216.4h0M291.8 98.7h0M364 43.6h0M342.7 59.8h0M378.2 216.5h0M437 99h0M406 91.9h0M388.9 216.9h0M279 106.2h0M307.9 205.1h0M287.6 51.6h0M446 171.9h0M346.7 162.8h0M411.1 96.4h0M463.5 108.3h0M407.5 197.6h0M357.9 209h0M450.4 147.2h0M361 37.7h0M454.7 155.7h0M286 78.1h0M451.1 96h0M324.9 209.3h0M337.4 216.4h0M412.2 163.4h0M355.6 21.8h0M329.5 123.9h0M318.8 207.1h0M422.9 196.6h0M428.9 195.7h0M309.7 27h0M261 86.3h0M360.9 104.6h0M414.4 35h0M393.2 82.9h0M417.7 69.7h0M273.9 60.4h0M431 63.9h0M408.1 87.8h0M395.8 177h0M448.3 64.2h0M284.8 160h0M373.7 157.7h0M326.2 175.6h0M284.1 112.6h0M365 56.1h0M459.5 87.9h0M461.6 128.5h0M342.9 218.1h0M261.9 144.7h0M376.6 43.6h0M336.4 40.9h0M377.4 138.9h0M312.9 58.3h0M438.3 174.6h0M338.4 67.6h0M298.7 35.1h0M378.7 157.3h0M261.9 149.5h0M306.7 105.3h0M378.6 84.2h0M412.4 191.6h0M304.6 106.7h0M293.8 190.6h0M425 97.7h0M322.5 208.6h0M384.6 151.1h0M299.7 44.1h0M404.4 25.2h0M291.9 169.1h0M412.2 157.6h0M401.9 41.6h0M450 74.9h0M345.6 76.6h0M373.2 68.8h0M271.1 107.3h0M271.2 68.3h0M408.2 87.9h0M448.4 128.1h0M330.3 125.5h0M462.8 120.2h0M345.2 38.8h0M406.1 45.4h0M293.6 93.9h0M387.4 116h0M411.2 159.5h0M430.2 90.9h0M441.4 61.2h0M362.5 14h0M423.2 81.1h0M458 83.5h0M463.8 123.9h0M301.9 103.1h0M268.6 76.4h0M280.2 63.1h0M282.5 90.7h0M320.6 204.6h0M437.3 61.4h0M414.8 206.3h0M416.9 117.2h0M320.2 207.1h0M307.3 40.9h0M305.2 199.2h0M301 162.6h0M432.2 132h0M429 188.6h0M386.3 100.8h0M424.2 164.7h0M337.6 26.1h0M330.9 168.5h0M445.9 161.6h0M449.6 75.1h0"/></g></svg></div>
+    <div class="par-rotulos"><p>Sorteando la latitud</p><p>Bien sorteados</p></div>
+    <figcaption><p>En la de la izquierda se sorteó cada ángulo por separado, y los puntos se amontonan en los polos. En la de la derecha, ningún lugar tiene ventaja.</p><p class="mando"><button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Animar" hidden>Pausar</button></p></figcaption>
+  </figure>
+  <div class="ancho">
+<details class="desplegable desplegable--tema" id="medida-haar">
+<summary><h3>Escoger una rotación al azar sin hacer trampa</h3><span class="tema__pregunta">¿Cómo se escoge una rotación al azar sin favorecer a ninguna?<span class="nota">Buen primer tema</span></span></summary>
+<div class="desplegable__cuerpo">
+<p>Si sorteas la latitud y la longitud de un punto en una esfera, caen demasiados cerca de los polos. Con las operaciones cuánticas pasa lo mismo, y es fácil no darse cuenta.</p>
+<ol class="tema__pasos"><li>Entiende qué significa «uniforme» para un grupo de matrices: es la medida de Haar.</li><li>Programa el método correcto y el ingenuo para matrices de 2 × 2 y de 4 × 4.</li><li>Diseña pruebas que delaten al ingenuo.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Álgebra lineal y probabilidad. Se puede empezar sin saber cuántica.</dd><dt>Al final tendrás</dt><dd>Una demostración de que el método funciona y un programa que compara los dos.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>F. Mezzadri (2007). <cite lang="en">How to generate random matrices from the classical compact groups</cite>. <em>Notices of the AMS</em> <strong>54</strong>, 592–604. <a href="https://arxiv.org/abs/math-ph/0609050">arXiv:math-ph/0609050</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="disenos-unitarios">
+<summary><h3>Pocas operaciones en lugar de infinitas</h3><span class="tema__pregunta">¿Cuándo bastan unas pocas operaciones para calcular un promedio sobre todas?</span></summary>
+<div class="desplegable__cuerpo">
+<p>Para evaluar una máquina habría que promediar sobre infinitas operaciones. Ciertos conjuntos finitos dan exactamente el mismo promedio: se llaman diseños unitarios.</p>
+<ol class="tema__pasos"><li>Estudia los dos ejemplos más pequeños, las operaciones de Pauli y las de Clifford de un qubit.</li><li>Demuestra qué promedios reproduce cada uno.</li><li>Úsalos para estimar la calidad de una operación con ruido.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Álgebra lineal, probabilidad y algo de grupos.</dd><dt>Al final tendrás</dt><dd>Una exposición con demostraciones y una prueba numérica.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>C. Dankert, R. Cleve, J. Emerson y E. Livine (2009). <cite lang="en">Exact and approximate unitary 2-designs and their application to fidelity estimation</cite>. <em>Physical Review A</em> <strong>80</strong>, 012304. <a href="https://doi.org/10.1103/PhysRevA.80.012304">DOI</a>, <a href="https://arxiv.org/abs/quant-ph/0606161">arXiv:quant-ph/0606161</a>.</li></ul>
+</div>
+</details>
+<details class="desplegable desplegable--tema" id="estados-aleatorios-entrelazamiento">
+<summary><h3>Cuánto se entrelaza un estado al azar</h3><span class="tema__pregunta">Si tomas un estado cuántico al azar, ¿qué tan entrelazadas están sus partes?</span></summary>
+<div class="desplegable__cuerpo">
+<p>Casi al máximo, cuando una parte es mucho más grande que la otra. Lo bonito es que el promedio se puede calcular a mano y comprobar en la computadora.</p>
+<ol class="tema__pasos"><li>Genera estados al azar con un programa.</li><li>Calcula a mano el promedio de la pureza, un número que mide el entrelazamiento.</li><li>Compara tu fórmula con los histogramas.</li></ol>
+
+<dl class="ficha"><dt>Necesitas</dt><dd>Álgebra lineal y probabilidad.</dd><dt>Al final tendrás</dt><dd>Una fórmula deducida por ti y simulaciones que la comprueban.</dd></dl>
+<ul class="fuentes fuentes--tema"><li>O. Giraud (2007). <cite lang="en">Distribution of bipartite entanglement for random pure states</cite>. <em>Journal of Physics A</em> <strong>40</strong>, 2793–2801. <a href="https://doi.org/10.1088/1751-8113/40/11/014">DOI</a>, <a href="https://arxiv.org/abs/quant-ph/0611285">arXiv:quant-ph/0611285</a>.</li></ul>
+</div>
+</details>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="otros">
+  <h2 id="otros">Ideas fuera de la cuántica</h2>
+  <p>Estas ideas también se pueden realizar desde Panamá. Como no son nuestra especialidad, las podemos apoyar, pero no supervisar: te damos lecturas para empezar y te ayudamos a buscar un profesor del área que dirija la tesis.</p>
+<p>Las tres primeras las contamos en nuestro <a href="../estudiantes/#charla">diálogo de octubre</a>.</p>
+  <figure class="figura-grupo" data-animacion="brazo">
+    <p class="figura-titulo">Dos caminos para el mismo movimiento</p>
+    <div class="marco"><svg class="figura-panel" viewBox="0 0 480 234" role="img" aria-labelledby="brazo-t brazo-d"><title id="brazo-t">Dos caminos para el mismo movimiento</title><desc id="brazo-d">Dos brazos robóticos de dos piezas que van de la misma postura inicial a la misma postura final en el mismo tiempo. El primero mueve cada articulación a velocidad constante. El segundo sigue la geodésica y gasta menos energía.</desc><path class="p-brazo p-brazo--sombra" d="M120 150L176.7 162.1L227.9 134.8M120 150L177.1 140.1L214.5 95.7M120 150L170.7 121.9L191.5 67.7M120 150L156.6 105L155.7 47M120 150L139.8 95.5L120 41M120 150L118.1 92L79.4 48.8M120 150L99.2 95.9L48.5 67.7M120 150L80.5 107.5L23 100.3M120 150L68.8 122.8L12.1 134.8"/><path class="p-riel" d="M20 222h200"/><text class="p-rotulo" x="20" y="207">energía</text><g class="fijo p-brazo--gris"><path class="p-estela" d="M227.9 134.8L227.1 129.7L226 124.6L224.7 119.6L223.1 114.6L221.3 109.8L219.3 105L217 100.3L214.5 95.7L211.8 91.3L208.9 87L205.8 82.8L202.5 78.8L199 74.9L195.4 71.2L191.5 67.7L187.5 64.4L183.4 61.3L179 58.4L174.6 55.7L170.1 53.2L165.4 50.9L160.6 48.8L155.7 47L150.8 45.4L145.8 44.1L140.7 43L135.5 42.1L130.4 41.5L125.2 41.1L120 41L114.8 41.1L109.6 41.5L104.5 42.1L99.3 43L94.2 44.1L89.2 45.4L84.3 47L79.4 48.8L74.6 50.9L69.9 53.2L65.4 55.7L61 58.4L56.6 61.3L52.5 64.4L48.5 67.7L44.6 71.2L41 74.9L37.5 78.8L34.2 82.8L31.1 87L28.2 91.3L25.5 95.7L23 100.3L20.7 105L18.7 109.8L16.9 114.6L15.3 119.6L14 124.6L12.9 129.7L12.1 134.8"/><path class="p-brazo" d="M120 150L68.8 122.8L12.1 134.8"/><rect x="20" y="216" width="200" height="12"/><circle class="p-eje" cx="120" cy="150" r="5"/><circle class="p-eje" cx="68.8" cy="122.8" r="5"/></g><path class="p-brazo p-brazo--sombra" d="M360 150L416.7 162.1L467.9 134.8M360 150L416.8 161.7L428.7 104.9M360 150L418 149.2L389.9 98.4M360 150L412.1 124.4L356.2 108.7M360 150L394.9 103.7L339.4 120.5M360 150L367.5 92.5L322.4 129M360 150L344.7 94.1L302.6 134M360 150L323.5 104.9L275.3 137.3M360 150L308.8 122.8L252.1 134.8"/><path class="p-riel" d="M260 222h200"/><text class="p-rotulo" x="260" y="207">energía</text><g class="fijo p-brazo--azul"><path class="p-estela" d="M467.9 134.8L464.1 129.7L459.7 125L455.1 120.7L450.1 116.8L445 113.3L439.7 110.1L434.2 107.3L428.7 104.9L423.1 102.9L417.4 101.2L411.7 99.9L406.1 99L400.6 98.5L395.1 98.3L389.9 98.4L384.7 98.9L379.9 99.7L375.2 100.8L370.8 102.1L366.7 103.5L362.9 105.2L359.4 106.9L356.2 108.7L353.3 110.6L350.5 112.4L348 114.2L345.7 115.9L343.5 117.5L341.4 119.1L339.4 120.5L337.4 121.8L335.5 123.1L333.5 124.2L331.4 125.3L329.3 126.3L327.1 127.3L324.8 128.1L322.4 129L319.9 129.8L317.3 130.6L314.6 131.3L311.7 132L308.8 132.7L305.8 133.4L302.6 134L299.4 134.6L296.1 135.1L292.8 135.7L289.4 136.1L285.9 136.5L282.4 136.9L278.9 137.1L275.3 137.3L271.8 137.4L268.3 137.3L264.8 137.2L261.4 136.9L258.1 136.4L255 135.7L252.1 134.8"/><path class="p-brazo" d="M360 150L308.8 122.8L252.1 134.8"/><rect x="260" y="216" width="141.3" height="12"/><circle class="p-eje" cx="360" cy="150" r="5"/><circle class="p-eje" cx="308.8" cy="122.8" r="5"/></g></svg></div>
+    <div class="par-rotulos"><p>Cada articulación por su cuenta</p><p>Por la geodésica</p></div>
+    <figcaption><p>Los dos brazos salen de la misma postura, llegan a la misma y tardan lo mismo. El de la derecha sigue la geodésica: recoge el codo en el camino y, en promedio, necesita un 29&nbsp;% menos de energía de movimiento.</p><p class="mando"><button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Animar" hidden>Pausar</button></p></figcaption>
+  </figure>
+  <div class="pares">
+<div id="robots">
+<h3>Robots que se mueven con menos esfuerzo</h3>
+<p class="nota">Geometría diferencial</p>
+<p>¿Cuál es el camino que menos energía le cuesta a un brazo robótico? La masa del brazo define una geometría, y en ella el camino más barato entre dos posturas es una curva: una geodésica.</p>
+<ul class="fuentes fuentes--tema"><li>Y. Li, J. Qiu y S. Calinon (2024). <cite lang="en">A Riemannian Take on Distance Fields and Geodesic Flows in Robotics</cite>. <a href="https://arxiv.org/abs/2412.05197">arXiv:2412.05197</a>.</li><li>J. Choi, A. Cabrera y R. L. Hatton (2024). <cite lang="en">Riemannian Variational Calculus: Optimal Trajectories Under Inertia, Gravity, and Drag Effects</cite>. <a href="https://arxiv.org/abs/2410.09657">arXiv:2410.09657</a>.</li></ul>
+</div>
+<div id="bombas-de-agua">
+<h3>Bombas de agua que gastan menos</h3>
+<p class="nota">Control</p>
+<p>¿A qué horas conviene encender las bombas de un acueducto si la luz cuesta distinto durante el día? Un modelo aprende de los datos cómo responden los tanques, y con él se decide cuándo bombear sin que falte agua.</p>
+<ul class="fuentes fuentes--tema"><li>S. A. Putri, F. Moazeni y J. Khazaei (2024). <cite lang="en">Data-driven predictive control strategies of water distribution systems using sparse regression</cite>. <em>Journal of Water Process Engineering</em>. <a href="https://doi.org/10.1016/j.jwpe.2024.104885">DOI</a>.</li></ul>
+</div>
+<div id="sol-baterias-y-riego">
+<h3>Sol, baterías y riego</h3>
+<p class="nota">Control y probabilidad</p>
+<p>¿Cómo se reparte la energía de unos paneles solares sin saber cuánto sol habrá mañana? El pronóstico siempre trae duda. Se puede decidir cuándo cargar la batería y cuándo regar teniendo en cuenta esa duda.</p>
+<ul class="fuentes fuentes--tema"><li>P. Brown y M. Göl (2026). <cite lang="en">Bayesian probabilistic photovoltaic power forecasting and stochastic model-predictive control for an agricultural microgrid</cite>. <em>Solar Energy</em>. <a href="https://doi.org/10.1016/j.solener.2025.114197">DOI</a>.</li></ul>
+</div>
+<div id="sistemas-dinamicos">
+<h3>Sistemas dinámicos</h3>
+<p class="nota">Matemática aplicada</p>
+<p>¿Por qué un sistema que parecía estable cambia de golpe? Poblaciones, péndulos, clima: con ecuaciones cortas se estudian equilibrios, bifurcaciones y caos.</p>
+<ul class="fuentes fuentes--tema"><li>S. H. Strogatz (2018). <cite lang="en">Nonlinear Dynamics and Chaos</cite>. CRC Press. <a href="https://doi.org/10.1201/9780429492563">DOI</a>.</li></ul>
+</div>
+<div id="matematica-pura">
+<h3>Matemática pura y física teórica</h3>
+<p class="nota">Geometría, topología, relatividad</p>
+<p>¿Qué tema de un curso te dejó con ganas de más? Formas diferenciales, topología, órbitas alrededor de un agujero negro. Trae la tuya y te ayudamos a convertirla en una pregunta que quepa en una tesis.</p>
+
+</div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="propio">
+  <h2 id="propio">También puedes traer tu propia pregunta</h2>
+  <p>Escríbenos aunque la idea esté a medias. Si no sabemos del tema, te ayudamos a buscar a alguien que sí.</p>
+</section>
+</div>
+</main>
+<footer class="cierre" id="contacto">
+  <div class="caja">
+    <div class="cierre__rejilla">
+      <div>
+        <h2>Escríbenos</h2>
+        <p>Dinos en qué universidad o colegio estás y qué te gustaría investigar. Puedes escribir sin tener tema y sin haber llevado cuántica.</p>
+        <p>Si tienes un compañero o un profesor al que le pueda interesar, pásale esta página.</p>
+      </div>
+      <div>
+        <ul class="correos">
+          <li>Danesh Morales Hashemi<br><a href="mailto:danesh.moraleshashemi@uwaterloo.ca?subject=Quiero%20hacer%20una%20tesis%20en%20teor%C3%ADa">danesh.moraleshashemi@uwaterloo.ca</a></li>
+          <li>Marc Urcia<br><a href="mailto:marc.urciasoto@uwaterloo.ca?subject=Quiero%20hacer%20una%20tesis%20en%20teor%C3%ADa">marc.urciasoto@uwaterloo.ca</a></li>
+        </ul>
+        
+        <p><a class="boton" href="https://wa.me/?text=Temas%20de%20tesis%20en%20computaci%C3%B3n%20cu%C3%A1ntica%2C%20f%C3%ADsica%20y%20matem%C3%A1tica%20para%20estudiantes%20de%20Panam%C3%A1%3A%20https%3A%2F%2Fdaneshmorales.github.io%2Fquantum-panama%2Ftemas%2F">Compartir por WhatsApp</a></p>
+      </div>
+    </div>
+    <div class="pie">
+      <p>Iniciativa independiente. Las universidades e instituciones que se nombran aquí no la patrocinan ni la avalan.</p>
+      <p>Letra: Alegreya, de Juan Pablo del Peral, Huerta Tipográfica (Argentina). Mapa: World Data Bank II.</p>
+      <p>Última revisión: 25 de diciembre de 2026.</p>
+    </div>
   </div>
 </footer>
 </body>

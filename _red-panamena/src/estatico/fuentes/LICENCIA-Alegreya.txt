@@ -1,11 +1,16 @@
-Domitian
-Copyright (c) 2014, 2015 by (URW)++ Design & Development
-Copyright (c) 2019--2020 by Daniel Benjamin Miller
+Alegreya y Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica, Argentina)
 
-Se usa bajo la licencia SIL Open Font License 1.1 (una de las tres licencias
-que ofrece el autor). Los archivos .woff2 son subconjuntos latinos de los
-originales Domitian-*.otf distribuidos con TeX Live.
+Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
+Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
 
+Los archivos .woff2 son subconjuntos latinos de los originales .otf distribuidos con TeX Live.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
 

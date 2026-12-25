@@ -8,8 +8,23 @@ import { monograma } from './graficos.mjs';
 export const boton = (href, contenido, variante = 'primario') =>
   `<a class="boton boton--${variante}" href="${href}">${contenido}</a>`;
 
+export function flecha(direccion = 'derecha') {
+  return `<svg class="flecha flecha--${direccion}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>`;
+}
+
+export function enlacePropuesta(ctx) {
+  const pdf = 'materiales/propuesta-red-panamena.pdf';
+  if (!ctx.materiales.has(pdf)) return '';
+  return `<a class="documento" href="${ctx.raiz}${pdf}">
+    <svg width="34" height="40" viewBox="0 0 34 40" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
+      <path d="M4 2h16l10 10v26H4zM20 2v10h10M10 19h14M10 24h14M10 29h8"/>
+    </svg>
+    <span>Propuesta de colaboración<small>PDF · 1 página</small></span>${flecha('diagonal')}
+  </a>`;
+}
+
 export const enlaceFlecha = (href, contenido) =>
-  `<a class="enlace-flecha" href="${href}">${contenido}<span aria-hidden="true"> →</span></a>`;
+  `<a class="enlace-flecha" href="${href}">${contenido} ${flecha()}</a>`;
 
 // Encabezado de página interior.
 export function cabeceraPagina({ etiqueta, titulo, entrada, migas, extra = '' }) {
@@ -36,7 +51,7 @@ export function etiquetasTema(tema, { compactas = false } = {}) {
   return `<ul class="chips${compactas ? ' chips--compactas' : ''}" aria-label="Etiquetas">${[...i, ...t].join('')}</ul>`;
 }
 
-// Fila de tema para el catálogo y la portada. `datos` añade atributos de filtrado.
+// Fila de tema para el catálogo. `datos` añade atributos de filtrado.
 export function filaTema(tema, ctx, { nivel = 'h3', datos = false } = {}) {
   const atributos = datos
     ? ` data-tema data-intereses="${tema.intereses.join(' ')}" data-tipos="${tema.tipos.join(' ')}" data-texto="${esc(normalizar(unir([
@@ -50,7 +65,7 @@ export function filaTema(tema, ctx, { nivel = 'h3', datos = false } = {}) {
     <${nivel} class="fila-tema__titulo"><a href="${ctx.raiz}temas/${tema.slug}/"><span class="visualmente-oculto">Tema ${tema.numero}: </span>${tema.titulo}</a></${nivel}>
     <p class="fila-tema__pregunta">${tema.pregunta}</p>
     ${etiquetasTema(tema, { compactas: true })}
-    ${tema.entrada ? `<p class="fila-tema__nota">Buena entrada</p>` : ''}
+    ${tema.entrada ? `<p class="fila-tema__nota">Para empezar</p>` : ''}
   </div>
 </li>`;
 }
