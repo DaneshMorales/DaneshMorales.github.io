@@ -2,12 +2,13 @@
 
 Sitio de la iniciativa de Danesh Morales Hashemi y Marc Urcia para que en Panamá se investigue más en cuántica, física y matemática. Es estático: no tiene servidor, cuentas, analítica ni servicios externos, y funciona completo sin JavaScript.
 
-## Las tres páginas
+## Las cuatro páginas
 
 | Página | Para quién | Trato |
 | --- | --- | --- |
 | `/` La propuesta | Profesores, decanos y autoridades | usted |
 | `/temas/` Temas de tesis | Estudiantes y asesores: 14 temas de computación cuántica que pueden supervisar, y 5 ideas de otras áreas que pueden apoyar | tú |
+| `/carreras/` Por carrera | Estudiantes de Matemática y Física de la UP y de Ingeniería de la UTP, y sus profesores: para qué sirve cada materia y cinco maneras de construir una computadora cuántica, con dibujos que se mueven | tú |
 | `/estudiantes/` Para estudiantes | Universidad, colegio y panameños afuera: por qué estudiar cuántica, con datos, primeros pasos, convocatorias, material y el diálogo en YouTube | tú |
 
 Las direcciones de la versión anterior (`/vision/`, `/equipo/`, `/temas/codigos-css/`…) siguen funcionando: cada una lleva a la parte equivalente. Se definen en `sitio.mjs`.
@@ -36,7 +37,8 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 | Fuentes numeradas de la portada | `fuentes.mjs` |
 | Los temas de tesis, los de cuántica y los demás | `temas.mjs` |
 | Artículos y datos de los temas | `referencias.mjs` |
-| Textos de las otras dos páginas | `textos-temas.mjs`, `textos-estudiantes.mjs` |
+| Textos de las otras tres páginas | `textos-temas.mjs`, `textos-carreras.mjs`, `textos-estudiantes.mjs` |
+| Citas de otros textos y enlaces a definiciones, en «Por carrera» | `citas.mjs` |
 | Artículos sobre cuántica por año y por país | `publicaciones.mjs`; lo escribe un programa, no se edita a mano |
 | Convocatorias, material, colegio, consejos | `recursos.mjs` |
 | El diálogo de octubre de 2026: video y capítulos | `charla.mjs` |
@@ -45,6 +47,8 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 
 - **Integrantes.** Para sumar a alguien, copia un bloque de `integrantes.mjs` y cambia los datos. Pídele permiso antes.
 - **Citas.** En la portada se cita escribiendo `[[clave]]`, con una clave de `fuentes.mjs`. Los números y la lista final se arman solos, y la compilación avisa si una clave no existe o si una fuente quedó sin citar.
+- **«Por carrera».** Lo que explica un concepto es una cita de `citas.mjs`, copiada tal cual y con su enlace, o una frase que ya estaba en el sitio. En `textos-carreras.mjs` solo se escribe lo que hace cada dibujo. Los temas de tesis se ponen por su `slug`, y el título y la pregunta salen de `temas.mjs`. Todo corte se marca con […]. Wikipedia pide decir de dónde sale el texto y que su licencia es CC BY-SA 4.0: está al final de la página. La revista *¿Cómo ves?* permite copiar sus textos sin fines de lucro, con la fuente completa y la dirección.
+- **Materias.** Los nombres son los de los planes oficiales: [Matemática](https://facciencias.up.ac.pa/sites/facciencias/files/arch-img-ciencias/lic/Plan%20V.%20LIC.MAT.%207-16.pdf) y [Física](https://facciencias.up.ac.pa/sites/facciencias/files/2025-06/PLAN%20DE%20ESTUDIO%20LIC.%20FISICA.pdf) de la UP; de la UTP, los de 2025 de las facultades de [Eléctrica](https://fie.utp.ac.pa/), [Mecánica](https://fim.utp.ac.pa/sites/fim.utp.ac.pa/files/documentos/2025/pdf/utp-fim-ing-mecanica-2025.pdf) y [Sistemas](https://fisc.utp.ac.pa/licenciatura-en-ingenieria-de-sistemas-y-computacion). Si cambia un plan, revísalos.
 - **Convocatorias.** Si pones `cierre` (AAAA-MM-DD), la página dice cuántos días faltan y el texto cambia solo a `estadoCerrado` cuando pasa la fecha. Al revisar los plazos, actualiza `revisado` en `sitio.mjs` y la fecha que aparece en `textos-estudiantes.mjs`.
 - **WhatsApp.** Pega la invitación en `whatsapp`, dentro de `sitio.mjs`. Mientras esté vacío no aparece el botón para entrar al grupo.
 - **Temas.** El `slug` es parte de la dirección (`/temas/#codigos-css`). No lo cambies una vez publicado.
@@ -58,14 +62,16 @@ Están en la página de estudiantes, y dos de ellos también en la portada. Se r
 3. **Los textos.** Las cifras escritas en `textos-estudiantes.mjs` y en la pregunta «¿No es muy pronto…?» de `propuesta.mjs` se cambian a mano. `npm run check` avisa si los artículos o los países ya no coinciden con los datos.
 4. **Los próximos diez años.** La tira empieza en 2027. Cada enero cambia `desde` y `hasta`, dentro de `camino`, y revisa las frases «Estarías…».
 
-En el mapa, Panamá es un punto rojo que siempre mide lo mismo. OpenAlex le asigna un artículo en 2025 que en realidad es de Costa Rica; está corregido en `publicaciones.py`, con la explicación.
+En el mapa cada país se pinta según sus artículos: mientras más oscuro, más artículos. Los tramos están en `src/estatico/js/mundo.js` y los colores en `estilos.css` (`--tramo-0` a `--tramo-5`). Panamá lleva siempre el borde rojo, aunque un año no tenga artículos. OpenAlex le asigna un artículo en 2025 que en realidad es de Costa Rica; está corregido en `publicaciones.py`, con la explicación.
 
 ## Figuras
 
 Los colores significan lo mismo en todo el sitio: **azul, lo que funciona o lo que ya hay; rojo, el error o el cambio**. No los uses para otra cosa.
 
 - `src/plantillas/graficos.mjs` dibuja las figuras fijas, en SVG. Son las que se ven sin JavaScript, en papel y en los PDF.
-- `scripts/figuras/mapa.py` genera el mapa de Panamá, y `mundo.py` el del mundo, a partir de World Data Bank II (dominio público).
+- Las de «Por carrera» están en `graficos-carreras.mjs`. Lo que se mueve lo dibuja la misma escena que usa el navegador, detenida en un instante (`lienzo-svg.mjs`), así que la figura fija y la animada siempre dicen lo mismo. El instante se escoge en `en`.
+- `scripts/figuras/mapa.py` genera el mapa de Panamá a partir de World Data Bank II (dominio público).
+- `scripts/figuras/mundo.mjs` genera los países del mapa del mundo a partir de Natural Earth (dominio público), las regiones a las que se acerca y los nombres que se ven en cada una. Para agregar una región basta con ponerla en `VISTAS` y darle nombre en `textos-estudiantes.mjs`.
 - `scripts/figuras/iconos.mjs` genera el icono y las páginas con que se hicieron los PNG. Si cambia el nombre, hay que volver a hacer `img/social.png`, la imagen que sale al compartir el enlace.
 
 ## Animaciones
@@ -80,11 +86,16 @@ Cada una tiene su archivo en `src/estatico/js/`. Una página carga solo las suya
 | `silicio.js` | El transistor y los dos qubits de silicio | portada, C-TASC |
 | `red.js` | El mapa de las metas | portada |
 | `toro.js`, `ruido.js`, `esferas.js`, `brazo.js` | Una figura por grupo de temas | temas |
+| `cuadrado.js` | El cuadrado que se voltea con X y con Z, y las cuatro matrices de Pauli | por carrera |
+| `rosca.js`, `potencias.js` | Las curvas de la rosca y el reloj que encuentra factores | por carrera |
+| `transmon.js`, `iones.js`, `atomos.js`, `fotones.js`, `rmn.js` | Las cinco computadoras cuánticas | por carrera |
+| `nevera.js` | El ruido que baja por el cable hasta el qubit | por carrera |
 | `qubit.js` | El qubit como vector | estudiantes |
 | `anios.js` | Las gráficas que avanzan año por año: el mapa del mundo con sus columnas y el dinero a empresas | estudiantes |
 | `camino.js` | Dónde estarías en los próximos diez años | estudiantes |
 
 - `lienzo.js` es la base de las figuras: solo dibujan mientras están en pantalla, y cada una tiene un botón para pausarla.
+- `nube.js` es lo que comparten las de «Por carrera»: las nubes de puntos, los pulsos y el paso que se enciende. En la banda oscura, el 0 es blanco y el 1 es rojo.
 - Las cuentas son de verdad. Los archivos que terminan en `-fisica.js` las hacen, y los usan tanto la animación como la figura fija.
 - Si alguien pidió «menos movimiento» en su teléfono o computadora, no se mueve nada hasta que pulsa «Animar» o «Repetir».
 - Los títulos grandes (`h1`, `h2` y los de cada razón) se quedan quietos a propósito.

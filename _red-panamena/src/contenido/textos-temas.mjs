@@ -7,6 +7,7 @@ export const textosTemas = {
   entrada:
     'Catorce temas de computación cuántica para una tesis de licenciatura y, al final, ideas de otras áreas que podemos apoyar. Ninguno necesita laboratorio: se trabajan con lápiz, papel y una laptop.',
   pdf: 'Todos los temas en un PDF',
+  porCarrera: '¿Cuál va con tu carrera?',
 
   comoFunciona: {
     titulo: 'Cómo trabajamos',

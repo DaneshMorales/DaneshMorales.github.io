@@ -1,7 +1,7 @@
 // Un qubit como vector. La flecha es el estado; cada punto, una medida con el qubit recién preparado.
 // Si la flecha forma un ángulo θ con el eje 0, sale 0 con probabilidad cos²θ y 1 con probabilidad sen²θ.
 
-import { lienzo, suave } from './lienzo.js?v=fd926616c3';
+import { lienzo, suave } from './lienzo.js?v=2382bc2b04';
 
 const AZUL = '#1547b0', TINTA = '#15181f', GRIS = '#7c8596';
 const TOTAL = 100, RITMO = 34, ANGULOS = [35, 62, 12, 45, 78];

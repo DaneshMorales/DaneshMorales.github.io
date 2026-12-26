@@ -30,14 +30,16 @@ export const textosEstudiantes = {
       ],
       figura: {
         titulo: 'Artículos de computación e información cuántica en revistas científicas',
-        descripcion: 'Mapa del mundo con Panamá en el centro. Cada país tiene un círculo del tamaño de los artículos que publicó en 2025. Los mayores son China y Estados Unidos; les siguen Alemania, India y el Reino Unido. En 2000 publicaban 43 países y territorios; en 2025, 107.',
-        // Nombres en el mapa: texto, x, y, alineación y, en el teléfono, cuánto se apartan de su círculo
-        rotulos: [['China', 70, 62, 'middle', 0, -20], ['Estados Unidos', 422, 101, 'end', -14, 4], ['Europa', 648, 58, 'end', -4, 0], ['India', 938, 194, 'middle', -8, 26]],
+        descripcion: 'Mapa del mundo. Cada país está pintado según los artículos que publicó en 2025: mientras más oscuro, más artículos. Los que más publican son China y Estados Unidos; les siguen Alemania, India y el Reino Unido. En 2000 publicaban 43 países y territorios; en 2025, 107.',
+        // Los nombres del mapa y lo que se ve al acercarse se escogen en scripts/figuras/mundo.mjs
+        tramos: 'Artículos de cada país en el año',
+        acercar: 'Acércate a una región',
+        vistas: { mundo: 'Mundo', centroamerica: 'Centroamérica', suramerica: 'Suramérica', europa: 'Europa', asia: 'Asia', africa: 'África' },
         columnas: 'Artículos por año, de 741 en el año 2000 a 8,592 en 2025.',
         unidad: 'artículos',
         control: 'Escoge un año',
-        pista: 'Señala o toca un círculo para ver de qué país es.',
-        leyenda: 'El tamaño de cada círculo es el número de artículos con algún autor en ese país. Cuenta hecha con <a href="https://openalex.org">OpenAlex</a>, una base de datos abierta, el 25 de diciembre de 2026.',
+        pista: 'Toca un país para acercarte y ver cuántos publicó.',
+        leyenda: 'Mientras más oscuro el país, más artículos con algún autor allí. Cuenta hecha con <a href="https://openalex.org">OpenAlex</a>, una base de datos abierta, el 25 de diciembre de 2026.',
         enlaceConsulta: 'Ver la consulta',
       },
     },
@@ -127,7 +129,7 @@ export const textosEstudiantes = {
     },
 
     datos: 'Los números, año por año',
-    cierre: 'Si quieres probar, empieza por los <a href="{{raiz}}temas/">catorce temas de tesis</a> o <a href="#contacto">escríbenos</a>.',
+    cierre: 'Si quieres probar, mira <a href="{{raiz}}carreras/">para qué sirve lo que ya estudias</a>, escoge uno de los <a href="{{raiz}}temas/">catorce temas de tesis</a> o <a href="#contacto">escríbenos</a>.',
   },
 
   empezar: {

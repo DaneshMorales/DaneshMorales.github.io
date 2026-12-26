@@ -6,7 +6,8 @@ import { oportunidades, cursos, lecturas, colegio, volver, consejos } from '../.
 import { charla } from '../../contenido/charla.mjs';
 import * as publicaciones from '../../contenido/publicaciones.mjs';
 import { botonPausa, botonRepetir, columnas, miles } from '../componentes.mjs';
-import { unQubit, mapaMundo, pais } from '../graficos.mjs';
+import { unQubit, mapaMundo, vistasMundo, pais } from '../graficos.mjs';
+import { TRAMOS } from '../../estatico/js/mundo.js';
 import { conRaiz, parrafos, enlace, esc, tamanoArchivo } from '../utilidades.mjs';
 
 export const ruta = 'estudiantes/';
@@ -35,7 +36,13 @@ function figuraPublicaciones(f) {
   return `<figure class="figura-grupo anual" data-animacion="anios" data-desde="${publicaciones.desde}" data-unidad="${f.unidad}" data-paises="${cuentaPaises.join(' ')}">
   <p class="figura-titulo">${f.titulo}</p>
   <p class="anual__lectura"><b data-anio>${ultimo}</b> <span data-lectura>${miles(publicaciones.articulos.at(-1))} ${f.unidad}, de ${cuentaPaises.at(-1)} países y territorios</span></p>
-  ${mapaMundo({ titulo: f.titulo, descripcion: f.descripcion, paises: publicaciones.paises, rotulos: f.rotulos })}
+  <div class="mando mando--vistas" role="group" aria-label="${f.acercar}" data-con-js hidden>
+    ${Object.entries(vistasMundo).map(([v, { caja, paises }]) => `<button class="mando__boton" type="button" data-vista="${v}" data-caja="${caja.join(' ')}"${paises && ` data-paises="${paises}"`} aria-pressed="${v === 'mundo'}">${f.vistas[v]}</button>`).join('\n    ')}
+  </div>
+  ${mapaMundo({ titulo: f.titulo, descripcion: f.descripcion, series: publicaciones.paises })}
+  <ul class="tramos" aria-label="${f.tramos}">
+    ${[0, ...TRAMOS].map((n, i, todos) => `<li style="--c:var(--tramo-${i})">${i === 0 ? '0' : todos[i + 1] ? `${miles(n)}–${miles(todos[i + 1] - 1)}` : `${miles(n)} o más`}</li>`).join('\n    ')}
+  </ul>
   <p class="anual__letrero" data-con-js data-letrero hidden>${f.pista}</p>
   ${columnas(publicaciones.articulos, { desde: publicaciones.desde, descripcion: f.columnas, anios: publicaciones.articulos.map((_, i) => publicaciones.desde + i).filter((a) => a % 5 === 0), cifras: [0, publicaciones.articulos.length - 1] })}
   <div class="mando mando--deslizar mando--azul anual__control" style="--n:${publicaciones.articulos.length}" data-con-js hidden>

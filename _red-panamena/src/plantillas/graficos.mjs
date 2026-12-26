@@ -11,8 +11,8 @@ import { extremos, intento } from '../estatico/js/toro-fisica.js';
 import { ingenuo, uniforme, proyectar } from '../estatico/js/esferas.js';
 import { caminos, puntos as articulaciones, energia } from '../estatico/js/brazo-fisica.js';
 import { FIGURA as Q, lugar as lugarMedida, probabilidad, nivel } from '../estatico/js/qubit.js';
-import { alto as altoMundo, paso as pasoMundo, tierra as tierraMundo, lugares } from '../contenido/mundo-geometria.mjs';
-import { radio } from '../estatico/js/mundo.js';
+import * as mundo from '../contenido/mundo-geometria.mjs';
+import { tramo } from '../estatico/js/mundo.js';
 import { esc } from './utilidades.mjs';
 
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -167,24 +167,26 @@ export function mapaRed({ id = 'red', titulo, descripcion, ciudades, lineas, afu
 }
 
 // --- El mundo, según lo que publica cada país -------------------------------------------
-// Un círculo por país o territorio, con su serie de años para la animación. Se ve el último año.
-// Panamá va aparte y del mismo tamaño siempre, para que se encuentre.
-const nombrePais = new Intl.DisplayNames(['es'], { type: 'region' });
-const NOMBRES = { HK: 'Hong Kong', MO: 'Macao', US: 'Estados Unidos' };
+// Cada país o territorio se pinta según sus artículos del último año, y lleva su serie de años para la animación.
+// Los diminutos, como Singapur, llevan además un punto que mide lo mismo aunque el mapa se acerque.
+export const vistasMundo = mundo.vistas;
+const nombrePais = new Intl.DisplayNames(['es-PA'], { type: 'region' });
+const NOMBRES = { HK: 'Hong Kong', MO: 'Macao', US: 'Estados Unidos' }, CORTOS = { US: 'EE. UU.', DO: 'Rep. Dominicana' };
 export const pais = (codigo) => NOMBRES[codigo] ?? nombrePais.of(codigo);
 
-export function mapaMundo({ id = 'mundo', titulo, descripcion, paises, rotulos }) {
-  const [px, py] = lugares.PA;
-  const circulos = Object.entries(paises).filter(([p]) => p !== 'PA').map(([p, serie]) => {
-    const [x, y] = lugares[p], n = serie.split(' ').map(Number);
-    return { p, x, y, serie, r: r1(radio(n.at(-1))), mayor: Math.max(...n) };
-  }).sort((a, b) => b.mayor - a.mayor);
-  return `<svg class="mapa mundo" viewBox="0 -6 1000 ${altoMundo + 6}" role="img" aria-labelledby="${id}-t ${id}-d">`
+export function mapaMundo({ id = 'mundo', titulo, descripcion, series }) {
+  const sinLugar = Object.keys(series).filter((p) => !mundo.paises[p]);
+  if (sinLugar.length) throw new Error(`Hay países con artículos que no están en el mapa: ${sinLugar.join(', ')}. Se dibujan en scripts/figuras/mundo.mjs.`);
+  const ultimo = (p) => Number(series[p]?.split(' ').at(-1) ?? 0), color = (p) => `style="--c:var(--tramo-${tramo(ultimo(p))})"`;
+  const datos = (p) => (p ? ` data-codigo="${p}" data-pais="${esc(pais(p))}"${series[p] ? ` data-serie="${series[p]}"` : ''}` : '');
+  const rotulo = ([p, x, y, ancla, soloAncho]) => `<text class="w-rotulo${p === 'PA' ? ' w-rotulo--panama' : ''}${soloAncho ? ' w-rotulo--ancho' : ''}" x="${x}" y="${y}" text-anchor="${ancla}">${esc(CORTOS[p] ?? pais(p))}</text>`;
+  return `<svg class="mapa mundo" viewBox="${vistasMundo.mundo.caja.join(' ')}" style="--ancho:${vistasMundo.mundo.caja[2]}" role="img" aria-labelledby="${id}-t ${id}-d">`
     + `<title id="${id}-t">${esc(titulo)}</title><desc id="${id}-d">${esc(descripcion)}</desc>`
-    + `<path class="w-tierra" stroke-width="${r1(pasoMundo * 0.56)}" stroke-dasharray="0 ${r1(2 * pasoMundo)}" d="${tierraMundo}"/>`
-    + `<g class="w-paises">${circulos.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="${c.r}" data-pais="${esc(pais(c.p))}" data-serie="${c.serie}"/>`).join('')}</g>`
-    + rotulos.map(([t, x, y, ancla, dx, dy]) => `<text class="w-rotulo" style="--dx:${dx}px;--dy:${dy}px" x="${x}" y="${y}" text-anchor="${ancla}">${esc(t)}</text>`).join('')
-    + `<circle class="w-panama" cx="${px}" cy="${py}" r="7.5"/><text class="w-rotulo w-rotulo--panama" x="${px - 14}" y="${py + 6}" text-anchor="end">Panamá</text></svg>`;
+    + `<g class="w-paises">${Object.entries(mundo.paises).map(([p, d]) => `<path ${color(p)}${datos(p)} d="${d}"/>`).join('')}</g>`
+    + `<path class="w-panama" d="${mundo.paises.PA}"/><path class="w-marca" d=""/>`
+    + `<g class="w-puntos">${Object.entries(mundo.lugares).filter(([p, [, , diminuto]]) => diminuto && series[p]).map(([p, [x, y]]) => `<path class="w-punto" ${color(p)}${datos(p)} d="M${x} ${y}h0"${ultimo(p) ? '' : ' hidden'}/>`).join('')}</g>`
+    + Object.entries(mundo.rotulos).map(([v, lista]) => `<g data-rotulos="${v}"${v === 'mundo' ? '' : ' hidden'}>${lista.map(rotulo).join('')}</g>`).join('')
+    + '</svg>';
 }
 
 // --- Figuras de los temas de tesis ---------------------------------------------

@@ -17,7 +17,7 @@ export const sitio = {
   rutaBase: '/quantum-panama/',
 
   // Fecha de la última revisión del contenido (AAAA-MM-DD). Se muestra en el pie.
-  revisado: '2026-12-25',
+  revisado: '2026-12-26',
 
   // Invitación a un grupo de WhatsApp. Vacío = no se muestra ningún enlace.
   whatsapp: '',
@@ -27,6 +27,7 @@ export const sitio = {
 export const navegacion = [
   { ruta: '', texto: 'La propuesta' },
   { ruta: 'temas/', texto: 'Temas de tesis' },
+  { ruta: 'carreras/', texto: 'Por carrera' },
   { ruta: 'estudiantes/', texto: 'Para estudiantes' },
 ];
 

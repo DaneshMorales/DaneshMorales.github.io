@@ -207,7 +207,7 @@ export const propuesta = {
       },
       {
         pregunta: '¿Qué debe saber un estudiante para empezar?',
-        respuesta: 'Álgebra lineal y algo de programación. Lo mejor es empezar en segundo o tercer año; la mecánica cuántica se aprende en el camino.',
+        respuesta: 'Álgebra lineal y algo de programación. Lo mejor es empezar en segundo o tercer año; la mecánica cuántica se aprende en el camino. En Matemática, Física e Ingeniería hay otras materias que ayudan: <a href="{{raiz}}carreras/">para qué sirve cada una</a>.',
       },
       {
         pregunta: '¿Y los grupos que ya existen?',

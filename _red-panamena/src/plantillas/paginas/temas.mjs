@@ -67,7 +67,7 @@ export function render(ctx) {
 <div class="portada">
   <h1>${t.titulo}</h1>
   <p class="entrada">${conRaiz(t.entrada, ctx)}</p>
-  ${ctx.materiales.has(PDF) ? `<ul class="accesos"><li><a href="${ctx.raiz}${PDF}">${t.pdf}</a> (${tamanoArchivo(ctx.materiales.get(PDF))})</li></ul>` : ''}
+  <ul class="accesos">${ctx.materiales.has(PDF) ? `<li><a href="${ctx.raiz}${PDF}">${t.pdf}</a> (${tamanoArchivo(ctx.materiales.get(PDF))})</li>` : ''}<li><a href="${ctx.raiz}carreras/">${t.porCarrera}</a></li></ul>
 </div>
 
 <section class="seccion" aria-labelledby="trabajamos">

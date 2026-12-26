@@ -13,6 +13,7 @@ import { fuentes } from '../src/contenido/fuentes.mjs';
 import { documento, redireccion } from '../src/plantillas/layout.mjs';
 import * as inicio from '../src/plantillas/paginas/inicio.mjs';
 import * as temasPagina from '../src/plantillas/paginas/temas.mjs';
+import * as carreras from '../src/plantillas/paginas/carreras.mjs';
 import * as estudiantes from '../src/plantillas/paginas/estudiantes.mjs';
 import * as error404 from '../src/plantillas/paginas/error404.mjs';
 
@@ -23,7 +24,7 @@ const DIST = path.resolve(RAIZ, process.env.SALIDA || 'dist');
 // Marca que identifica una carpeta generada por este script (y que, por tanto, se puede vaciar).
 const MARCA = '.generado-por-quantum-panama';
 
-const paginas = [inicio, temasPagina, estudiantes, error404];
+const paginas = [inicio, temasPagina, carreras, estudiantes, error404];
 
 // --- Validación del contenido -------------------------------------------
 function validar() {

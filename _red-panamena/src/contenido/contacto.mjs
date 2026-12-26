@@ -29,6 +29,6 @@ export const contacto = {
 
   pie: [
     'Iniciativa independiente. Las universidades e instituciones que se nombran aquí no la patrocinan ni la avalan.',
-    'Letra: Alegreya, de Juan Pablo del Peral, Huerta Tipográfica (Argentina). Mapa: World Data Bank II.',
+    'Letra: Alegreya, de Juan Pablo del Peral, Huerta Tipográfica (Argentina). Mapas: World Data Bank II y Natural Earth.',
   ],
 };
