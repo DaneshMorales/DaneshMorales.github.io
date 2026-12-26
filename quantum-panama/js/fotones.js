@@ -1,9 +1,9 @@
 // Fotones, de uno en uno, por un chip con dos guías de luz. Aquí 0 y 1 son los dos caminos.
 // El retraso de uno de ellos decide por dónde salen. La física está en fotones-fisica.js.
 
-import { suave } from './lienzo.js?v=2382bc2b04';
-import { separacion, abajo, RETRASO, DETECTOR, CENTRO, LEJOS } from './fotones-fisica.js?v=2382bc2b04';
-import { crearNube, pintarNubes, campana, puntos, montar, BLANCO, ROJO, LUZ } from './nube.js?v=2382bc2b04';
+import { suave } from './lienzo.js?v=9c77bc0869';
+import { separacion, abajo, RETRASO, DETECTOR, CENTRO, LEJOS } from './fotones-fisica.js?v=9c77bc0869';
+import { crearNube, pintarNubes, campana, puntos, montar, BLANCO, ROJO, LUZ } from './nube.js?v=9c77bc0869';
 
 const FILA = 18; // puntos que caben junto a cada detector
 const VELOCIDAD = 165, CADA = 1.05; // unidades y segundos entre un fotón y el siguiente

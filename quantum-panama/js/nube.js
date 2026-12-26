@@ -5,7 +5,7 @@
 // un 1, así que una nube mitad y mitad es una superposición. Los puntos aparecen y desaparecen porque son
 // posiciones sorteadas.
 
-import { lienzo } from './lienzo.js?v=2382bc2b04';
+import { lienzo } from './lienzo.js?v=9c77bc0869';
 
 export const BLANCO = '#ffffff', ROJO = '#ff8f86', LUZ = '#9db7ff', NOCHE = '#0b1a40', RADIO = 2.1;
 

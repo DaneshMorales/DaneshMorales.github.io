@@ -1,13 +1,13 @@
 // Un cuadrado que se voltea con X y con Z, y la rueda de sus ocho posiciones, cada una con el nombre de su Pauli.
 
-import { suave } from './lienzo.js?v=2382bc2b04';
-import { RUEDA, PAULIS, nombre, mover, amedias, aplicar, por } from './cuadrado-fisica.js?v=2382bc2b04';
-import { rotulo, montar } from './nube.js?v=2382bc2b04';
+import { suave } from './lienzo.js?v=9c77bc0869';
+import { RUEDA, PAULIS, nombre, mover, amedias, aplicar, por } from './cuadrado-fisica.js?v=9c77bc0869';
+import { rotulo, montar } from './nube.js?v=9c77bc0869';
 
 const AZUL = '#1547b0', ROJO = '#d0202c', CLARO = '#e6ecfa', GRIS = '#7c8596';
 export const CUADRO = [122, 132, 58], ANILLO = [352, 132, 98], CHICO = 17, NOMBRE = 60;
 // Una P, que se ve distinta en cada una de las ocho posiciones.
-const LETRA = [[-0.32, -0.6], [-0.32, 0.6], [0.1, 0.6], ...Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (0.5 - i / 8); return [0.1 + 0.32 * Math.cos(a), 0.28 + 0.32 * Math.sin(a)]; }), [0.1, -0.04], [-0.32, -0.04]];
+const LETRA = [[-0.32, -0.6], [-0.32, 0.6], [0.1, 0.6], ...Array.from({ length: 17 }, (_, i) => { const a = Math.PI * (0.5 - i / 16); return [0.1 + 0.32 * Math.cos(a), 0.28 + 0.32 * Math.sin(a)]; }), [0.1, -0.04], [-0.32, -0.04]];
 const ESQUINAS = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 
 export const enRueda = (k, r = ANILLO[2]) => { const a = (Math.PI / 4) * k - Math.PI / 2; return [ANILLO[0] + r * Math.cos(a), ANILLO[1] + r * Math.sin(a)]; };

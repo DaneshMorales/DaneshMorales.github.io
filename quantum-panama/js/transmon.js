@@ -1,9 +1,9 @@
 // Un qubit superconductor: el chip a la izquierda y sus niveles de energía a la derecha.
 // La física está en transmon-fisica.js. Un pulso de microondas gira el estado en proporción a su área.
 
-import { guion } from './lienzo.js?v=2382bc2b04';
-import { resolver, densidad, angulos } from './transmon-fisica.js?v=2382bc2b04';
-import { crearNube, pintarNubes, pulso, area, campana, montar, LUZ } from './nube.js?v=2382bc2b04';
+import { guion } from './lienzo.js?v=9c77bc0869';
+import { resolver, densidad, angulos } from './transmon-fisica.js?v=9c77bc0869';
+import { crearNube, pintarNubes, pulso, area, campana, montar, LUZ } from './nube.js?v=9c77bc0869';
 
 // Del ángulo y la energía (en gigahercios) al dibujo.
 export const X = (f) => 340 + 66 * f, Y = (E) => 232 - 16 * (E + 12.5);

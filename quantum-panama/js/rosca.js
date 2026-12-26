@@ -1,9 +1,9 @@
 // Tres curvas sobre una rosca: una se encoge hasta desaparecer y dos no pueden, por más que se muevan.
 // La geometría está en rosca-fisica.js.
 
-import { guion, suave } from './lienzo.js?v=2382bc2b04';
-import { FIGURA, enFigura, seVe, curvas } from './rosca-fisica.js?v=2382bc2b04';
-import { montar } from './nube.js?v=2382bc2b04';
+import { guion, suave } from './lienzo.js?v=9c77bc0869';
+import { FIGURA, enFigura, seVe, curvas } from './rosca-fisica.js?v=9c77bc0869';
+import { montar } from './nube.js?v=9c77bc0869';
 
 const AZUL = '#1547b0', ROJO = '#d0202c', FRENTE = -Math.PI / 2;
 const TAU = 2 * Math.PI;

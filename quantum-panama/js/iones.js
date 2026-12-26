@@ -1,9 +1,9 @@
 // Cinco iones atrapados sobre un chip. Dos láseres tocan dos iones, la fila se mueve y los dos quedan enlazados.
 // Al leer, brillan los que están en 1. Las posiciones y los movimientos salen de iones-fisica.js.
 
-import { guion, suave } from './lienzo.js?v=2382bc2b04';
-import { equilibrio, JUNTOS, ACORDEON } from './iones-fisica.js?v=2382bc2b04';
-import { crearNube, pintarNubes, gota, montar, LUZ, ROJO } from './nube.js?v=2382bc2b04';
+import { guion, suave } from './lienzo.js?v=9c77bc0869';
+import { equilibrio, JUNTOS, ACORDEON } from './iones-fisica.js?v=9c77bc0869';
+import { crearNube, pintarNubes, gota, montar, LUZ, ROJO } from './nube.js?v=9c77bc0869';
 
 export const ALTURA = 118;
 export const ESCALA = 84;

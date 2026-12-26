@@ -1,9 +1,9 @@
 // Resonancia magnética nuclear. Un pulso de radio inclina los núcleos; al girar, inducen una señal en la bobina.
 // La física está en rmn-fisica.js.
 
-import { guion } from './lienzo.js?v=2382bc2b04';
-import { flecha, GIRO } from './rmn-fisica.js?v=2382bc2b04';
-import { crearNube, pintarNubes, gota, pulso, area, montar, BLANCO, NOCHE, LUZ } from './nube.js?v=2382bc2b04';
+import { guion } from './lienzo.js?v=9c77bc0869';
+import { flecha, GIRO } from './rmn-fisica.js?v=9c77bc0869';
+import { crearNube, pintarNubes, gota, pulso, area, montar, BLANCO, NOCHE, LUZ } from './nube.js?v=9c77bc0869';
 
 export const CENTRO = [118, 125], BOBINA = 62, PANTALLA = [270, 62, 200, 126];
 const LARGO = 100, ESCUCHA = 6.6, LARGA = 68; // largo del pulso, segundos que se escucha y largo de la flecha

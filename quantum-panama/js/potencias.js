@@ -1,9 +1,9 @@
 // Un reloj con tantas horas como el número que se quiere factorizar. Se empieza en el 1 y se multiplica siempre
 // por lo mismo: el largo de la vuelta hasta volver al 1 da los factores. Las cuentas están en potencias-fisica.js.
 
-import { suave } from './lienzo.js?v=2382bc2b04';
-import { vuelta, factores, CASOS } from './potencias-fisica.js?v=2382bc2b04';
-import { rotulo, montar } from './nube.js?v=2382bc2b04';
+import { suave } from './lienzo.js?v=9c77bc0869';
+import { vuelta, factores, CASOS } from './potencias-fisica.js?v=9c77bc0869';
+import { rotulo, montar } from './nube.js?v=9c77bc0869';
 
 const AZUL = '#1547b0', ROJO = '#d0202c', TINTA = '#15181f', GRIS = '#7c8596';
 const CENTRO = [150, 152], RADIO = 112, TEXTO = 388, SALTO = 0.85, PAUSA = 4.5;

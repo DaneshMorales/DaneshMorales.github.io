@@ -1,8 +1,8 @@
 // El cable que baja hasta un qubit superconductor. El calor baja por él como ruido, en rojo, y en cada piso de la
 // nevera un atenuador frena casi todo. Las cuentas están en nevera-fisica.js; aquí se ven sin números.
 
-import { ruido, falla } from './nevera-fisica.js?v=2382bc2b04';
-import { crearNube, pintarNubes, gota, campana, puntos, rotulo, montar } from './nube.js?v=2382bc2b04';
+import { ruido, falla } from './nevera-fisica.js?v=9c77bc0869';
+import { crearNube, pintarNubes, gota, campana, puntos, rotulo, montar } from './nube.js?v=9c77bc0869';
 
 const AZUL = '#1547b0', ROJO = '#d0202c', GRIS = '#7c8596';
 export const CABLE = 336, PISOS = [88, 168, 248], QUBIT = 302;
