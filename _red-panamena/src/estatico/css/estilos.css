@@ -602,6 +602,14 @@ main, .cierre { overflow-x: clip; }
 /* Donde las cuatro páginas del menú no caben en una línea, van de dos en dos. */
 @media (max-width: 30rem) { .menu ul { display: grid; grid-template-columns: auto auto; justify-content: start; } }
 
+/* En teléfonos, encima del mapa el año va en una línea y la cuenta en otra, y debajo hay sitio para dos líneas.
+   Así el mapa no salta mientras pasan los años ni al tocar un país. */
+@media (max-width: 30rem) {
+  .anual:not(.anual--alta) .anual__lectura { font-size: min(1.2rem, 5.6vw); }
+  .anual:not(.anual--alta) .anual__lectura span { flex-basis: 100%; }
+  .anual__letrero { min-height: 2.8em; }
+}
+
 @media print {
   @page { margin: 17mm; }
   /* Todo mide en rem: al achicar la raíz se achica la página entera en proporción. */
