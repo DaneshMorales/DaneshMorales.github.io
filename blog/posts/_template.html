@@ -5,7 +5,8 @@
   ============================================================
   Standard technical post layout, following cycle-benchmarking-intro.html:
     1. Title/header (.post-hero) contains the title, publication date, and topic.
-    2. The Contents disclosure lists the h2/h3 headings via script.js.
+    2. The Contents lists the h2/h3 headings via script.js: open in the left margin on wide windows,
+       folded above the text elsewhere.
     3. Article (.post-body) starts directly with "<h2>1. Introduction</h2>". No abstract.
     4. Numbered sections (<h2>2. ...</h2>) and subsections (<h3>2.1 ...</h3>).
     5. Citations: <span class="cite" data-key="key"></span> (IEEE style, numbered by
@@ -69,8 +70,9 @@
     "mainEntityOfPage": "https://daneshmorales.github.io/blog/posts/SLUG"
   }
   </script>
-  <script src="../../script.js?v=20261125d"></script>
-  <link rel="stylesheet" href="../../styles.css?v=20261125d">
+  <link rel="preload" href="../../assets/fonts/site-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../../script.js?v=20261229"></script>
+  <link rel="stylesheet" href="../../styles.css?v=20261229">
 
   <!-- MathJax: shared blog configuration (+ optional post-specific macros) -->
   <script src="../mathjax-config.js?v=20261229"></script>
@@ -81,14 +83,7 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="identity">
-      <p class="site-title"><a href="../../">Danesh Morales Hashemi</a></p>
-      <p class="profile-links header-profiles">
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=f_ltr8oAAAAJ">Google Scholar</a>
-        <a href="https://github.com/DaneshMorales">GitHub</a>
-        <a href="https://www.linkedin.com/in/daneshmh/">LinkedIn</a>
-      </p>
-    </div>
+    <p class="site-title"><a href="../../">Danesh Morales Hashemi</a></p>
     <nav aria-label="Main navigation">
       <a href="../../">About</a>
       <a href="../../publications">Publications</a>

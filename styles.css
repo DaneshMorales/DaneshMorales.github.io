@@ -20,12 +20,21 @@
   unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
 }
 
+/* The sans of the small text: Source Sans 3 cut down to Latin, the arrows and χ, and renamed as its
+   license asks (assets/fonts/OFL-SourceSans.txt). Every page preloads it, so it is there from the start. */
+@font-face {
+  font-family: "Site Sans";
+  src: url("assets/fonts/site-sans.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+03C7, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
+}
+
 :root {
-  color-scheme: dark; /* dark by default; the theme switch can choose light */
+  color-scheme: dark; /* dark by default; the theme button can choose light */
   --gutter: clamp(1rem, 5vw, 1.25rem);
   --bg: light-dark(#efeee8, #272927);
-  --text: light-dark(#41443f, #c9c6bd);
-  --muted: light-dark(#62645d, #aba99f);
+  --text: light-dark(#32352f, #dcd9cf);
+  --muted: light-dark(#62645d, #9b998f);
   --rule: light-dark(#c5c6bc, #50514c);
   /* Links take the hue of the Université de Sherbrooke green (#00a759). The body text is a
      greenish gray, so in light mode links are as vivid as legibility allows (4.6:1) to stand
@@ -33,6 +42,8 @@
   --link: light-dark(#017b3d, #8fbf9c);
   --link-hover: light-dark(#026031, #aed6b8);
   --tint: light-dark(#e4e3dd, #30322f);
+  --sans: "Site Sans", sans-serif;
+  --label: 5.6rem; /* the left column that holds dates and labels */
   background: var(--bg);
   color: var(--text);
   font-family: Palatino, "Palatino Linotype", "Book Antiqua", "URW Palladio L", P052, Domitian, serif;
@@ -69,9 +80,16 @@ a:hover, a:focus-visible { color: var(--link-hover); text-decoration-line: under
 
 h1, h2, h3 { line-height: 1.18; text-wrap: pretty; }
 h1 { margin: 0 0 .7rem; font-size: 2rem; font-weight: 500; }
-h2 { margin: 0 0 .75rem; font-size: 1.55rem; }
+h2 { margin: 0 0 .75rem; font-size: 1.55rem; font-weight: 400; }
 h3 { font-size: 1.12rem; }
 p { margin: 0 0 .8rem; }
+/* Everything that is read is in Palatino, which also matches the math. Only the small text is in the sans. */
+.site-header nav, .list-heading > a, .news-list time, .entry-date, .publication-year > h3,
+.entry-authors, .entry-meta, .entry-links, .contact-list :is(dt, .profile-links), .post-meta-line,
+.post-toc, .post-footer nav, .site-footer {
+  font-family: var(--sans);
+  font-size: .94rem;
+}
 /* Sections are set apart by space and their headings rather than by rules. */
 main { margin-top: 2rem; }
 main > section + section, .work-group { margin-top: clamp(2.25rem, 6vw, 3rem); }
@@ -83,126 +101,92 @@ summary { cursor: pointer; }
 
 .site-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 1.8rem;
   grid-template-areas: "name theme" "nav nav";
-  align-items: start;
+  align-items: center;
   gap: .8rem 1rem;
   margin-top: 2.8rem;
   padding-bottom: .5rem;
 }
-.identity { grid-area: name; }
-/* The name looks the same on every page, a step below page and post titles so they lead. */
+/* The name looks the same on every page, at the size of page and post titles. It links home,
+   keeps the text color, turns green on hover and is never underlined. */
 .site-title {
-  margin: 0 0 .4rem;
+  grid-area: name;
+  margin: 0;
   font-size: 2rem;
   font-weight: 500;
   line-height: 1.18;
   text-wrap: pretty;
 }
-/* The name links home. It keeps the text color, turns green on hover and is never underlined. */
 .site-title a { color: inherit; }
 .site-title a:is(:hover, :focus-visible) { color: var(--link); text-decoration: none; }
-.profile-links, .entry-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1.05rem;
-}
-.site-header nav { grid-area: nav; display: flex; flex-wrap: wrap; font-size: 1rem; }
-.site-header nav a {
-  position: relative;
-  padding: .25rem 1rem;
-  text-decoration: none;
-}
+/* The tabs are gray, so green is left for links in the page. The current tab has the text color. */
+.site-header nav { grid-area: nav; display: flex; flex-wrap: wrap; }
+.site-header nav a { padding: .25rem .8rem; color: var(--muted); }
 .site-header nav a:first-child { padding-inline-start: 0; }
-.site-header nav a + a::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 50%;
-  height: .9em;
-  transform: translateY(-50%);
-  border-inline-start: 1px solid var(--rule);
-}
-.site-header nav a:hover { text-decoration: underline; }
-.site-header nav [aria-current] { color: var(--text); }
+.site-header nav a:is(:hover, :focus-visible) { color: var(--link); }
+.site-header nav a[aria-current] { color: var(--text); }
 
-.theme-control {
-  --choice-width: 2.35rem;
-  --choice-height: 2rem;
+/* One icon: a sun on the dark page, a moon on the light one. script.js adds it. */
+.theme-toggle {
   grid-area: theme;
-  position: relative;
-  display: flex;
-  min-width: 0;
-  margin: 0;
-  padding: 2px;
-  border: 1px solid var(--rule);
+  justify-self: end;
+  width: 2.35rem;
+  height: 2rem;
+  margin: 0 -.55rem 0 0; /* the icon itself ends at the edge of the text */
+  padding: 0;
+  border: 0;
   border-radius: 2rem;
-}
-.theme-control::before {
-  content: "";
-  position: absolute;
-  inset: 2px auto auto 2px;
-  width: var(--choice-width);
-  height: var(--choice-height);
-  border-radius: inherit;
-  background: light-dark(#4a4e47, #494c45);
-  pointer-events: none;
-}
-:root[data-theme="dark"] .theme-control::before { transform: translateX(100%); }
-.theme-control label { position: relative; cursor: pointer; }
-.theme-control input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.theme-control span {
-  display: grid;
-  place-items: center;
-  width: var(--choice-width);
-  height: var(--choice-height);
+  background: none;
   color: var(--muted);
-  border-radius: 2rem;
+  font: .94rem/1 var(--sans);
+  cursor: pointer;
 }
-.theme-control svg {
+.theme-toggle:hover { background: var(--tint); color: var(--text); }
+.theme-toggle svg {
   width: 1.15rem;
   height: 1.15rem;
+  vertical-align: -.28em; /* level with the tabs */
   fill: none;
   stroke: currentColor;
   stroke-width: 1.65;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.theme-control input:checked + span { color: light-dark(#efeee8, #dad8cf); }
-.theme-control label:hover input:not(:checked) + span { background: var(--tint); color: var(--text); }
-.theme-control input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 2px; }
-@media (forced-colors: active) {
-  .theme-control input:checked + span { outline: 1px solid Highlight; }
-}
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
-  .theme-control::before { transition: transform .2s ease-in-out, background-color .2s ease; }
-  .theme-control span { transition: color .2s ease; }
 }
-.header-profiles { margin: 0; font-size: .95rem; }
-.contact-list {
+
+/* Where there is room, the name, the tabs and the icon share one line. */
+@media (min-width: 56rem) {
+  .site-header {
+    grid-template-columns: auto minmax(0, 1fr) 1.8rem;
+    grid-template-areas: "name nav theme";
+    align-items: baseline;
+    margin-top: 2.6rem;
+  }
+  .site-header nav { justify-content: flex-end; }
+  .site-header nav a { padding-inline: .62rem; }
+  main { margin-top: 4.2rem; }
+}
+
+/* News, publications, posts and contact details share one left column of dates and labels. */
+.news-list li, .publication-year, .entry:has(> .entry-date), .contact-list {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-columns: var(--label) minmax(0, 1fr);
   align-items: baseline;
-  gap: .5rem 1.5rem;
-  margin: 1rem 0 0;
 }
-.contact-list dt { color: var(--muted); font-size: .95rem; }
+.news-list time, .entry-date, .publication-year > h3, .contact-list dt {
+  color: var(--muted);
+  font-weight: normal;
+}
+.contact-list { row-gap: .5rem; margin: 1rem 0 0; }
 .contact-list dd { margin: 0; }
+.profile-links, .entry-links { display: flex; flex-wrap: wrap; gap: .25rem 1.05rem; }
 
 .news-list, .ref-list { padding: 0; margin: 0; list-style: none; }
-.news-list li {
-  display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
-  gap: .8rem;
-  margin: .6rem 0;
-}
-.news-list time {
-  padding-top: .12em;
-  color: var(--muted);
-  font-size: .95rem;
-  font-variant-numeric: tabular-nums;
-}
+.news-list li { margin: .6rem 0; }
+.news-list span { text-wrap: pretty; }
 .list-heading {
   display: flex;
   flex-wrap: wrap;
@@ -213,7 +197,6 @@ summary { cursor: pointer; }
 }
 .list-heading h2 { margin: 0; }
 /* "All news" and the like are plain links; the arrow is hidden from screen readers. */
-.list-heading > a { font-size: 1rem; }
 .list-heading > a::after { content: "\a0\2192" / ""; }
 .entry-list {
   margin: 1.2rem 0 0;
@@ -222,27 +205,10 @@ summary { cursor: pointer; }
 }
 .list-heading + .entry-list { margin-top: 0; }
 .entry { padding-inline-start: .25rem; }
+.entry:has(> .entry-date) > :not(.entry-date) { grid-column: 2; }
 .entry + .entry { margin-top: 1.25rem; }
 .entry::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
-.entry-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .1rem .8rem;
-  align-items: baseline;
-}
-.publication-year {
-  display: grid;
-  grid-template-columns: 3.2rem minmax(0, 1fr);
-  column-gap: .65rem;
-  align-items: baseline;
-}
-.publication-year + .publication-year { margin-top: 1.25rem; }
-.entry-date, .publication-year > h3 {
-  color: var(--muted);
-  font-size: .98rem;
-  font-weight: normal;
-  font-variant-numeric: tabular-nums;
-}
+.publication-year + .publication-year, .publication-year .entry + .entry { margin-top: 1.05rem; }
 .publication-year > h3 { margin: 0; }
 .publication-year .entry-list { margin: 0; }
 .entry-title { margin: 0; font-size: 1.15rem; font-weight: normal; line-height: 1.35; }
@@ -250,9 +216,8 @@ summary { cursor: pointer; }
 .compact-list .entry + .entry { margin-top: .5rem; }
 .compact-list .entry-title { font-size: 1.05rem; }
 .entry p { margin: .23rem 0 0; }
-.entry-authors { font-size: .97rem; color: var(--muted); }
+.entry-authors, .entry-meta, .post-meta-line { color: var(--muted); }
 .entry-authors strong { font-weight: normal; color: var(--text); }
-.entry-meta, .post-meta-line { color: var(--muted); font-size: .95rem; }
 .entry-tools {
   display: flex;
   flex-wrap: wrap;
@@ -262,7 +227,6 @@ summary { cursor: pointer; }
   font-size: 1rem;
 }
 .entry-tools .entry-links { margin: 0; gap: .25rem .8rem; }
-.post-toc summary { width: fit-content; color: var(--link); font-size: 1rem; }
 /* A group with a single entry needs no "1." (numbers return when a second entry is added). */
 :is(.home-content > section, .work-group):not(:has(.entry ~ .entry, .publication-year ~ .publication-year)) .entry-list {
   padding-inline-start: 0;
@@ -275,11 +239,6 @@ summary { cursor: pointer; }
 .entry-list.unnumbered { padding-inline-start: 0; list-style: none; }
 .entry-list.unnumbered .entry { padding-inline-start: 0; }
 
-@media (max-width: 35rem) {
-  .entry-heading, .publication-year { grid-template-columns: minmax(0, 1fr); }
-  .publication-year > h3 { margin-bottom: .4rem; font-weight: bold; }
-}
-
 @media (max-width: 36rem) {
   .wide-formula {
     display: inline-block;
@@ -291,13 +250,17 @@ summary { cursor: pointer; }
 
 .post-hero { margin-bottom: 1.25rem; }
 .post-toc { padding: .6rem 0; }
+.post-toc summary { width: fit-content; }
 #toc-nav { margin: .5rem 0 .25rem 1.05rem; }
-.toc-link { display: block; width: fit-content; font-size: 1rem; }
+.toc-link { display: block; width: fit-content; }
 .toc-h3 { margin-left: 1.1rem; }
+.post-toc summary, .toc-link { color: var(--muted); }
+.toc-link:is(:hover, :focus-visible) { color: var(--link); }
 .toc-link.active { color: var(--text); }
 .post-body { margin: 1.7rem 0; }
-.post-body h2 { margin: 1.8rem 0 .65rem; }
-.post-body h3 { margin: 1.4rem 0 .5rem; }
+.post-body h2 { margin: 2.4rem 0 .65rem; }
+/* Subsections are in italics, so bold is left for definitions, theorems and the like. */
+.post-body h3 { margin: 1.7rem 0 .5rem; font-size: 1.2rem; font-weight: 400; font-style: italic; }
 .post-body pre { overflow: auto; background: var(--tint); padding: .75rem; }
 .post-body blockquote {
   margin-inline: 0;
@@ -326,6 +289,34 @@ summary { cursor: pointer; }
 .post-body :is(th, td):first-child { padding-left: 0; text-align: left; }
 .post-body th { font-weight: 600; }
 .post-body tbody th { font-weight: 400; }
+/* Where the left margin has room, the contents sit there and follow along. script.js keeps them open. */
+@media (min-width: 86rem) {
+  main:has(> .post-toc) {
+    display: grid;
+    grid-template-columns: 13rem 52rem;
+    column-gap: 2.5rem;
+    width: 67.5rem;
+    margin-left: -15.5rem;
+  }
+  main:has(> .post-toc) > * { grid-column: 2; }
+  main > .post-toc {
+    grid-area: 2 / 1;
+    position: sticky;
+    top: 2.25rem;
+    align-self: start;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    margin: 1.225rem 0 0 -.4rem; /* the first line is level with the first heading */
+    padding: .25rem .4rem; /* room for the focus outline */
+  }
+  .post-toc summary { display: none; }
+  #toc-nav { margin: 0; }
+  .toc-link { margin-bottom: .55rem; line-height: 1.35; }
+  .toc-h3 { margin-left: .9rem; }
+  main > .post-body { margin-top: 1.1rem; }
+  .post-body > h2:first-child { margin-top: 0; }
+}
 .references-section { margin-top: 3rem; }
 .post-body .ref-list { font-size: 1rem; padding: 0; }
 .ref-item { display: grid; grid-template-columns: 2rem minmax(0, 1fr); }
@@ -342,25 +333,20 @@ summary { cursor: pointer; }
   gap: .4rem 1rem;
   margin: 4rem 0 2rem;
   color: var(--muted);
-  font-size: .92rem;
 }
 .site-footer p { margin: 0; }
 
-@media (max-width: 36rem) {
-  .news-list li { grid-template-columns: 4.35rem minmax(0, 1fr); gap: .55rem; }
-}
-
+/* Touch screens: larger targets around the same words and icon. */
 @media (max-width: 36rem), (pointer: coarse) {
-  .theme-control { --choice-width: 2.75rem; --choice-height: 2.75rem; }
-  .theme-control svg { width: 1.4rem; height: 1.4rem; }
+  .theme-toggle { width: 2.75rem; height: 2.75rem; margin: -.35rem -.7rem -.35rem 0; }
+  .theme-toggle svg { width: 1.3rem; height: 1.3rem; vertical-align: -.35em; }
   .site-header nav a, .profile-links a, .entry-links a, .list-heading > a, .post-footer nav a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
   }
   .site-header nav a { min-width: 2.75rem; justify-content: center; }
-  .profile-links { gap: 0 clamp(.45rem, 2vw, 1rem); }
-  .header-profiles { font-size: 1rem; }
+  .profile-links { gap: 0 1rem; }
   .entry-tools { align-items: center; }
   .post-toc summary {
     min-height: 2.75rem;
@@ -368,7 +354,7 @@ summary { cursor: pointer; }
   }
 }
 
-/* Phones: smaller type, and a compact header (name and theme switch, then the
+/* Phones: smaller type, and a compact header (name and theme button, then the
    tabs) that stays pinned to the top of the screen while the page scrolls. */
 @media (max-width: 36rem) {
   /* Links to a heading stop below the pinned header. */
@@ -382,8 +368,7 @@ summary { cursor: pointer; }
     position: sticky;
     top: -.75rem; /* once pinned, half of the top padding stays visible */
     z-index: 10;
-    grid-template-areas: "name theme" "nav nav";
-    align-items: center;
+    grid-template-rows: 2.125rem auto;
     gap: .25rem .75rem;
     margin-top: 0;
     padding-top: 1.5rem;
@@ -396,14 +381,10 @@ summary { cursor: pointer; }
   @supports (animation-timeline: scroll()) {
     .site-header { animation: header-edge auto linear both; animation-timeline: scroll(); animation-range: 0 2.5rem; }
   }
-  .site-title { margin: 0; font-size: clamp(1rem, 5.3vw, 1.5rem); }
-  .header-profiles { display: none; }
-  .theme-control { --choice-width: 2.25rem; --choice-height: 2.125rem; }
-  .theme-control svg { width: 1.2rem; height: 1.2rem; }
+  .site-title { font-size: clamp(1rem, 5.3vw, 1.5rem); }
   /* Equal padding keeps the gaps even; the negative margin lines the words up with the text column. */
   .site-header nav { justify-content: space-between; margin-inline: -.5rem; }
   .site-header nav a, .site-header nav a:first-child { min-width: 0; min-height: 2.5rem; padding-inline: .5rem; }
-  .site-header nav a + a::before { content: none; }
   .list-heading > a { min-height: 2.25rem; }
 }
 
@@ -414,17 +395,21 @@ summary { cursor: pointer; }
   .site-header nav a, .site-header nav a:first-child { padding-inline: .25rem; }
 }
 
+/* Narrow screens have no room for the left column: a date or label goes above its text. */
 @media (max-width: 30rem) {
+  .news-list li, .publication-year, .entry:has(> .entry-date), .contact-list { display: block; }
+  .news-list time, .entry-date { display: block; }
+  .news-list li { margin: .85rem 0; }
+  .publication-year > h3 { margin-bottom: .15rem; }
   .entry-list { padding-inline-start: 1.7rem; }
-  .news-list li { display: block; margin: .85rem 0; }
-  .news-list time { display: block; padding: 0; }
-  .contact-list { grid-template-columns: 1fr; row-gap: 0; }
+  .compact-list .entry + .entry { margin-top: .85rem; }
   .contact-list dt:not(:first-child) { margin-top: .6rem; }
+  .contact-list .profile-links { margin-top: -.6rem; } /* the taller targets would push the words down */
 }
 
 @media print {
   :root { color-scheme: light !important; }
   body { width: 100%; font-size: 11pt; }
-  .skip-link, .site-header nav, .theme-control, .post-toc { display: none; }
+  .skip-link, .site-header nav, .theme-toggle, .post-toc { display: none; }
   a { color: inherit; }
 }

@@ -5,45 +5,33 @@ try {
   // A theme change can still apply to this page when storage is unavailable.
 }
 
-const themeControl = document.createElement('fieldset');
-themeControl.className = 'theme-control';
-themeControl.setAttribute('aria-label', 'Color theme');
-themeControl.innerHTML = `
-  <label title="Light mode">
-    <input type="radio" name="theme" value="light" aria-label="Light mode">
-    <span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>
-      </svg>
-    </span>
-  </label>
-  <label title="Dark mode">
-    <input type="radio" name="theme" value="dark" aria-label="Dark mode">
-    <span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"></path>
-      </svg>
-    </span>
-  </label>
-`;
-const themeOptions = themeControl.querySelectorAll('input');
+// One button, whose icon shows the mode it switches to: a sun on the dark page, a moon on the light one.
+const themeToggle = document.createElement('button');
+themeToggle.type = 'button';
+themeToggle.className = 'theme-toggle';
+const themeIcons = {
+  light: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>',
+  dark: '<path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"></path>',
+};
 
 function sendThemeToEmbed(frame, theme) {
   frame.contentWindow?.postMessage({ type: 'post-embed:theme', theme }, '*');
 }
 
 function applyTheme() {
-  // Dark unless the visitor has picked light with the switch.
+  // Dark unless the visitor has picked light with the button.
   const theme = savedTheme === 'light' ? 'light' : 'dark';
+  const other = theme === 'light' ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
-  themeOptions.forEach(option => { option.checked = option.value === theme; });
+  themeToggle.title = `Switch to ${other} mode`;
+  themeToggle.setAttribute('aria-label', themeToggle.title);
+  themeToggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${themeIcons[other]}</svg>`;
   document.querySelectorAll('iframe.post-embed-frame').forEach(frame => sendThemeToEmbed(frame, theme));
 }
 
 applyTheme();
-themeControl.addEventListener('change', event => {
-  savedTheme = event.target.value;
+themeToggle.addEventListener('click', () => {
+  savedTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   applyTheme();
   try {
     localStorage.setItem('theme', savedTheme);
@@ -193,9 +181,10 @@ function initCitations() {
 }
 
 /* =============================================
-   Blog post – sidebar Table of Contents
-   Reads h2/h3 from .post-body, skips .references-section,
-   highlights active heading on scroll.
+   Blog post – table of contents
+   Reads h2/h3 from .post-body, skips .references-section, highlights the
+   section being read. On wide windows the list stays open in the left margin
+   (styles.css); elsewhere it starts folded above the text.
    ============================================= */
 function initTOC() {
   const tocNav = document.getElementById('toc-nav');
@@ -229,21 +218,34 @@ function initTOC() {
     tocNav.appendChild(a);
   });
 
-  tocNav.closest('details').hidden = false;
+  const contents = tocNav.closest('details');
+  const inMargin = matchMedia('(min-width: 86rem)');
+  const placeContents = () => { contents.open = inMargin.matches; };
+  inMargin.addEventListener('change', placeContents);
+  placeContents();
+  contents.hidden = false;
 
-  // Highlight active section on scroll
-  const tocLinks = tocNav.querySelectorAll('.toc-link');
+  // The section being read is the last one whose heading is above a line near the top of the
+  // window. The area watched reaches far above the window, so jumping down the page counts too.
+  const passed = new Set();
   const obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        tocLinks.forEach(a => a.classList.remove('active'));
-        const active = tocNav.querySelector(`a[href="#${entry.target.id}"]`);
-        if (active) active.classList.add('active');
-      }
+    entries.forEach(entry => passed[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+    const current = headings.filter(h => passed.has(h)).at(-1);
+    tocNav.querySelectorAll('.toc-link').forEach((link, i) => {
+      link.classList.toggle('active', headings[i] === current);
     });
-  }, { rootMargin: '-15% 0px -78% 0px' });
-
+    if (inMargin.matches) keepInView(tocNav.querySelector('.active'));
+  }, { rootMargin: '10000% 0px -78% 0px' });
   headings.forEach(h => obs.observe(h));
+
+  // In a low window the list in the margin is cut short, so it scrolls along with the page.
+  function keepInView(link) {
+    if (!link) { contents.scrollTop = 0; return; }
+    const { top, bottom } = link.getBoundingClientRect(), box = contents.getBoundingClientRect();
+    const room = 40;
+    if (top < box.top + room) contents.scrollTop -= box.top + room - top;
+    else if (bottom > box.bottom - room) contents.scrollTop += bottom - box.bottom + room;
+  }
 }
 
 /* =============================================
@@ -276,7 +278,7 @@ function initEmbeds() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelector('.site-header nav')?.before(themeControl);
+  document.querySelector('.site-header nav')?.after(themeToggle);
   initCitations();
   initTOC();
   initEmbeds();
