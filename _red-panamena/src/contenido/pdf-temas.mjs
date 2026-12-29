@@ -27,7 +27,7 @@ export const pdfTemas = {
     },
     'medida-haar': {
       materias: 'Álgebra lineal, probabilidad', con: 'Papel y Python',
-      probar: 'Sortea mil puntos en una esfera de dos maneras: primero, con la latitud y la longitud al azar; después, con tres números normales divididos entre su largo. Cuenta cuántos caen a menos de 30 grados de un polo. Si están bien repartidos, son cerca del 13&nbsp;%.',
+      probar: 'Sortea mil puntos en una esfera de dos maneras: primero, con la latitud y la longitud al azar; después, con tres números normales divididos entre su largo. Cuenta cuántos caen a menos de 30 grados de alguno de los dos polos. Si están bien repartidos, son cerca del 13&nbsp;%.',
       capitulos: ['Grupos de matrices', 'La medida de Haar y por qué es única', 'Cómo sortear una matriz: el método QR', 'Pruebas que delatan al método ingenuo'],
       lejos: '¿Cuántas matrices hacen falta para que una prueba delate al método ingenuo?',
     },

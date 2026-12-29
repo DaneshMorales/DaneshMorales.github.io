@@ -319,6 +319,9 @@ document.addEventListener('click', (e) => {
   const cerca = todos('x-t', e.target), t = e.target.closest('x-t') ?? (cerca.length === 1 && /^(?:P|LI|H[1-4]|D[TD]|B|SUMMARY|FIGCAPTION|BLOCKQUOTE)$/.test(e.target.nodeName) ? cerca[0] : null);
   if (t && !t.closest('.cabecera, .menu, .mapa-sitio')) { e.preventDefault(); e.stopPropagation(); abrir(t); return; }
   cerrar();
+  // Las tres carreras se ven seguidas: la pestaña baja hasta la suya
+  const carrera = e.target.closest('.carreras__cual a');
+  if (carrera) document.getElementById(carrera.hash.slice(1))?.scrollIntoView();
   // Un dibujo, una fecha o un número no son textos de un archivo: se deja una nota sobre el dibujo o la parte de la página
   const otro = e.target.closest('main') && !e.target.closest('a, button, input, summary, label') && e.target.closest('svg, canvas, p, li, dt, td, th');
   if (!otro) return;

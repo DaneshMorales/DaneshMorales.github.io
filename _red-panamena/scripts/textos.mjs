@@ -132,7 +132,7 @@ const [ABRE, CIERRA, FIN, CIFRA] = ['\uE000', '\uE001', '\uE002', 0xe010];
 const MARCAS = /[\uE000-\uE01F]/g;
 const textos = [];
 // Lo que no es texto para leer: claves, direcciones, fechas y números de los dibujos.
-const NO = /(?:^|\.)(?:anterior|anteriores|formulario|telefono|asunto|compartir|slug|clave|grupo|url|ruta|sigue|idiomaNombre|rutaBase|whatsapp|revisado|id|lang|cierre(?!\.)|correo|web|video|fecha|minuto|dibujo|animacion|citas|definiciones|temas\.\d+|tema|referencias|leer|casos|matrices\.\d+\.[01]|botones\.\d+\.0|partes\.\d+\.0|materias\.\d+\.idea|lista\.\d+\.1\.\d+|afuera\.\d+\.enlace)(?:\.|$)/;
+const NO = /(?:^|\.)(?:anterior|anteriores|formulario|telefono|asunto|compartir|slug|clave|grupo|url|ruta|sigue|idiomaNombre|rutaBase|whatsapp|revisado|id|lang|cierre(?!\.)|correo|web|video|fecha|minuto|dibujo|animacion|citas|definiciones|temas\.\d+|tema|referencias|leer|casos|matrices\.\d+\.[01]|grupos\.\d+\.nombre|botones\.\d+\.0|partes\.\d+\.0|materias\.\d+\.idea|lista\.\d+\.1\.\d+|afuera\.\d+\.enlace)(?:\.|$)/;
 
 if (process.env.EDITAR) {
   const marcar = (objeto, clave, id) => {
