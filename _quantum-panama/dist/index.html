@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Panameña de Física y Matemática · Investigación teórica en física y matemática</title>
+<meta name="description" content="Iniciativa estudiantil para formar una red nacional de investigación en física teórica, matemática pura y aplicada e información cuántica en Panamá.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PA">
+<meta property="og:site_name" content="Red Panameña de Física y Matemática">
+<meta property="og:title" content="Red Panameña de Física y Matemática">
+<meta property="og:description" content="Iniciativa estudiantil para formar una red nacional de investigación en física teórica, matemática pura y aplicada e información cuántica en Panamá.">
+<link rel="canonical" href="https://daneshmorales.github.io/quantum-panama/">
+<meta property="og:url" content="https://daneshmorales.github.io/quantum-panama/">
+<meta property="og:image" content="https://daneshmorales.github.io/quantum-panama/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Red Panameña de Física y Matemática. Atractor de Lorenz.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+<link rel="preload" href="./fuentes/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fuentes/domitian-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/estilos.css?v=169e6934a2">
+<script type="module" src="./js/atractor.js?v=f77fa702875d4ae05a33"></script>
+
+<script>document.documentElement.className='js'</script>
+<script src="./js/sitio.js?v=acf4a0d58b" defer></script>
+</head>
+<body class="pagina-inicio">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="envoltura cabecera__fila">
+    <a class="marca" href="./" aria-current="page">
+      <span class="marca__nombre">Red Panameña de <strong>Física y Matemática</strong></span>
+    </a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-boton>
+      <span class="menu-boton__icono" aria-hidden="true"></span>Menú
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Principal">
+      <ul class="menu__lista"><li><a href="./vision/">La iniciativa</a></li><li><a href="./temas/">Temas de tesis</a></li><li><a href="./recursos/">Recursos</a></li></ul>
+      <a class="boton boton--pequeno menu__contacto" href="./contacto/">Contacto <svg class="flecha flecha--diagonal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+
+<section class="portada" aria-labelledby="titulo">
+  <div class="envoltura portada__rejilla">
+    <div class="portada__texto">
+      <h1 id="titulo">Investigación<br>teórica en Panamá</h1>
+      <p class="entrada">Una iniciativa estudiantil para impulsar la investigación en física teórica y matemática pura y aplicada, con especial interés en la información y la computación cuánticas.</p>
+      <div class="acciones">
+        <a class="boton boton--primario" href="./vision/">Nuestra propuesta <svg class="flecha flecha--derecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="enlace-flecha" href="#participar">Cómo participar <svg class="flecha flecha--abajo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <figure class="atractor">
+    <div class="atractor__escena">
+      <img width="600" height="360" src="./img/atractor.svg?v=f77fa702875d4ae05a33" alt="Trayectoria del sistema de Lorenz que gira de un lado al otro formando dos alas. El punto rojo indica el estado actual.">
+      <canvas width="1200" height="720" role="img" hidden></canvas>
+    </div>
+    <figcaption>
+      <button type="button" class="atractor__info" data-info aria-haspopup="dialog" disabled>
+        Atractor de Lorenz
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v7 M12 6.4v1.9"/></svg>
+      </button>
+      <button type="button" data-pausa hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M8.5 5v14m7-14v14" stroke-width="3"/></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M7 5 18 12 7 19Z" fill="currentColor"/></svg>
+      </button>
+    </figcaption>
+    <dialog aria-labelledby="titulo-atractor">
+      <form method="dialog"><button type="submit" aria-label="Cerrar explicación" autofocus><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m5 5 14 14 M19 5 5 19"/></svg></button></form>
+      <p class="etiqueta">Sistemas dinámicos</p>
+      <h2 id="titulo-atractor">El atractor de Lorenz</h2>
+      <p>Edward Lorenz usó tres ecuaciones para estudiar cómo circula un fluido al calentarlo desde abajo. Cada ala del atractor corresponde a un sentido de circulación.</p>
+      <p>El punto rojo resume el movimiento y la temperatura del fluido en un instante. La línea azul muestra cómo cambia ese estado con el tiempo.</p>
+      <p>El sistema es <strong>no lineal</strong> porque sus ecuaciones incluyen productos entre variables. En esta simulación, dos estados iniciales casi idénticos pueden dar lugar a trayectorias muy distintas.</p>
+      <details>
+        <summary>Ecuaciones de la animación</summary>
+        <div class="atractor__ecuaciones">
+          <math display="block">
+  <mfrac><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac>
+  <mo>=</mo><mn>10</mn><mo>(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo>)</mo>
+</math>
+          <math display="block">
+  <mfrac><mrow><mi mathvariant="normal">d</mi><mi>y</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac>
+  <mo>=</mo><mn>28</mn><mi>x</mi><mo>−</mo><mi>y</mi><mo>−</mo><mi>x</mi><mi>z</mi>
+</math>
+          <math display="block">
+  <mfrac><mrow><mi mathvariant="normal">d</mi><mi>z</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac>
+  <mo>=</mo><mi>x</mi><mi>y</mi><mo>−</mo><mfrac><mn>8</mn><mn>3</mn></mfrac><mi>z</mi>
+</math>
+        </div>
+      </details>
+      <a href="https://wind.mit.edu/~emanuel/Lorenz/EdLorenz/Deterministic_63.pdf#page=6" hreflang="en">Artículo original de Lorenz, 1963 (PDF en inglés)</a>
+    </dialog>
+  </figure>
+  </div>
+</section>
+
+<section class="seccion futuro" aria-labelledby="horizonte">
+  <div class="envoltura portada__columnas">
+    <h2 id="horizonte">Una carrera científica en Panamá</h2>
+    <div>
+      <p>La Red está en formación. Su misión es que más jóvenes puedan elegir la investigación como profesión y ejercerla en el país.</p><p>La propuesta comienza en el colegio, con docentes que acerquen a sus estudiantes al trabajo de físicos y matemáticos. En la licenciatura, los estudiantes podrían impulsar sus propios proyectos con apoyo de profesores de distintas universidades. Esos vínculos facilitarían el regreso de quienes continúen su formación en el exterior.</p>
+      <a class="enlace-flecha" href="./vision/#contexto">Investigación en la UP y la UTP <svg class="flecha flecha--derecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="participar" aria-labelledby="participacion">
+  <div class="envoltura portada__columnas">
+    <div>
+      <h2 id="participacion">Cómo participar</h2>
+      <p>Invitamos a docentes de la Universidad de Panamá, la Universidad Tecnológica de Panamá y otras instituciones del país a proponer líneas de trabajo y orientar tesis en conjunto.</p>
+      <a class="documento" href="./materiales/propuesta-red-panamena.pdf">
+    <svg width="34" height="40" viewBox="0 0 34 40" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
+      <path d="M4 2h16l10 10v26H4zM20 2v10h10M10 19h14M10 24h14M10 29h8"/>
+    </svg>
+    <span>Propuesta de colaboración<small>PDF · 1 página</small></span><svg class="flecha flecha--diagonal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+  </a>
+    </div>
+    <ul class="puertas">
+      <li><a class="enlace-flecha" href="./mentoria/">Orientación para estudiantes <svg class="flecha flecha--derecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a class="enlace-flecha" href="./recursos/#colegio">Materiales para el colegio <svg class="flecha flecha--derecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a class="enlace-flecha" href="./contacto/?motivo=institucion">Colaboración entre universidades <svg class="flecha flecha--derecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a class="enlace-flecha" href="./recursos/#retorno">Vínculos desde el extranjero <svg class="flecha flecha--derecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <div class="envoltura pie__rejilla">
+    <div class="pie__marca">
+      <p class="pie__nombre">Red Panameña de Física y Matemática</p>
+      <p>Iniciativa estudiantil independiente para fortalecer la investigación en física y matemática en Panamá.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Pie de página">
+      <div class="pie__columna"><h2 class="pie__titulo">Investigar</h2><ul><li><a href="./vision/">La iniciativa</a></li><li><a href="./temas/">Temas de tesis</a></li><li><a href="./recursos/">Recursos</a></li><li><a href="./charla/">Charla y materiales</a></li></ul></div>
+      <div class="pie__columna"><h2 class="pie__titulo">Participar</h2><ul><li><a href="./#participar">Cómo participar</a></li><li><a href="./mentoria/">Orientación</a></li><li><a href="./preguntas/">Preguntas frecuentes</a></li><li><a href="./equipo/">Trayectoria académica</a></li></ul></div>
+    </nav>
+    <div class="pie__columna">
+      <h2 class="pie__titulo">Escríbenos</h2>
+      <ul><li><a href="mailto:danesh.moraleshashemi@uwaterloo.ca">danesh.moraleshashemi@uwaterloo.ca</a></li><li><a href="mailto:marc.urciasoto@uwaterloo.ca">marc.urciasoto@uwaterloo.ca</a></li></ul>
+    </div>
+  </div>
+  <div class="envoltura pie__legal">
+    <p>Las instituciones citadas no tienen una afiliación formal con la Red.</p>
+    <p>Contenido revisado el 24 de diciembre de 2026.</p>
+  </div>
+</footer>
+</body>
+</html>

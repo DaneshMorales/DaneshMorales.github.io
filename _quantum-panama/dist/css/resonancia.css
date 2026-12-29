@@ -1,0 +1,85 @@
+.resonancia__columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.resonancia__texto { max-width: 39rem; }
+.resonancia__texto h2 { margin-bottom: .55em; }
+.resonancia__detalle { font-size: 1rem; }
+.resonancia__detalle summary {
+  width: fit-content;
+  color: var(--azul);
+  font-weight: 650;
+  cursor: pointer;
+  padding-block: .4rem;
+}
+.resonancia__detalle summary:hover { text-decoration: underline; }
+.resonancia__detalle p { margin: .65rem 0 0; }
+.resonancia__detalle .resonancia__formula {
+  font: 1.1rem/1.6 var(--serif);
+  color: var(--azul);
+}
+
+.resonancia__figura {
+  width: min(100%, 38rem);
+  margin: 0;
+  color: var(--tinta);
+  font: 1rem/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.resonancia__lecturas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  border-top: 2px solid var(--azul);
+  padding-block: 1rem 1.15rem;
+}
+.resonancia__lecturas > div {
+  display: flex;
+  flex-direction: column;
+  text-wrap: balance;
+}
+.resonancia__lecturas > div + div { text-align: right; }
+.resonancia__lecturas strong {
+  display: block;
+  margin-top: auto;
+  padding-top: .45rem;
+  color: var(--azul);
+  font: 400 clamp(1.6rem, 3vw, 2.4rem)/1.15 var(--serif);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.resonancia__lecturas #reloj-hz { color: var(--rojo); }
+
+.resonancia__grafica { display: block; width: 100%; color: var(--azul); }
+.resonancia__grafica text { font: 15px var(--sans); fill: var(--tinta); }
+.resonancia__marca { color: var(--rojo); }
+.resonancia__marca circle { stroke: var(--papel); }
+
+/* El recorrido coincide con el eje horizontal de la gráfica. */
+#reloj-frecuencia {
+  display: block;
+  width: calc(84% + 16px);
+  height: 44px;
+  margin: 0 0 0 calc(11.75% - 8px);
+  padding: 0;
+  accent-color: var(--rojo);
+  cursor: pointer;
+}
+.resonancia__figura figcaption {
+  margin-top: .6rem;
+  border-top: 1px solid var(--linea);
+  padding-top: .7rem;
+  font-size: .9375rem;
+}
+
+@media (min-width: 56em) {
+  .resonancia__columnas { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+}
+
+@media print {
+  .resonancia__figura { break-inside: avoid; }
+  #reloj-control { display: none; }
+}
