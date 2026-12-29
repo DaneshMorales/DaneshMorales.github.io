@@ -85,8 +85,8 @@ h3 { font-size: 1.12rem; }
 p { margin: 0 0 .8rem; }
 /* Everything that is read is in Palatino, which also matches the math. Only the small text is in the sans. */
 .site-header nav, .list-heading > a, .news-list time, .entry-date, .publication-year > h3,
-.entry-authors, .entry-meta, .entry-links, .contact-list :is(dt, .profile-links), .post-meta-line,
-.post-toc, .post-footer nav, .site-footer {
+.entry-authors, .entry-meta, .contact-list :is(dt, .profile-links), .post-meta-line, .post-toc,
+.post-footer nav, .site-footer {
   font-family: var(--sans);
   font-size: .94rem;
 }
@@ -182,7 +182,7 @@ summary { cursor: pointer; }
 }
 .contact-list { row-gap: .5rem; margin: 1rem 0 0; }
 .contact-list dd { margin: 0; }
-.profile-links, .entry-links { display: flex; flex-wrap: wrap; gap: .25rem 1.05rem; }
+.profile-links { display: flex; flex-wrap: wrap; gap: .25rem 1.05rem; }
 
 .news-list, .ref-list { padding: 0; margin: 0; list-style: none; }
 .news-list li { margin: .6rem 0; }
@@ -218,15 +218,7 @@ summary { cursor: pointer; }
 .entry p { margin: .23rem 0 0; }
 .entry-authors, .entry-meta, .post-meta-line { color: var(--muted); }
 .entry-authors strong { font-weight: normal; color: var(--text); }
-.entry-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .25rem 1rem;
-  margin-top: .35rem;
-  font-size: 1rem;
-}
-.entry-tools .entry-links { margin: 0; gap: .25rem .8rem; }
+.entry-meta a { white-space: nowrap; }
 /* A group with a single entry needs no "1." (numbers return when a second entry is added). */
 :is(.home-content > section, .work-group):not(:has(.entry ~ .entry, .publication-year ~ .publication-year)) .entry-list {
   padding-inline-start: 0;
@@ -340,14 +332,14 @@ summary { cursor: pointer; }
 @media (max-width: 36rem), (pointer: coarse) {
   .theme-toggle { width: 2.75rem; height: 2.75rem; margin: -.35rem -.7rem -.35rem 0; }
   .theme-toggle svg { width: 1.3rem; height: 1.3rem; vertical-align: -.35em; }
-  .site-header nav a, .profile-links a, .entry-links a, .list-heading > a, .post-footer nav a {
+  .site-header nav a, .profile-links a, .list-heading > a, .post-footer nav a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
   }
   .site-header nav a { min-width: 2.75rem; justify-content: center; }
   .profile-links { gap: 0 1rem; }
-  .entry-tools { align-items: center; }
+  .entry-meta a { padding-block: .35rem .65rem; }
   .post-toc summary {
     min-height: 2.75rem;
     padding-block: .6rem;
