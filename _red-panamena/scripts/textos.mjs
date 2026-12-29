@@ -5,11 +5,11 @@
 //   editable(html)      la misma página, con cada texto señalado y el programa de scripts/editar/
 //   aplicar(cambios)    escribe los cambios en los archivos. También: node scripts/textos.mjs cambios.json
 //
-// Cada texto se nombra por su camino: `propuesta.preguntas.lista.2.respuesta`.
+// Cada texto se nombra por su camino: `textosOportunidades.tesis.lista.2.texto`.
 // Un cambio es { id, antes, ahora }. `ahora` vacío quita el texto, y cada renglón de `ahora` es un párrafo. El `id`
-// puede ser también el de un bloque entero (`propuesta.preguntas.lista.2`), una cita (`citas.shor`) o una parte de una
+// puede ser también el de un bloque entero (`textosOportunidades.tesis.lista.2`), una cita (`citas.shor`) o una parte de una
 // página (`pagina.por-que.dinero`); las partes de una página no están en un solo archivo y se quitan a mano.
-// Para no borrar lo que no es, un bloque dice en `dentro` cuál era uno de sus textos: ['respuesta', 'No. Los temas…'].
+// Para no borrar lo que no es, un bloque dice en `dentro` cuál era uno de sus textos: ['texto', 'Al final…'].
 // Una nota (`nota.` y el camino de lo que comenta) dice en `ahora` lo que hay que hacer allí. Nunca se aplica sola.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,25 +17,22 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Se importan antes que las plantillas: para editar, los textos se señalan aquí, antes de que nadie los use.
-import * as charla from '../src/contenido/charla.mjs';
 import * as citas from '../src/contenido/citas.mjs';
 import * as contacto from '../src/contenido/contacto.mjs';
-import * as fuentes from '../src/contenido/fuentes.mjs';
 import * as integrantes from '../src/contenido/integrantes.mjs';
-import * as propuesta from '../src/contenido/propuesta.mjs';
 import * as recursos from '../src/contenido/recursos.mjs';
 import * as sitio from '../src/contenido/sitio.mjs';
 import * as temas from '../src/contenido/temas.mjs';
 import * as carreras from '../src/contenido/textos-carreras.mjs';
-import * as estudiantes from '../src/contenido/textos-estudiantes.mjs';
+import * as empezar from '../src/contenido/textos-empezar.mjs';
 import * as inicio from '../src/contenido/textos-inicio.mjs';
 import * as porQue from '../src/contenido/textos-por-que.mjs';
-import * as textosTemas from '../src/contenido/textos-temas.mjs';
+import * as textosOportunidades from '../src/contenido/textos-oportunidades.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MODULOS = {
-  charla, contacto, fuentes, integrantes, propuesta, recursos, sitio, temas,
-  'textos-carreras': carreras, 'textos-estudiantes': estudiantes, 'textos-inicio': inicio, 'textos-por-que': porQue, 'textos-temas': textosTemas,
+  contacto, integrantes, recursos, sitio, temas,
+  'textos-carreras': carreras, 'textos-empezar': empezar, 'textos-inicio': inicio, 'textos-oportunidades': textosOportunidades, 'textos-por-que': porQue,
 };
 const archivo = (nombre) => path.join(RAIZ, 'src', 'contenido', `${nombre}.mjs`);
 

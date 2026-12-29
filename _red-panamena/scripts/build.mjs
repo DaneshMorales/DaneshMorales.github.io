@@ -3,33 +3,33 @@
 // Sin dependencias: solo Node.js 18 o posterior.
 
 import { mkdir, writeFile, rm, cp, readFile, readdir, stat } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { editable } from './textos.mjs'; // va antes que las plantillas
-import { sitio, navegacion, borradores, redirecciones } from '../src/contenido/sitio.mjs';
+import { sitio, navegacion } from '../src/contenido/sitio.mjs';
 import { temas, grupos, otros } from '../src/contenido/temas.mjs';
 import { referencias } from '../src/contenido/referencias.mjs';
-import { fuentes } from '../src/contenido/fuentes.mjs';
-import { documento, redireccion } from '../src/plantillas/layout.mjs';
+import { documento } from '../src/plantillas/layout.mjs';
 import * as inicio from '../src/plantillas/paginas/inicio.mjs';
 import * as porQue from '../src/plantillas/paginas/por-que.mjs';
-import * as carreras from '../src/plantillas/paginas/carreras.mjs';
-import * as temasPagina from '../src/plantillas/paginas/temas.mjs';
-import * as estudiantes from '../src/plantillas/paginas/estudiantes.mjs';
-import * as propuesta from '../src/plantillas/paginas/propuesta.mjs';
+import * as oportunidades from '../src/plantillas/paginas/oportunidades.mjs';
+import * as empezar from '../src/plantillas/paginas/empezar.mjs';
 import * as error404 from '../src/plantillas/paginas/error404.mjs';
+import * as carreras from '../src/plantillas/paginas/carreras.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ESTATICO = path.join(RAIZ, 'src', 'estatico');
-// Carpeta de salida: dist/ para la vista local; SALIDA=../quantum-panama para publicar.
+// Carpeta de salida: dist/ para la vista local; SALIDA=../red-cuantica-panama para publicar.
 const DIST = path.resolve(RAIZ, process.env.SALIDA || 'dist');
 // Marca que identifica una carpeta generada por este script (y que, por tanto, se puede vaciar).
-const MARCA = '.generado-por-quantum-panama';
+const MARCA = '.generado-por-la-red-panamena', MARCAS = [MARCA, '.generado-por-quantum-panama']; // la segunda, de antes
 const EDITAR = Boolean(process.env.EDITAR);
 
-const paginas = [inicio, porQue, carreras, temasPagina, estudiantes, propuesta, error404].filter((p) => !borradores.some((b) => b.ruta === p.ruta));
+// Los borradores se arman solo en la vista local. No salen en las pestañas: se abren por su dirección (carreras/).
+const paginas = [inicio, porQue, oportunidades, empezar, error404], borradores = process.env.PUBLICAR ? [] : [carreras];
 
 // --- Validación del contenido -------------------------------------------
 function validar() {
@@ -39,19 +39,14 @@ function validar() {
     if (slugs.has(t.slug)) errores.push(`Slug repetido: ${t.slug}`);
     slugs.add(t.slug);
     if (!/^[a-z0-9-]+$/.test(t.slug)) errores.push(`Slug no válido: ${t.slug}`);
-    for (const campo of ['titulo', 'pregunta', 'idea', 'necesitas', 'resultado']) {
+    for (const campo of ['titulo', 'pregunta', 'idea', 'sintesis', 'investigacion', 'necesitas']) {
       if (!t[campo]) errores.push(`Tema ${t.slug}: falta «${campo}»`);
     }
-    if (t.pasos?.length !== 3) errores.push(`Tema ${t.slug}: debe tener tres pasos`);
     if (!grupos.some((g) => g.clave === t.grupo)) errores.push(`Tema ${t.slug}: grupo desconocido «${t.grupo}»`);
     if (!t.referencias?.length) errores.push(`Tema ${t.slug}: no tiene lecturas`);
   }
   for (const t of [...temas, ...otros]) t.referencias.forEach((k) => referencias[k] || errores.push(`Tema ${t.slug}: referencia desconocida «${k}»`));
   for (const { ruta, sigue } of navegacion) for (const r of [ruta, sigue]) if (r && !paginas.some((p) => p.ruta === r)) errores.push(`El mapa del sitio nombra «${r}», que no es una página`);
-  for (const [de, a] of Object.entries(redirecciones)) {
-    if (!de.endsWith('/')) errores.push(`La redirección «${de}» debe terminar en «/»`);
-    if (paginas.some((p) => p.ruta === de)) errores.push(`«${de}» es una página: no puede ser también una redirección a «${a}»`);
-  }
   if (errores.length) {
     console.error(`El contenido tiene ${errores.length} error(es):\n  - ${errores.join('\n  - ')}`);
     process.exit(1);
@@ -77,6 +72,13 @@ async function archivosEn(dir, base = dir) {
 
 const raizRelativa = (ruta) => '../'.repeat(ruta.split('/').filter(Boolean).length) || './';
 
+// Los programas que piden las páginas y los que piden esos programas
+function pedidosPor(html) {
+  const pedidos = new Set([...html.matchAll(/src="[^"]*(js\/[\w-]+\.js)/g)].map((m) => m[1]));
+  for (const rel of pedidos) for (const m of readFileSync(path.join(ESTATICO, rel), 'utf8').matchAll(/from '\.\/([\w-]+\.js)'/g)) pedidos.add(`js/${m[1]}`);
+  return pedidos;
+}
+
 async function escribir(rel, contenido) {
   const destino = path.join(DIST, rel);
   await mkdir(path.dirname(destino), { recursive: true });
@@ -99,14 +101,14 @@ async function construir() {
     process.exit(1);
   }
   const previo = await readdir(DIST).catch(() => []);
-  if (previo.length && !previo.includes(MARCA)) {
+  if (previo.length && !MARCAS.some((m) => previo.includes(m))) {
     console.error(`La carpeta de salida ${DIST} no está vacía y no la generó este script; no se borrará.`);
     process.exit(1);
   }
 
   const guiones = (await archivosEn(path.join(ESTATICO, 'js'), ESTATICO)).sort();
   const versiones = {
-    css: await huella('css/estilos.css'),
+    css: await huella('css/estilos.css', 'css/carreras.css'),
     js: await huella(...guiones),
     social: await huella('img/social.png'),
     icono: await huella('img/favicon.svg'),
@@ -118,31 +120,27 @@ async function construir() {
   }
 
   // Las páginas se generan antes de vaciar la carpeta: si algo falla, la versión anterior sigue en pie.
-  const salida = [], rutas = [], citadas = new Set();
-  for (const pagina of paginas) {
+  const salida = [], rutas = [];
+  for (const pagina of [...paginas, ...borradores]) {
     const es404 = pagina.ruta === '404.html';
-    const ctx = { ruta: pagina.ruta, raiz: es404 ? rutaBase : raizRelativa(pagina.ruta), versiones, materiales, citadas, editar: EDITAR };
+    const ctx = { ruta: pagina.ruta, raiz: es404 ? rutaBase : raizRelativa(pagina.ruta), versiones, materiales, editar: EDITAR };
     const html = documento(ctx, pagina.render(ctx));
     salida.push([es404 ? '404.html' : `${pagina.ruta}index.html`, EDITAR ? editable(html, ctx) : html]);
-    if (!es404) rutas.push(pagina.ruta);
+    if (!es404 && paginas.includes(pagina)) rutas.push(pagina.ruta);
   }
-  // Direcciones de la versión anterior del sitio, que ya circulan por WhatsApp y correo.
-  const antiguas = { ...redirecciones, ...Object.fromEntries(temas.filter((t) => t.antiguo).map((t) => [`temas/${t.slug}/`, `temas/#${t.slug}`])) };
-  for (const [de, a] of Object.entries(antiguas)) salida.push([`${de}index.html`, redireccion({ raiz: raizRelativa(de) }, a)]);
-
-  const sobrantes = Object.keys(fuentes).filter((k) => !citadas.has(k));
-  if (sobrantes.length) console.warn(`Aviso: fuentes sin citar en ninguna página: ${sobrantes.join(', ')}`);
-
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   await cp(ESTATICO, DIST, { recursive: true, filter: (src) => !path.basename(src).startsWith('.') });
   if (EDITAR) await cp(path.join(RAIZ, 'scripts', 'editar'), path.join(DIST, 'editar'), { recursive: true });
   await escribir(MARCA, `Carpeta generada con «npm run publicar» desde ${path.basename(RAIZ)}/. No la edites a mano: se borra en cada compilación.\n`);
   // Los módulos se importan entre sí con la misma versión, para que el navegador no mezcle archivos viejos y nuevos.
+  const pedidos = pedidosPor(salida.map(([, html]) => html).join(''));
   for (const rel of guiones) {
+    if (!borradores.length && !pedidos.has(rel)) { await rm(path.join(DIST, rel)); continue; } // solo lo usa un borrador
     const codigo = await readFile(path.join(DIST, rel), 'utf8');
     await escribir(rel, codigo.replace(/(from '\.\/[\w-]+\.js)'/g, `$1?v=${versiones.js}'`));
   }
+  if (!borradores.length) await rm(path.join(DIST, 'css', 'carreras.css'));
   for (const [rel, html] of salida) await escribir(rel, html);
 
   // sitemap.xml solo con dominio; robots.txt solo si el sitio ocupa la raíz del dominio
@@ -153,7 +151,7 @@ async function construir() {
     if (rutaBase === '/') await escribir('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
   }
 
-  console.log(`Sitio compilado en ${path.relative(process.cwd(), DIST) || '.'}/: ${rutas.length} páginas, 404.html y ${Object.keys(antiguas).length} redirecciones (ruta base «${rutaBase}»).`);
+  console.log(`Sitio compilado en ${path.relative(process.cwd(), DIST) || '.'}/: ${rutas.length} páginas${borradores.length ? `, ${borradores.length} borrador` : ''} y 404.html (ruta base «${rutaBase}»).`);
 }
 
 await construir();

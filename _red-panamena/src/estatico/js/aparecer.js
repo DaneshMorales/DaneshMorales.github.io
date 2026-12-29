@@ -2,18 +2,17 @@
 //   - Los textos y las listas suben un poco al aparecer; los que llegan a la vez entran uno tras otro.
 //     Los títulos grandes (h1, h2 y los de cada razón) no se mueven nunca.
 //   - Las filas dibujan primero su línea, de izquierda a derecha.
-//   - Los pasos para empezar se van uniendo según se baja.
+//   - Las fechas que vienen se van uniendo según se baja.
 //   - Los desplegables se abren y se cierran poco a poco.
 // Solo se esconde lo que está por debajo de la pantalla al cargar, y se muestra una sola vez. Sin JavaScript,
 // al imprimir, o si el sistema pide menos movimiento, la página está completa desde el principio.
 
 const calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const FILAS = '.desplegable:not(.desplegable--fuentes), .pregunta-afuera, .capitulos > li';
+const FILAS = '.desplegable';
 const BLOQUES = [
   '.seccion > p', '.seccion > figure', '.seccion > div > p', '.seccion > div > ul > li',
-  '.razon > p', '.razon > figure', '.pares > *', '.pasos > li', '.recursos > li', '.pareja > *', '.computadora > *', '.puerta',
-  '.metas > p', '.etapas > li', '.cierre__rejilla p', '.cierre__rejilla li',
+  '.punto', '.razon > p', '.razon > figure', '.pares > *', '.pasos > li', '.recursos > li', '.computadora > *', '.puerta',
 ].join(', ');
 
 if (!calma && 'IntersectionObserver' in window) {
@@ -62,8 +61,8 @@ document.querySelectorAll('.pasos').forEach((lista) => {
   medir();
 });
 
-// Desplegables: la clase que los anima se pone solo al pulsarlos. Al llegar por un enlace (temas/#codigo-torico,
-// una cita de la portada) se abren de golpe; si no, el navegador mediría mal a dónde bajar.
+// Desplegables: la clase que los anima se pone solo al pulsarlos. Al llegar por un enlace
+// (oportunidades/#codigo-torico) se abren de golpe; si no, el navegador mediría mal a dónde bajar.
 if (!calma) {
   document.querySelectorAll('.desplegable > summary').forEach((s) => s.addEventListener('click', () => {
     const d = s.parentElement;

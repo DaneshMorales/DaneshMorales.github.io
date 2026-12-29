@@ -6,7 +6,6 @@
 
 import { proyeccion, alto, tierra, islas, lagoGatun } from '../contenido/mapa-geometria.mjs';
 import { vecindad, distancias, camino, sindrome, emparejar } from '../estatico/js/correccion.js';
-import { tabla as tablaSilicio, aperturaDe, RADIO, nube } from '../estatico/js/silicio-fisica.js';
 import { extremos, intento } from '../estatico/js/toro-fisica.js';
 import { ingenuo, uniforme, proyectar } from '../estatico/js/esferas.js';
 import { caminos, puntos as articulaciones, energia } from '../estatico/js/brazo-fisica.js';
@@ -115,41 +114,12 @@ export function mapaPuntos({ id = 'mapa', titulo, descripcion }) {
     }).join('') + '</svg>';
 }
 
-// --- Transistor y qubits de silicio -------------------------------------------------
-// Las dos figuras comparten el corte: silicio, una capa fina de óxido y compuertas de metal encima.
-// Se mide en unidades de 480 de ancho. En la de los qubits, 2.4 unidades son un nanómetro.
-const corte = (compuertas, alto, extra = '') => `<rect class="s-silicio" x="0" y="88" width="480" height="${alto - 88}"/>${extra}`
-  + `<rect class="s-oxido" x="0" y="80" width="480" height="8"/>`
-  + compuertas.map(([x, w, c = '']) => `<rect class="s-compuerta${c}" x="${x}" y="30" width="${w}" height="50" rx="3"/>`).join('');
-
-export function transistor({ id = 'transistor', titulo, descripcion, rotulos, alto = 230 }) {
-  const azar = azarFijo(5);
-  const electrones = Array.from({ length: 46 }, (_, i) => `M${r1(12 + ((i + 0.3 + 0.4 * azar()) * 456) / 46)} ${r1(97 + 26 * azar() ** 1.5)}h0`).join('');
-  return `<svg class="s-figura" viewBox="0 0 480 ${alto}" role="img" aria-labelledby="${id}-t ${id}-d">`
-    + `<title id="${id}-t">${esc(titulo)}</title><desc id="${id}-d">${esc(descripcion)}</desc>`
-    + corte([[150, 180, ' es-abierta']], alto, '<path class="s-contacto" d="M0 88h116v34q0 14 -14 14h-102zM480 88h-116v34q0 14 14 14h102z"/>')
-    + `<g class="fijo"><path class="s-electron" stroke-width="8" d="${electrones}"/></g>`
-    + `<text class="s-rotulo" x="240" y="20" text-anchor="middle">${esc(rotulos.compuerta)}</text>`
-    + `<text class="s-rotulo s-rotulo--tenue" x="14" y="${alto - 14}">${esc(rotulos.silicio)}</text></svg>`;
-}
-
-export function dosQubits({ id = 'qubits', titulo, descripcion, rotulos, alto = 230 }) {
-  const T = tablaSilicio(), a = aperturaDe(0.45), azar = azarFijo(23);
-  const puntos = (lado) => nube(230, azar).map(([u, v]) => `M${r1(240 + lado * 2.4 * T.posicion(u, a))} ${r1(88 + v)}h0`).join('');
-  return `<svg class="s-figura" viewBox="0 0 480 ${alto}" role="img" aria-labelledby="${id}-t ${id}-d">`
-    + `<title id="${id}-t">${esc(titulo)}</title><desc id="${id}-d">${esc(descripcion)}</desc>`
-    + corte([[74, 112], [204, 72, ' s-compuerta--centro'], [294, 112]], alto)
-    + `<g class="fijo"><path class="s-nube s-nube--uno" stroke-width="${2 * RADIO}" d="${puntos(1)}"/><path class="s-nube" stroke-width="${2 * RADIO}" d="${puntos(-1)}"/></g>`
-    + `<text class="s-rotulo" x="240" y="20" text-anchor="middle">${esc(rotulos.barrera)}</text>`
-    + `<text class="s-rotulo s-rotulo--tenue" x="14" y="${alto - 14}">${esc(rotulos.silicio)}</text>`
-    + `<path class="s-escala" d="M346 ${alto - 19}v7h120v-7"/><text class="s-rotulo s-rotulo--tenue" x="406" y="${alto - 26}" text-anchor="middle">${esc(rotulos.escala)}</text></svg>`;
-}
-
-// --- La red que queremos, por etapas ---------------------------------------------------
+// --- La red que queremos ----------------------------------------------------------------
 const punto = ([lat, lon]) => [(lon - proyeccion.lon0) * proyeccion.k * proyeccion.escala, (proyeccion.lat0 - lat) * proyeccion.escala];
 
-// `ciudades`: { clave: { nombre, en: [lat, lon], etapa, dx, dy, ancla, movil } }
-// `lineas`: [clave, clave, etapa, curva]; `afuera`: [clave, x, y, curva] hacia un punto fuera del mapa.
+// `ciudades`: { clave: { nombre, en: [lat, lon], dx, dy, ancla } }; la primera es el punto grande
+// `lineas`: [clave, clave, curva]; `afuera`: [clave, x, y, curva] hacia un punto fuera del mapa.
+// js/red.js dibuja las líneas en este orden y después pone puntos a ir y venir por ellas.
 export function mapaRed({ id = 'red', titulo, descripcion, ciudades, lineas, afuera }) {
   const arco = ([x1, y1], [x2, y2], curva) => {
     const mx = (x1 + x2) / 2 + (y2 - y1) * curva, my = (y1 + y2) / 2 - (x2 - x1) * curva;
@@ -159,9 +129,9 @@ export function mapaRed({ id = 'red', titulo, descripcion, ciudades, lineas, afu
   return `<svg class="mapa mapa--red" viewBox="0 -60 1000 ${alto + 64}" role="img" aria-labelledby="${id}-t ${id}-d">`
     + `<title id="${id}-t">${esc(titulo)}</title><desc id="${id}-d">${esc(descripcion)}</desc>`
     + `<path class="r-tierra" d="${tierra}${islas}"/><path class="r-agua" d="${lagoGatun}"/>`
-    + afuera.map(([k, x, y, curva]) => `<path class="r-afuera" data-etapa="3" pathLength="1" d="${arco(p[k], [x, y], curva)}"/>`).join('')
-    + lineas.map(([a, b, etapa, curva]) => `<path class="r-linea" data-etapa="${etapa}" pathLength="1" d="${arco(p[a], p[b], curva)}"/>`).join('')
-    + Object.entries(ciudades).map(([k, c]) => `<g class="r-ciudad" data-etapa="${c.etapa}"><circle cx="${r1(p[k][0])}" cy="${r1(p[k][1])}" r="${c.etapa === 1 ? 11 : 9}"/>`
+    + afuera.map(([k, x, y, curva]) => `<path class="r-afuera" pathLength="1" d="${arco(p[k], [x, y], curva)}"/>`).join('')
+    + lineas.map(([a, b, curva], i) => `<path class="r-linea" pathLength="1" style="--turno:${i}" d="${arco(p[a], p[b], curva)}"/>`).join('')
+    + Object.entries(ciudades).map(([k, c], i) => `<g class="r-ciudad"><circle cx="${r1(p[k][0])}" cy="${r1(p[k][1])}" r="${i ? 9 : 11}"/>`
       + `<text x="${r1(p[k][0] + c.dx)}" y="${r1(p[k][1] + c.dy)}" text-anchor="${c.ancla ?? 'start'}">${esc(c.nombre)}</text></g>`).join('')
     + '</svg>';
 }
@@ -304,3 +274,9 @@ export function unQubit({ id = 'qubit', titulo, descripcion, grados = 35 }) {
     + `<path class="q-flecha" d="M${x} ${y}L${px} ${py}${punta}"/><path class="q-teoria" d="${[p, 1 - p].map((v, i) => `M${c[i] - medio} ${r1(nivel(v))}h${2 * medio}`).join('')}"/>`
     + `<path class="q-puntos" d="${puntos}"/></g>`);
 }
+
+// --- La bandera de Panamá -----------------------------------------------------------------
+// Con los colores de Wikipedia. El borde separa los cuarteles blancos del fondo blanco de la página.
+export const bandera = () => '<svg class="bandera" viewBox="0 0 36 24" aria-hidden="true"><path fill="#fff" d="M0 0h36v24H0z"/><path fill="#da121a" d="M18 0h18v12H18z"/><path fill="#072357" d="M0 12h18v12H0z"/>'
+  + '<path fill="#072357" d="M9.00 3.00L9.67 5.07L11.85 5.07L10.09 6.35L10.76 8.43L9.00 7.15L7.24 8.43L7.91 6.35L6.15 5.07L8.33 5.07z"/><path fill="#da121a" d="M27.00 15.00L27.67 17.07L29.85 17.07L28.09 18.35L28.76 20.43L27.00 19.15L25.24 20.43L25.91 18.35L24.15 17.07L26.33 17.07z"/>'
+  + '<path fill="none" stroke="#c3cad6" stroke-width=".8" d="M.4.4h35.2v23.2H.4z"/></svg>';

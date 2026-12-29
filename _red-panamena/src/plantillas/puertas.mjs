@@ -4,10 +4,9 @@
 import { navegacion } from '../contenido/sitio.mjs';
 import { articulos } from '../contenido/publicaciones.mjs';
 import { oportunidades } from '../contenido/recursos.mjs';
-import { textosEstudiantes } from '../contenido/textos-estudiantes.mjs';
+import { textosOportunidades } from '../contenido/textos-oportunidades.mjs';
 import { plazo, vencida } from './componentes.mjs';
-import { dosEsferas, dosQubits, unQubit } from './graficos.mjs';
-import { rosca } from './graficos-carreras.mjs';
+import { dosEsferas, unQubit } from './graficos.mjs';
 
 const adorno = (svg, recorte) => svg.replace(/<title.*?<\/desc>/s, '').replace(/<text.*?<\/text>/gs, '').replace(/ role="img" aria-labelledby="[^"]*"/, '')
   .replace(/viewBox="[^"]*"/, (v) => (recorte ? `viewBox="${recorte}"` : v));
@@ -22,18 +21,16 @@ const columnas = () => {
 // La primera convocatoria que siga abierta. Van todas las que tienen fecha: cuando una vence, js/sitio.js muestra la siguiente.
 const proxima = () => {
   const abiertas = oportunidades.filter((o) => o.cierre && !vencida(o)).sort((a, b) => a.cierre.localeCompare(b.cierre));
-  return abiertas.length ? `<div class="proxima" data-proxima><p>${textosEstudiantes.convocatorias.proxima}</p>${abiertas.map((o, i) => `<div${i ? ' hidden' : ''}><p class="proxima__nombre"${o.lang ? ` lang="${o.lang}"` : ''}>${o.nombre}</p>${plazo(o)}</div>`).join('')}</div>` : '';
+  return abiertas.length ? `<div class="proxima" data-proxima><p>${textosOportunidades.convocatorias.proxima}</p>${abiertas.map((o, i) => `<div${i ? ' hidden' : ''}><p class="proxima__nombre"${o.lang ? ` lang="${o.lang}"` : ''}>${o.nombre}</p>${plazo(o)}</div>`).join('')}</div>` : '';
 };
 
 const dibujos = {
   'por-que/': columnas,
-  'carreras/': () => adorno(rosca(sinTexto), '62 4 356 290'),
-  'temas/': () => adorno(dosEsferas(sinTexto)),
-  'estudiantes/': () => adorno(unQubit(sinTexto), '30 0 200 222'),
-  'propuesta/': () => adorno(dosQubits({ ...sinTexto, rotulos: { barrera: '', silicio: '', escala: '' } })),
+  'oportunidades/': () => adorno(dosEsferas(sinTexto)),
+  'empezar/': () => adorno(unQubit(sinTexto), '30 0 200 222'),
 };
 
-export function puerta(ctx, ruta, extra = '') {
+export function puerta(ctx, ruta) {
   const { texto, resumen } = navegacion.find((p) => p.ruta === ruta);
-  return `<div class="puerta"><div class="puerta__dibujo" data-de="${ruta.slice(0, -1)}" aria-hidden="true">${dibujos[ruta]()}</div><div><h3><a href="${ctx.raiz}${ruta}">${texto}</a></h3><p>${resumen}</p>${ruta === 'estudiantes/' ? proxima() : ''}${extra}</div></div>`;
+  return `<div class="puerta"><div class="puerta__dibujo" data-de="${ruta.slice(0, -1)}" aria-hidden="true">${dibujos[ruta]()}</div><div><h3><a href="${ctx.raiz}${ruta}">${texto}</a></h3><p>${resumen}</p>${ruta === 'oportunidades/' ? proxima() : ''}</div></div>`;
 }

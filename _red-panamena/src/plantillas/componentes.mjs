@@ -5,9 +5,12 @@ import { navegacion } from '../contenido/sitio.mjs';
 import { contacto } from '../contenido/contacto.mjs';
 import { esc, enlace, unir } from './utilidades.mjs';
 
+// Los dos PDF, que hace scripts/pdf.mjs. Las páginas solo los enlazan si existen.
+export const GUIA = 'materiales/temas-de-investigacion.pdf', RESUMEN = 'materiales/resumen-red-panamena.pdf';
+
 // --- En esta página ----------------------------------------------------------------
 // Las partes de cada página se escriben en sitio.mjs. Al final va el contacto, que está al pie de todas.
-export const indice = (ctx, publico = 'estudiantes') => `<nav class="indice" aria-labelledby="en-esta-pagina"><p id="en-esta-pagina">En esta página</p><ul class="accesos">${navegacion.find((p) => p.ruta === ctx.ruta).partes.concat([['contacto', contacto[publico].titulo]]).map(([id, nombre]) => `<li><a href="#${id}">${nombre}</a></li>`).join('')}</ul></nav>`;
+export const indice = (ctx) => `<nav class="indice" aria-labelledby="en-esta-pagina"><p id="en-esta-pagina">En esta página</p><ul class="accesos">${navegacion.find((p) => p.ruta === ctx.ruta).partes.concat([['contacto', contacto.titulo]]).map(([id, nombre]) => `<li><a href="#${id}">${nombre}</a></li>`).join('')}</ul></nav>`;
 
 // --- Lo esencial a la vista y lo demás plegado -----------------------------------------
 export const leerMas = (html) => (html ? `<details class="mas"><summary>Leer más</summary>${html}</details>` : '');
@@ -22,32 +25,6 @@ export const plazo = (o) => {
   const cuando = o.estado.replace(/(\d:\d\d) ([ap])\. m\./, '$1&nbsp;$2.&nbsp;m.');
   return `<p class="plazo${vencida(o) || o.cerrada ? ' es-cerrada' : ''}"${datos}>${vencida(o) ? o.estadoCerrado : cuando}</p>`;
 };
-
-// --- Fuentes numeradas -----------------------------------------------------------
-// En los textos se cita con [[clave]] (claves de contenido/fuentes.mjs). Los números
-// se asignan por orden de aparición y la lista se imprime al final de la página.
-export function crearCitas(fuentes) {
-  const orden = [];
-  const numero = (clave) => {
-    if (!fuentes[clave]) throw new Error(`Fuente desconocida: ${clave}`);
-    if (!orden.includes(clave)) orden.push(clave);
-    return orden.indexOf(clave) + 1;
-  };
-  return {
-    aplicar: (html) => String(html).replace(/(?:\s*\[\[[\w-]+\]\])+/g, (grupo) => {
-      const enlaces = [...grupo.matchAll(/\[\[([\w-]+)\]\]/g)].map(([, k]) => {
-        const n = numero(k);
-        return `<a href="#fuente-${n}" aria-label="Fuente ${n}">${n}</a>`;
-      });
-      return `<sup>${enlaces.join(', ')}</sup>`;
-    }),
-    lista: () => `<ol class="fuentes">${orden.map((k, i) => {
-      const f = fuentes[k];
-      return `<li id="fuente-${i + 1}">${f.texto}${f.url ? ` ${enlace(f.url, f.enlace ?? 'Ver la fuente')}.` : ''}</li>`;
-    }).join('\n')}</ol>`,
-    usadas: () => [...orden],
-  };
-}
 
 // --- Botones de las animaciones ------------------------------------------------------
 // Salen ocultos y los muestra el script: sin JavaScript no harían nada.

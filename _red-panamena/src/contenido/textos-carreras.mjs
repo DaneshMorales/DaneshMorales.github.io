@@ -1,11 +1,11 @@
-// Textos de la página «Por carrera» (trato de tú; de usted, solo la parte para quien enseña).
+// Textos de la página «Por carrera», que es un borrador: se arma solo en la vista local, en carreras/, y no se publica.
 //
 // Es para que alguien que nunca ha visto cuántica reconozca una materia suya. Pocas palabras, sin ecuaciones ni
 // cifras. Las explicaciones no se escriben aquí: son citas de textos publicados (citas.mjs) o frases que ya están en
 // el sitio. Lo que se escribe aquí es lo que hace cada dibujo.
 //
 // `temas` son los slugs de temas.mjs: de ahí salen el título, la pregunta y, donde se pide, la idea de cada uno.
-// 'propio' es la invitación a traer una pregunta. `citas` y `definiciones` son claves de citas.mjs.
+// `citas` y `definiciones` son claves de citas.mjs.
 
 export const textosCarreras = {
   titulo: 'Computación cuántica por carrera',
@@ -16,7 +16,7 @@ export const textosCarreras = {
   entrada:
     'La computación cuántica es un punto de encuentro entre física, matemática, química e ingeniería. Busca tu carrera: cada materia lleva a un dibujo o a un tema de tesis.',
 
-  rotulos: { tesis: 'Para tu tesis', propio: 'trae tu propia pregunta', empezar: 'Temas de tesis para empezar', definiciones: 'Definiciones en Wikipedia', leer: 'Para leer más', licencia: 'Las citas de Wikipedia se publican con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. El signo […] indica un corte.' },
+  rotulos: { tesis: 'Para tu tesis', empezar: 'Temas de tesis para empezar', definiciones: 'Definiciones en Wikipedia', leer: 'Para leer más', licencia: 'Las citas de Wikipedia se publican con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. El signo […] indica un corte.' },
 
   // --- Matemática -------------------------------------------------------------------------
   matematica: {
@@ -64,14 +64,14 @@ export const textosCarreras = {
           casos: ['15', '21', '35'],
           control: 'Prueba con otro número',
         },
-        temas: ['propio'],
+        temas: ['codigos-css'],
       },
     ],
     otras: {
       titulo: 'Y otras materias',
       // Una frase que ya está en el sitio, o el slug de un tema, que pone su título y su pregunta
       lista: [
-        ['Álgebra lineal', 'Para empezar en información cuántica basta el álgebra lineal: vectores, matrices y valores propios. <a href="{{raiz}}estudiantes/#recursos">Mira un qubit</a>.'],
+        ['Álgebra lineal', 'Para empezar en información cuántica basta el álgebra lineal: vectores, matrices y valores propios. <a href="{{raiz}}empezar/#recursos">Mira un qubit</a>.'],
         ['Teoría de la probabilidad', { tema: 'errores-lectura' }],
         ['Ecuaciones diferenciales', { tema: 'desacoplamiento-dinamico' }],
         ['Teoría de grafos y redes', 'Los errores terminan en puntos de una red. Un algoritmo une esos puntos por el camino más corto, y los errores se cancelan. <a href="{{raiz}}">Mira el mapa de la portada</a>.'],
@@ -96,7 +96,7 @@ export const textosCarreras = {
       ['Física cuántica', ['computadoras']],
     ],
     todas: 'Las cinco',
-    temas: ['desacoplamiento-dinamico', 'subespacios-libres-decoherencia', 'tomografia-qubit'],
+    temas: ['desacoplamiento-dinamico', 'subespacios-libres-decoherencia', 'codigo-torico'],
   },
 
   // --- Las cinco computadoras -------------------------------------------------------------
@@ -158,15 +158,14 @@ export const textosCarreras = {
         leer: ['NMR techniques for quantum control and computation', 'L. M. K. Vandersypen e I. L. Chuang', 'quant-ph/0404064'],
       },
     ],
-    mas: 'Hay más maneras. Una, con <a href="{{raiz}}propuesta/#c-tasc">qubits de silicio</a>, está en la propuesta.',
+    mas: 'Hay más maneras. Una usa <a href="https://doi.org/10.1038/s41586-025-09531-9">qubits de silicio</a>, hechos con la tecnología de los chips.',
   },
 
   // --- Ingeniería -------------------------------------------------------------------------
   ingenieria: {
     titulo: 'Ingeniería',
     casa: 'Universidad Tecnológica de Panamá',
-    // De «La propuesta», donde están las fuentes
-    texto: ['El Centro de Tecnología Avanzada de Semiconductores (C-TASC), con sede en la UTP, abrió en febrero de 2026 un laboratorio para diseñar chips. Con esa misma tecnología <a href="{{raiz}}propuesta/#c-tasc">se hacen qubits</a>, las piezas de una computadora cuántica.'],
+    texto: ['En las computadoras cuánticas hay chips, microondas, frío, control y programas: trabajo para casi todas las ingenierías.'],
     figura: {
       dibujo: 'nevera',
       materia: 'Microondas: el cable que llega al qubit',
@@ -197,6 +196,6 @@ export const textosCarreras = {
 
   profesores: {
     titulo: 'Para quien enseña estas materias',
-    texto: ['Puede usar estos dibujos en clase. Si un estudiante quiere hacer su tesis, ponemos <a href="{{raiz}}temas/">el tema</a>, las lecturas y una reunión cada semana o cada dos; el asesor oficial es un profesor de su universidad.'],
+    texto: ['Puede usar estos dibujos en clase. Si un estudiante quiere hacer su tesis, ponemos <a href="{{raiz}}oportunidades/">el tema</a>, las lecturas y una reunión cada semana o cada dos; el asesor oficial es un profesor de su universidad.'],
   },
 };

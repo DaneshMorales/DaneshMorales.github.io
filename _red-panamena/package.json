@@ -11,7 +11,7 @@
     "check": "node scripts/build.mjs && node scripts/check.mjs",
     "pdf": "node scripts/pdf.mjs",
     "check:externos": "node scripts/build.mjs && node scripts/check.mjs --externos",
-    "publicar": "PUBLICAR=1 SALIDA=../quantum-panama node scripts/build.mjs && PUBLICAR=1 SALIDA=../quantum-panama node scripts/check.mjs"
+    "publicar": "PUBLICAR=1 SALIDA=../red-cuantica-panama node scripts/build.mjs && PUBLICAR=1 SALIDA=../red-cuantica-panama node scripts/check.mjs && node scripts/anteriores.mjs"
   },
   "engines": {
     "node": ">=18"

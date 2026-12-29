@@ -25,5 +25,8 @@ export const parrafos = (valor, ctx, poner = conRaiz) => [].concat(valor ?? []).
 export const enlace = (url, contenido, { lang = '' } = {}) =>
   `<a href="${esc(url)}"${lang ? ` hreflang="${lang}"` : ''}>${contenido}</a>`;
 
+// Un chat de WhatsApp con ese número, escrito con espacios y con el código del país.
+export const enlaceWhatsapp = (telefono) => `https://wa.me/${telefono.replace(/\D/g, '')}`;
+
 export const tamanoArchivo = (bytes) =>
   bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;

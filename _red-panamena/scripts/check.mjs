@@ -1,12 +1,12 @@
 // Comprueba el sitio compilado en dist/. Uso:
 //   node scripts/check.mjs              enlaces internos, anclas y metadatos
 //   node scripts/check.mjs --externos   además, comprueba los enlaces externos
-// Con SALIDA=../quantum-panama comprueba la versión publicada en lugar de dist/.
+// Con SALIDA=../red-cuantica-panama comprueba la versión publicada en lugar de dist/.
 
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sitio, mudanzas } from '../src/contenido/sitio.mjs';
+import { sitio, anteriores } from '../src/contenido/sitio.mjs';
 import { textosPorQue } from '../src/contenido/textos-por-que.mjs';
 import * as publicaciones from '../src/contenido/publicaciones.mjs';
 
@@ -28,15 +28,11 @@ const existe = (p) => stat(p).then(() => true, () => false);
 const atributos = (html, nombre) => [...html.matchAll(new RegExp(`\\s${nombre}="([^"]*)"`, 'g'))].map((m) => m[1].replaceAll('&amp;', '&'));
 const ids = (html) => new Set(atributos(html, 'id'));
 
-// Las redirecciones de la versión anterior solo tienen que apuntar a algo que exista.
-const esRedireccion = (html) => /<meta http-equiv="refresh"/.test(html);
-
 const errores = [];
 const avisos = [];
 const titulos = new Map();
 const urlsExternas = new Map();
 const paginas = await htmlEn(DIST);
-let normales = 0;
 const cache = new Map();
 const leer = async (p) => { if (!cache.has(p)) cache.set(p, await readFile(p, 'utf8')); return cache.get(p); };
 
@@ -46,19 +42,16 @@ for (const archivo of paginas) {
   const es404 = rel === '404.html';
 
   // Metadatos básicos
-  if (!esRedireccion(html)) {
-    normales += 1;
-    const titulo = html.match(/<title>([^<]*)<\/title>/)?.[1];
-    if (!titulo) errores.push(`${rel}: falta <title>`);
-    else if (titulos.has(titulo)) errores.push(`${rel}: título repetido con ${titulos.get(titulo)}`);
-    else titulos.set(titulo, rel);
-    if (!/<meta name="description" content="[^"]{40,}"/.test(html)) errores.push(`${rel}: falta una meta descripción suficiente`);
-    const h1 = (html.match(/<h1[\s>]/g) || []).length;
-    if (h1 !== 1) errores.push(`${rel}: tiene ${h1} elementos <h1>`);
-    // Los títulos no saltan niveles (h2 → h4).
-    const niveles = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => +m[1]);
-    niveles.forEach((n, i) => { if (i && n > niveles[i - 1] + 1) errores.push(`${rel}: un <h${n}> sigue a un <h${niveles[i - 1]}>`); });
-  }
+  const titulo = html.match(/<title>([^<]*)<\/title>/)?.[1];
+  if (!titulo) errores.push(`${rel}: falta <title>`);
+  else if (titulos.has(titulo)) errores.push(`${rel}: título repetido con ${titulos.get(titulo)}`);
+  else titulos.set(titulo, rel);
+  if (!/<meta name="description" content="[^"]{40,}"/.test(html)) errores.push(`${rel}: falta una meta descripción suficiente`);
+  const h1 = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) errores.push(`${rel}: tiene ${h1} elementos <h1>`);
+  // Los títulos no saltan niveles (h2 → h4).
+  const niveles = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => +m[1]);
+  niveles.forEach((n, i) => { if (i && n > niveles[i - 1] + 1) errores.push(`${rel}: un <h${n}> sigue a un <h${niveles[i - 1]}>`); });
   if (!/<html lang="es(-PA)?"/.test(html)) errores.push(`${rel}: falta lang="es"`);
   for (const img of html.match(/<img\b[^>]*>/g) || []) if (!/\salt="/.test(img)) errores.push(`${rel}: imagen sin alt`);
   for (const id of atributos(html, 'id')) if (html.split(`id="${id}"`).length > 2) errores.push(`${rel}: id repetido «${id}»`);
@@ -81,11 +74,11 @@ for (const archivo of paginas) {
   }
 }
 
-// Las partes que se mudaron tienen que haber salido de una página y estar en la otra.
-for (const [de, partes] of Object.entries(mudanzas)) for (const [parte, a] of Object.entries(partes)) {
-  const [ruta, ancla] = a.split('#');
-  if (ids(await leer(path.join(DIST, de, 'index.html'))).has(parte)) errores.push(`sitio.mjs: «${parte}» sigue en ${de || 'la portada'}, así que no se mudó`);
-  if (ancla && !ids(await leer(path.join(DIST, ruta, 'index.html'))).has(ancla)) errores.push(`sitio.mjs: «${parte}» se mudó a «${a}», que no existe`);
+// Las direcciones de antes tienen que llevar a algo que exista.
+for (const [de, [destino, partes = {}]] of Object.entries(anteriores)) for (const [parte, a] of [['', destino], ...Object.entries(partes)]) {
+  const [rel, ancla] = a.split('#'), archivo = path.join(DIST, rel, rel.endsWith('/') || !rel ? 'index.html' : ''), nombre = `sitio.mjs: la dirección anterior «${de}${parte && `#${parte}`}» lleva a «${a}»`;
+  if (!await existe(archivo)) (a.endsWith('.pdf') && !process.env.PUBLICAR ? avisos : errores).push(`${nombre}, que no existe`);
+  else if (ancla && !ids(await leer(archivo)).has(ancla)) errores.push(`${nombre}, y esa parte no existe`);
 }
 
 // Las cifras escritas a mano en los textos tienen que ser las de los datos que dibujan las gráficas.
@@ -130,4 +123,4 @@ if (errores.length) {
   console.error(`\n${errores.length} problema(s):\n  - ${errores.join('\n  - ')}`);
   process.exit(1);
 }
-console.log(`Correcto: ${normales} páginas y ${paginas.length - normales} redirecciones revisadas${externos ? `, ${urlsExternas.size} enlaces externos` : ''}.`);
+console.log(`Correcto: ${paginas.length} páginas y ${Object.keys(anteriores).length} direcciones anteriores revisadas${externos ? `, ${urlsExternas.size} enlaces externos` : ''}.`);

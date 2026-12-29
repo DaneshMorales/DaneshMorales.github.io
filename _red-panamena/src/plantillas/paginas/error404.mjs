@@ -7,7 +7,7 @@ export const ruta = '404.html';
 export function render({ raiz }) {
   return {
     titulo: 'Página no encontrada',
-    descripcion: 'La página que busca no existe o cambió de lugar.',
+    descripcion: 'La página que buscas no existe o cambió de lugar.',
     cuerpo: `<div class="caja portada">
   <h1>Esta página no existe</h1>
   <p class="entrada">Puede que la dirección esté mal escrita o que la página haya cambiado de lugar. Estas son las que hay:</p>
