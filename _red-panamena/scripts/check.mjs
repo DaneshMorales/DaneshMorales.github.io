@@ -6,9 +6,8 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sitio } from '../src/contenido/sitio.mjs';
-import { propuesta } from '../src/contenido/propuesta.mjs';
-import { textosEstudiantes } from '../src/contenido/textos-estudiantes.mjs';
+import { sitio, mudanzas } from '../src/contenido/sitio.mjs';
+import { textosPorQue } from '../src/contenido/textos-por-que.mjs';
 import * as publicaciones from '../src/contenido/publicaciones.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -82,9 +81,16 @@ for (const archivo of paginas) {
   }
 }
 
+// Las partes que se mudaron tienen que haber salido de una página y estar en la otra.
+for (const [de, partes] of Object.entries(mudanzas)) for (const [parte, a] of Object.entries(partes)) {
+  const [ruta, ancla] = a.split('#');
+  if (ids(await leer(path.join(DIST, de, 'index.html'))).has(parte)) errores.push(`sitio.mjs: «${parte}» sigue en ${de || 'la portada'}, así que no se mudó`);
+  if (ancla && !ids(await leer(path.join(DIST, ruta, 'index.html'))).has(ancla)) errores.push(`sitio.mjs: «${parte}» se mudó a «${a}», que no existe`);
+}
+
 // Las cifras escritas a mano en los textos tienen que ser las de los datos que dibujan las gráficas.
 {
-  const { desde, articulos, todas, paises } = publicaciones, { porque } = textosEstudiantes, dinero = porque.dinero.figura;
+  const { desde, articulos, todas, paises } = publicaciones, dinero = textosPorQue.dinero.figura;
   const miles = (n) => n.toLocaleString('en-US'), veces = (serie) => (serie.at(-1) / serie[2005 - desde]).toFixed(1);
   const anio = desde + articulos.length - 1, total = miles(articulos.at(-1)), monto = miles(dinero.serie.at(-1));
   const cuantos = Object.values(paises).filter((s) => !s.endsWith(' 0')).length;
@@ -92,11 +98,10 @@ for (const archivo of paginas) {
     const texto = JSON.stringify(objeto);
     for (const f of frases) if (!texto.includes(f)) errores.push(`${archivo}: según los datos debería decir «${f}»`);
   };
-  revisar('textos-estudiantes.mjs', porque, [
+  revisar('textos-por-que.mjs', textosPorQue, [
     `se multiplicaron por ${veces(articulos)}`, `todas las ciencias juntas, por ${veces(todas)}`, `${total} en ${anio}`, `en ${anio}, ${cuantos}`,
     `recibieron ${monto} millones`, `${monto} en ${dinero.desde + dinero.serie.length - 1}`,
   ]);
-  revisar('propuesta.mjs', propuesta.preguntas, [`en ${anio} salieron ${total} artículos`, `de ${cuantos} países y territorios`, `recibieron ${monto} millones`]);
 }
 
 if (externos) {

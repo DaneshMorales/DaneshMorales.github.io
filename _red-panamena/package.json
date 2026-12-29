@@ -5,11 +5,13 @@
   "description": "Sitio de la Red Panameña de Computación e Información Cuántica.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "editar": "EDITAR=1 node scripts/dev.mjs",
+    "vista": "node scripts/vista.mjs",
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs && node scripts/check.mjs",
     "pdf": "node scripts/pdf.mjs",
     "check:externos": "node scripts/build.mjs && node scripts/check.mjs --externos",
-    "publicar": "SALIDA=../quantum-panama node scripts/build.mjs && SALIDA=../quantum-panama node scripts/check.mjs"
+    "publicar": "PUBLICAR=1 SALIDA=../quantum-panama node scripts/build.mjs && PUBLICAR=1 SALIDA=../quantum-panama node scripts/check.mjs"
   },
   "engines": {
     "node": ">=18"

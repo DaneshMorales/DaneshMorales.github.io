@@ -1,5 +1,5 @@
 // Cierre de todas las páginas: a quién escribir y qué decir.
-// `universidades` aparece en la portada (trato de usted) y `estudiantes` en las otras páginas (trato de tú).
+// `universidades` aparece en la portada y en la propuesta (trato de usted) y `estudiantes` en las otras páginas (trato de tú).
 
 export const contacto = {
   personas: [
@@ -29,6 +29,6 @@ export const contacto = {
 
   pie: [
     'Iniciativa independiente. Las universidades e instituciones que se nombran aquí no la patrocinan ni la avalan.',
-    'Letra: Alegreya, de Juan Pablo del Peral, Huerta Tipográfica (Argentina). Mapa: World Data Bank II.',
+    'Letra: Alegreya, de Juan Pablo del Peral, Huerta Tipográfica (Argentina). Mapas: World Data Bank II y Natural Earth.',
   ],
 };

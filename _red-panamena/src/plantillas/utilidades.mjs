@@ -18,8 +18,8 @@ export const unir = (partes, sep = '') => partes.filter(Boolean).join(sep);
 // De paso, evita que siglas como C-TASC se partan en el guion al final de una línea.
 export const conRaiz = (html, ctx) => String(html ?? '').replaceAll('{{raiz}}', ctx.raiz).replace(/\b(?:C-TASC|QC3AI-LA)\b(?![^<]*>)/g, '<span class="junto">$&</span>');
 
-// Párrafos a partir de un texto o una lista de textos.
-export const parrafos = (valor, ctx) => [].concat(valor ?? []).map((p) => `<p>${conRaiz(p, ctx)}</p>`).join('\n');
+// Párrafos a partir de un texto o una lista de textos. En la copia para editar, `data-mas` dice que caben más.
+export const parrafos = (valor, ctx, poner = conRaiz) => [].concat(valor ?? []).map((p) => `<p${ctx.editar ? ' data-mas' : ''}>${poner(p, ctx)}</p>`).join('\n');
 
 // Enlace a otro sitio. `lang` indica el idioma de la página de destino.
 export const enlace = (url, contenido, { lang = '' } = {}) =>

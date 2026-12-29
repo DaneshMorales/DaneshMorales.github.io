@@ -76,3 +76,13 @@ export function lienzo(marco, { base, dibujar, alMedir, alPausar, boton }) {
 
 // Aceleración y frenado suaves para valores entre 0 y 1.
 export const suave = (s) => (s <= 0 ? 0 : s >= 1 ? 1 : s * s * (3 - 2 * s));
+
+// Un guion: actos de cierta duración, en segundos, que se repiten en orden. Cada uno recibe su avance, de 0 a 1.
+// Un acto que dura cero ocurre una vez y sigue de largo.
+export function guion(actos) {
+  let k = 0, t = 0;
+  return (dt) => {
+    for (t += dt; t >= actos[k][0]; k = (k + 1) % actos.length) { t -= actos[k][0]; actos[k][1]?.(1); }
+    actos[k][1]?.(t / actos[k][0]);
+  };
+}

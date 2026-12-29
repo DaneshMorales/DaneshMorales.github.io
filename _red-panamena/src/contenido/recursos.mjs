@@ -1,7 +1,8 @@
-// Convocatorias, material de estudio y consejos de la página «Para estudiantes».
+// Convocatorias, material de estudio y consejos de la página «Cómo empezar».
 //
 // Campos de cada entrada:
 //   nombre, url, descripcion
+//   resumen        solo en las convocatorias: lo que se ve antes de abrirla (la descripción es lo demás)
 //   lang           'en' si el nombre está en inglés
 //   estado         plazo o situación, tal como se muestra
 //   cierre         fecha límite (AAAA-MM-DD); al pasar, `estado` se cambia solo por `estadoCerrado`
@@ -16,8 +17,9 @@ export const oportunidades = [
     estado: 'Hasta el 3 de enero de 2027',
     cierre: '2027-01-03',
     estadoCerrado: 'La edición de 2027 cerró el 3 de enero. Vuelve a mirar a finales de año.',
+    resumen: 'Dos semanas de clases y laboratorio de información cuántica en la Universidad de Waterloo, Canadá.',
     descripcion:
-      'Dos semanas de clases y laboratorio de información cuántica en la Universidad de Waterloo, Canadá. El curso es gratis. Desde Panamá hay que pedir a la vez la pasantía de investigación pagada de mitad de año (URA).',
+      'El curso es gratis. Desde Panamá hay que pedir a la vez la pasantía de investigación pagada de mitad de año (URA).',
   },
   {
     nombre: 'Fields Undergraduate Summer Research Program',
@@ -26,8 +28,9 @@ export const oportunidades = [
     estado: 'Hasta el 4 de enero de 2027, 1:00 p. m.',
     cierre: '2027-01-04',
     estadoCerrado: 'La edición de 2027 cerró el 4 de enero. Vuelve a mirar a finales de año.',
+    resumen: 'Dos meses de investigación en matemática, en grupo, en Toronto o en London (Ontario).',
     descripcion:
-      'Dos meses de investigación en matemática, en grupo, en Toronto o en London (Ontario). Reciben estudiantes de licenciatura de cualquier país y cubren la mayor parte del viaje y la estadía.',
+      'Reciben estudiantes de licenciatura de cualquier país y cubren la mayor parte del viaje y la estadía.',
   },
   {
     nombre: 'PSI Start',
@@ -36,8 +39,9 @@ export const oportunidades = [
     estado: 'Hasta el 17 de enero de 2027',
     cierre: '2027-01-17',
     estadoCerrado: 'La edición de 2027 cerró el 17 de enero. Vuelve a mirar a finales de año.',
+    resumen: 'Dos semanas de física teórica en el Instituto Perimeter, en Waterloo, con opción a una pasantía de investigación pagada.',
     descripcion:
-      'Dos semanas de física teórica en el Instituto Perimeter, en Waterloo, con opción a una pasantía de investigación pagada. Piden mecánica clásica y cuántica, y que pienses solicitar un posgrado en física que empiece en 2028 o después.',
+      'Piden mecánica clásica y cuántica, y que pienses solicitar un posgrado en física que empiece en 2028 o después.',
   },
   {
     nombre: 'CERN Summer Student Programme',
@@ -46,8 +50,9 @@ export const oportunidades = [
     estado: 'Hasta el 21 de enero de 2027, 5:59 p. m.',
     cierre: '2027-01-21',
     estadoCerrado: 'La edición de 2027 cerró el 21 de enero. Vuelve a mirar a finales de año.',
+    resumen: 'De ocho a trece semanas de clases y trabajo con un equipo del CERN, en Ginebra.',
     descripcion:
-      'De ocho a trece semanas de clases y trabajo con un equipo del CERN, en Ginebra. Pagan una asignación diaria. Tienes que haber completado seis semestres y seguir matriculado.',
+      'Pagan una asignación diaria. Tienes que haber completado seis semestres y seguir matriculado.',
   },
   {
     nombre: 'DESY Summer Student Programme',
@@ -56,8 +61,9 @@ export const oportunidades = [
     estado: 'Hasta el 31 de enero de 2027',
     cierre: '2027-01-31',
     estadoCerrado: 'La edición de 2027 cerró el 31 de enero. Vuelve a mirar a finales de año.',
+    resumen: 'Siete semanas y media con un grupo de investigación en Alemania; hay proyectos de teoría.',
     descripcion:
-      'Siete semanas y media con un grupo de investigación en Alemania; hay proyectos de teoría. Dan alojamiento y una asignación diaria. Piden tres años de carrera y una constancia de matrícula firmada y sellada por tu universidad.',
+      'Dan alojamiento y una asignación diaria. Piden tres años de carrera y una constancia de matrícula firmada y sellada por tu universidad.',
   },
   {
     nombre: 'MCQST Summer Bachelor Program',
@@ -66,8 +72,9 @@ export const oportunidades = [
     estado: 'Hasta el 1 de febrero de 2027, 4:59 p. m.',
     cierre: '2027-02-01',
     estadoCerrado: 'La edición de 2027 cerró el 1 de febrero. Vuelve a mirar a finales de año.',
+    resumen: 'Cuatro semanas en Múnich, tres de ellas de investigación en ciencia cuántica.',
     descripcion:
-      'Cuatro semanas en Múnich, tres de ellas de investigación en ciencia cuántica. La cuota es de 220 euros e incluye el alojamiento, no la comida; el viaje lo reembolsan después, hasta 1,400 euros.',
+      'La cuota es de 220 euros e incluye el alojamiento, no la comida; el viaje lo reembolsan después, hasta 1,400 euros.',
   },
   {
     nombre: 'Becas de maestría y doctorado de SENACYT',
@@ -75,8 +82,9 @@ export const oportunidades = [
     estado: 'Hasta el 3 de febrero de 2027, 2:00 p. m.',
     cierre: '2027-02-03',
     estadoCerrado: 'La de centros de excelencia cerró el 3 de febrero de 2027.',
+    resumen: 'Para después de la licenciatura. Esta fecha es la de las maestrías en centros de excelencia; hay otras cinco convocatorias, con plazos entre el 27 de enero y el 11 de febrero.',
     descripcion:
-      'Para después de la licenciatura. Esta fecha es la de las maestrías en centros de excelencia; hay otras cinco convocatorias, con plazos entre el 27 de enero y el 11 de febrero. Una es para maestros de primaria del sistema oficial que quieran una maestría en Didáctica de la Matemática.',
+      'Una es para maestros de primaria del sistema oficial que quieran una maestría en Didáctica de la Matemática.',
   },
   {
     nombre: 'Escuela CIMPA en El Salvador',
@@ -84,32 +92,36 @@ export const oportunidades = [
     estado: 'Hasta el 11 de marzo de 2027',
     cierre: '2027-03-11',
     estadoCerrado: 'El plazo cerró el 11 de marzo de 2027.',
+    resumen: 'Del 11 al 23 de julio, en San Salvador y en español: análisis, ecuaciones diferenciales y geometría.',
     descripcion:
-      'Del 11 al 23 de julio, en San Salvador y en español: análisis, ecuaciones diferenciales y geometría. Es para los últimos años de la licenciatura en Matemática, posgrado y profesores. Se puede pedir ayuda para el viaje y la estadía. Si estudias Matemática, es la que más te recomendamos.',
+      'Es para los últimos años de la licenciatura en Matemática, posgrado y profesores. Se puede pedir ayuda para el viaje y la estadía. Si estudias Matemática, es la que más te recomendamos.',
   },
   {
     nombre: 'Cursos y convocatorias del C-TASC',
     url: 'https://c-tasc.org.pa/convocatorias',
     estado: 'Se anuncian en su página.',
     cerrada: true,
+    resumen: 'El centro nacional de semiconductores, con sede en la UTP.',
     descripcion:
-      'El centro nacional de semiconductores, con sede en la UTP. En 2026 dio un curso de ocho meses de diseño de circuitos y dos cursos cortos sobre cómo se hacen los chips. Si te atrae la parte experimental de la cuántica, empieza por aquí.',
+      'En 2026 dio un curso de ocho meses de diseño de circuitos y dos cursos cortos sobre cómo se hacen los chips. Si te atrae la parte experimental de la cuántica, empieza por aquí.',
   },
   {
     nombre: 'Jornada de Iniciación Científica (JIC)',
     url: 'https://utp.ac.pa/sites/default/files/documentos/2026/pdf/lineamientos-jic-2026.pdf',
     estado: 'Cada año. Faltan las fechas nacionales de 2027; la UTP hace la suya al final del primer semestre.',
     cerrada: true,
+    resumen: 'El concurso nacional de investigación para estudiantes de licenciatura, en equipos de dos o tres con un docente de su universidad.',
     descripcion:
-      'El concurso nacional de investigación para estudiantes de licenciatura, en equipos de dos o tres con un docente de su universidad. En 2026 cada universidad escogió a sus equipos entre mayo y agosto. Pregunta antes si aceptan trabajos teóricos, porque las reglas solo mencionan prototipos y experimentos.',
+      'En 2026 cada universidad escogió a sus equipos entre mayo y agosto. Pregunta antes si aceptan trabajos teóricos, porque las reglas solo mencionan prototipos y experimentos.',
   },
   {
     nombre: 'Semillero de Investigación en Educación Superior (SIES)',
     url: 'https://www.senacyt.gob.pa/convocatoria-de-semillero-de-investigacion-en-educacion-superior-2026-ronda-i/',
     estado: 'Cada año. La de 2027 no se ha anunciado.',
     cerrada: true,
+    resumen: 'Fondos de SENACYT para la tesis: hasta B/.15,000 en licenciatura, en los dos últimos años de la carrera.',
     descripcion:
-      'Fondos de SENACYT para la tesis: hasta B/.15,000 en licenciatura, en los dos últimos años de la carrera. Hace falta un asesor con doctorado.',
+      'Hace falta un asesor con doctorado.',
   },
   {
     nombre: 'Journeys into Theoretical Physics',
@@ -117,8 +129,7 @@ export const oportunidades = [
     url: 'https://www.ictp-saifr.org/2027-activities/',
     estado: 'Será del 19 al 25 de julio de 2027. Todavía no abre.',
     cerrada: true,
-    descripcion:
-      'Una semana de física teórica en São Paulo para estudiantes de América Latina en su último año de licenciatura.',
+    resumen: 'Una semana de física teórica en São Paulo para estudiantes de América Latina en su último año de licenciatura.',
   },
   {
     nombre: 'Outsourcing Math Research',
@@ -126,8 +137,9 @@ export const oportunidades = [
     url: 'https://sites.google.com/view/outsourcingmathresearch/home',
     estado: 'Sin convocatoria abierta',
     cerrada: true,
+    resumen: 'Mentoría, seminarios e investigación en matemática a distancia, en español y en inglés.',
     descripcion:
-      'Mentoría, seminarios e investigación en matemática a distancia, en español y en inglés. Lo llevan voluntarios; escríbeles para preguntar.',
+      'Lo llevan voluntarios; escríbeles para preguntar.',
   },
 ];
 

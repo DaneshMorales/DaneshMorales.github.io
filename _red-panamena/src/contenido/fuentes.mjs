@@ -1,9 +1,7 @@
-// Fuentes de la portada. En los textos se citan con [[clave]] y se numeran solas
+// Fuentes de «La propuesta». En los textos se citan con [[clave]] y se numeran solas
 // por orden de aparición. Consultadas el 24 y el 25 de diciembre de 2026.
 //
 // Campos: texto (HTML sencillo), url y enlace (texto del enlace; si falta, «Ver la fuente»).
-
-import { consulta } from './publicaciones.mjs';
 
 export const fuentes = {
   ctasc: {
@@ -109,39 +107,6 @@ export const fuentes = {
   estatutoutp: {
     texto: 'Estatuto de la UTP, artículo 225: el «Trabajo Teórico» es una de las opciones de graduación y pide una investigación inédita.',
     url: 'https://utp.ac.pa/sites/default/files/documentos/2026/pdf/utp-estatuto-universitario-modificado-cgu-8-5-2025.pdf',
-  },
-  materiales: {
-    texto: 'T. Hoefler, T. Häner y M. Troyer, <cite lang="en">Disentangling hype from practicality</cite>, <em>Communications of the ACM</em> 66(5), 82–87 (2023).',
-    url: 'https://doi.org/10.1145/3571725',
-  },
-  nist: {
-    texto: 'NIST IR 8547, calendario para retirar RSA y las curvas elípticas (27 de octubre de 2026).',
-    url: 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf',
-  },
-  brechas: {
-    texto: 'J. Eisert y J. Preskill, <cite lang="en">Mind the gaps: The fraught road to quantum advantage</cite>, arXiv:2510.19928 (2026).',
-    url: 'https://arxiv.org/abs/2510.19928',
-  },
-  openalex: {
-    texto: 'OpenAlex, base de datos abierta de publicaciones científicas: artículos de revistas sobre computación e información cuántica, contados el 25 de diciembre de 2026.',
-    url: consulta,
-    enlace: 'Ver la consulta',
-  },
-  qir: {
-    texto: 'MIT, <cite lang="en">Quantum Index Report 2026</cite>, con datos de The Quantum Insider. Suma capital privado, bolsa y fondos públicos.',
-    url: 'https://qir.mit.edu/funding/',
-  },
-  cables: {
-    texto: '«AMP supervisa cables submarinos que sostienen el tráfico de internet en la región», Telemetro, 28 de julio de 2026.',
-    url: 'https://www.telemetro.com/nacionales/amp-supervisa-cables-submarinos-que-sostienen-el-trafico-internet-la-region-n6086638',
-  },
-  alisios: {
-    texto: '«Panamá formaliza alianza con Google para instalar cable submarino y centro de datos», EFE, 16 de diciembre de 2026. El cable se llama Alisios y la empresa es TransOcean Network; la estación, en María Chiquita, podrá recibir hasta cuatro cables.',
-    url: 'https://www.infobae.com/america/agencias/2026/12/16/panama-formaliza-alianza-con-google-para-instalar-cable-submarino-y-centro-de-datos/',
-  },
-  fibra: {
-    texto: 'S. Wengerowsky y otros, <cite lang="en">Entanglement distribution over a 96-km-long submarine optical fiber</cite>, <em>PNAS</em> 116, 6684–6688 (2019). Hay <a href="https://arxiv.org/abs/1803.00583">versión abierta</a>.',
-    url: 'https://doi.org/10.1073/pnas.1818752116',
   },
   ocde: {
     texto: 'OCDE, <cite lang="en">Promoting the Development of the Semiconductor Ecosystem in Panama</cite> (2026), página 18.',

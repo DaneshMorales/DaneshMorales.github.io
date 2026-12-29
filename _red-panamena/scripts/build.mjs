@@ -1,4 +1,5 @@
 // Compila el sitio en dist/. Uso: node scripts/build.mjs
+// Con EDITAR=1 sale la copia para editar, con cada texto señalado (scripts/textos.mjs).
 // Sin dependencias: solo Node.js 18 o posterior.
 
 import { mkdir, writeFile, rm, cp, readFile, readdir, stat } from 'node:fs/promises';
@@ -6,14 +7,18 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { sitio, redirecciones } from '../src/contenido/sitio.mjs';
+import { editable } from './textos.mjs'; // va antes que las plantillas
+import { sitio, navegacion, borradores, redirecciones } from '../src/contenido/sitio.mjs';
 import { temas, grupos, otros } from '../src/contenido/temas.mjs';
 import { referencias } from '../src/contenido/referencias.mjs';
 import { fuentes } from '../src/contenido/fuentes.mjs';
 import { documento, redireccion } from '../src/plantillas/layout.mjs';
 import * as inicio from '../src/plantillas/paginas/inicio.mjs';
+import * as porQue from '../src/plantillas/paginas/por-que.mjs';
+import * as carreras from '../src/plantillas/paginas/carreras.mjs';
 import * as temasPagina from '../src/plantillas/paginas/temas.mjs';
 import * as estudiantes from '../src/plantillas/paginas/estudiantes.mjs';
+import * as propuesta from '../src/plantillas/paginas/propuesta.mjs';
 import * as error404 from '../src/plantillas/paginas/error404.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,8 +27,9 @@ const ESTATICO = path.join(RAIZ, 'src', 'estatico');
 const DIST = path.resolve(RAIZ, process.env.SALIDA || 'dist');
 // Marca que identifica una carpeta generada por este script (y que, por tanto, se puede vaciar).
 const MARCA = '.generado-por-quantum-panama';
+const EDITAR = Boolean(process.env.EDITAR);
 
-const paginas = [inicio, temasPagina, estudiantes, error404];
+const paginas = [inicio, porQue, carreras, temasPagina, estudiantes, propuesta, error404].filter((p) => !borradores.some((b) => b.ruta === p.ruta));
 
 // --- Validación del contenido -------------------------------------------
 function validar() {
@@ -41,6 +47,7 @@ function validar() {
     if (!t.referencias?.length) errores.push(`Tema ${t.slug}: no tiene lecturas`);
   }
   for (const t of [...temas, ...otros]) t.referencias.forEach((k) => referencias[k] || errores.push(`Tema ${t.slug}: referencia desconocida «${k}»`));
+  for (const { ruta, sigue } of navegacion) for (const r of [ruta, sigue]) if (r && !paginas.some((p) => p.ruta === r)) errores.push(`El mapa del sitio nombra «${r}», que no es una página`);
   for (const [de, a] of Object.entries(redirecciones)) {
     if (!de.endsWith('/')) errores.push(`La redirección «${de}» debe terminar en «/»`);
     if (paginas.some((p) => p.ruta === de)) errores.push(`«${de}» es una página: no puede ser también una redirección a «${a}»`);
@@ -114,8 +121,9 @@ async function construir() {
   const salida = [], rutas = [], citadas = new Set();
   for (const pagina of paginas) {
     const es404 = pagina.ruta === '404.html';
-    const ctx = { ruta: pagina.ruta, raiz: es404 ? rutaBase : raizRelativa(pagina.ruta), versiones, materiales, citadas };
-    salida.push([es404 ? '404.html' : `${pagina.ruta}index.html`, documento(ctx, pagina.render(ctx))]);
+    const ctx = { ruta: pagina.ruta, raiz: es404 ? rutaBase : raizRelativa(pagina.ruta), versiones, materiales, citadas, editar: EDITAR };
+    const html = documento(ctx, pagina.render(ctx));
+    salida.push([es404 ? '404.html' : `${pagina.ruta}index.html`, EDITAR ? editable(html, ctx) : html]);
     if (!es404) rutas.push(pagina.ruta);
   }
   // Direcciones de la versión anterior del sitio, que ya circulan por WhatsApp y correo.
@@ -128,6 +136,7 @@ async function construir() {
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   await cp(ESTATICO, DIST, { recursive: true, filter: (src) => !path.basename(src).startsWith('.') });
+  if (EDITAR) await cp(path.join(RAIZ, 'scripts', 'editar'), path.join(DIST, 'editar'), { recursive: true });
   await escribir(MARCA, `Carpeta generada con «npm run publicar» desde ${path.basename(RAIZ)}/. No la edites a mano: se borra en cada compilación.\n`);
   // Los módulos se importan entre sí con la misma versión, para que el navegador no mezcle archivos viejos y nuevos.
   for (const rel of guiones) {

@@ -31,6 +31,7 @@ const referencia = (clave) => {
     `\\mbox{\\href{${donde[0].replace(/[%#]/g, '\\$&')}}{\\color{azul}${tex(donde[1])}}}.`].filter(Boolean).join(' ');
 };
 const parrafos = (lista) => lista.map((p) => tex(p)).join('\\p\n');
+const seguidos = (valor) => [].concat(valor).map(tex).join(' '); // un texto o varios párrafos, donde solo cabe uno
 
 // --- Los temas ---
 function contenidoTemas() {
@@ -41,8 +42,8 @@ function contenidoTemas() {
     ruido: par(dosRuidos(f.ruido), f.ruido),
     matematica: par(dosEsferas(f.esferas), f.esferas),
   };
-  const tema = (x) => `\\tema{${x.slug}}{${tex(x.titulo)}}{${x.primero ? '\\primero' : ''}}{${tex(x.pregunta)}}{${tex(x.idea)}}{${x.pasos.map((p) => `\\item ${tex(p)}`).join('\n')}}{\\ficha{${tex(x.necesitas)}}{${tex(x.resultado)}}}{${x.referencias.map(referencia).join('\\par\\vspace{1.5pt}')}}`;
-  const otro = (x) => `\\otro{${x.slug}}{${tex(x.titulo)}}{${tex(x.area)}}{${tex(x.pregunta)} ${tex(x.idea)}}{${x.referencias.map(referencia).join('\\par\\vspace{1.5pt}')}}`;
+  const tema = (x) => `\\tema{${x.slug}}{${tex(x.titulo)}}{${x.primero ? '\\primero' : ''}}{${tex(x.pregunta)}}{${seguidos(x.idea)}}{${x.pasos.map((p) => `\\item ${tex(p)}`).join('\n')}}{\\ficha{${tex(x.necesitas)}}{${tex(x.resultado)}}}{${x.referencias.map(referencia).join('\\par\\vspace{1.5pt}')}}`;
+  const otro = (x) => `\\otro{${x.slug}}{${tex(x.titulo)}}{${tex(x.area)}}{${tex(x.pregunta)} ${seguidos(x.idea)}}{${x.referencias.map(referencia).join('\\par\\vspace{1.5pt}')}}`;
   const indice = (titulo, lista) => `{\\palo\\bfseries\\fontsize{10.4}{14}\\selectfont ${tex(titulo)}\\par}\\vspace{1pt}${lista.map((x) => `\\entrada{${x.slug}}{${tex(x.titulo)}}`).join('')}\\vspace{7pt}`;
   const enGrupo = (g) => temas.filter((x) => x.grupo === g.clave);
   return `% Generado por scripts/pdf.mjs. No editar a mano.
@@ -61,7 +62,7 @@ function contenidoTemas() {
 \\noindent\\begin{minipage}[t]{3.3in}\\vspace{0pt}${indice(grupos[0].titulo, enGrupo(grupos[0]))}\\par ${indice(grupos[2].titulo, enGrupo(grupos[2]))}\\end{minipage}\\hfill
 \\begin{minipage}[t]{3.3in}\\vspace{0pt}${indice(grupos[1].titulo, enGrupo(grupos[1]))}\\par ${indice(t.otros.titulo, otros)}\\end{minipage}\\par}
 \\newpage
-${grupos.map((g, i) => `${i ? '' : '\\vspace*{-14pt}'}\\grupo{${tex(g.titulo)}}{${tex(g.texto)}}${figuras[g.clave]}\n${enGrupo(g).map(tema).join('\n')}`).join('\n')}
+${grupos.map((g, i) => `${i ? '' : '\\vspace*{-14pt}'}\\grupo{${tex(g.titulo)}}{${seguidos(g.texto)}}${figuras[g.clave]}\n${enGrupo(g).map(tema).join('\n')}`).join('\n')}
 \\raya\\nointerlineskip\\vspace{9pt}\\nointerlineskip
 \\bloque{${tex(t.asesores.titulo)}}{${parrafos(t.asesores.texto)}}
 \\newpage
