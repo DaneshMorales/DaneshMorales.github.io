@@ -85,7 +85,7 @@ ${consejos.map((c) => `<details class="desplegable"><summary><h3>${c.titulo}</h3
   <ul class="capitulos">
 ${charla.capitulos.map((c) => `<li><a href="https://www.youtube.com/watch?v=${charla.video}&amp;t=${c.segundo}s">${c.titulo}</a> <span class="nota">${c.minuto}</span></li>`).join('\n')}
   </ul>
-  ${ctx.materiales.has(resumen) ? `<p class="nota"><a href="${ctx.raiz}${resumen}">Resumen del diálogo en dos páginas</a> (PDF, ${tamanoArchivo(ctx.materiales.get(resumen))})</p>` : ''}
+  ${ctx.materiales.has(resumen) ? `<p class="nota"><a href="${ctx.raiz}${resumen}">${t.charla.pdf}</a> (PDF, ${tamanoArchivo(ctx.materiales.get(resumen))})</p>` : ''}
 </section>
 
 <section class="seccion" aria-labelledby="colegio">

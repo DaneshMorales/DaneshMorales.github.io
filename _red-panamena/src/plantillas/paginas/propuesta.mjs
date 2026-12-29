@@ -131,9 +131,9 @@ ${t.preguntas.lista.map((d) => `<details class="desplegable"><summary><h3>${d.pr
 </section>
 
 <details class="desplegable desplegable--fuentes" id="fuentes">
-<summary><h2>Fuentes</h2></summary>
+<summary><h2>${t.fuentes.titulo}</h2></summary>
 <div class="desplegable__cuerpo">
-<p class="nota">Consultadas el 24 y el 25 de diciembre de 2026. Si encuentra un error, <a href="#contacto">escríbanos</a> y lo corregimos.</p>
+<p class="nota">${x(t.fuentes.texto)}</p>
 ${citas.lista()}
 </div>
 </details>

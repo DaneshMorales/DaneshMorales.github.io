@@ -192,4 +192,9 @@ export const propuesta = {
       },
     ],
   },
+
+  fuentes: {
+    titulo: 'Fuentes',
+    texto: 'Consultadas el 24 y el 25 de diciembre de 2026. Si encuentra un error, <a href="#contacto">escríbanos</a> y lo corregimos.',
+  },
 };

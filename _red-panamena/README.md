@@ -39,15 +39,17 @@ La manera más fácil es `npm run editar`:
 
 1. Pulsa «Editar los textos» y toca la frase que quieras cambiar.
 2. Escribe encima. «Añadir párrafo» agrega otro y «Quitar…» pregunta si es solo ese texto o todo el bloque.
+   Lo que no se puede hacer escribiendo encima (mover algo, añadir una sección, cambiar un dibujo) se pide con «Nota para Claude».
 3. «N cambios» muestra lo que llevas, para revisarlo o deshacerlo. «Pasarlos a los archivos» lo escribe en `src/contenido/`. Si el sitio no se puede armar así, no cambia nada.
 
 - Mientras no los pases, los cambios esperan en `cambios.json`, que no se sube.
 - Para un enlace, escribe `[palabras](https://dirección)`. En «La propuesta», una fuente se cita con su `[[clave]]`, igual que en el archivo.
 - Las citas de otros textos se pueden quitar, no cambiar.
-- Lo que está dentro de un dibujo, los botones, las fechas y las direcciones se cambian en el archivo.
+- Lo que está dentro de un dibujo, los botones, las fechas y las direcciones se cambian en el archivo. Al tocar un dibujo se le puede dejar una nota.
+- Una nota no cambia nada sola: queda en `cambios.json`, con `nota.` delante del lugar que comenta, hasta que alguien la atiende y la borra.
 - Una sección o un dibujo se pueden marcar para quitarlos, pero hay que hacerlo a mano en su plantilla, en `src/plantillas/paginas/`. Quedan en la lista hasta entonces.
 
-Para no perder de vista las frases que falta decir con palabras propias, ponlas en `notas/por-revisar.json`, una lista de textos que no se sube. Al editar salen subrayadas con puntos hasta que se cambian.
+Para no perder de vista las frases que falta decir con palabras propias, ponlas en `notas/por-revisar.json`, una lista de textos que no se sube. Si en vez del texto pones `[texto, por qué]`, ese porqué sale al tocarla. Al editar salen subrayadas con puntos hasta que se cambian.
 
 Si los cambios se hicieron en la copia de Claude, se pasan con `node scripts/textos.mjs cambios.json`.
 
@@ -78,7 +80,7 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 - **«Por carrera».** Por ahora es un borrador: sale en la vista local y en la copia para editar, pero no en el sitio publicado. Para publicarla, quita `borrador: true` en `sitio.mjs`. Lo que explica un concepto es una cita de `citas.mjs`, copiada tal cual y con su enlace, o una frase que ya estaba en el sitio. En `textos-carreras.mjs` solo se escribe lo que hace cada dibujo. Los temas de tesis se ponen por su `slug`, y el título y la pregunta salen de `temas.mjs`. Todo corte se marca con […]. Wikipedia pide decir de dónde sale el texto y que su licencia es CC BY-SA 4.0: está al final de la página. La revista *¿Cómo ves?* permite copiar sus textos sin fines de lucro, con la fuente completa y la dirección.
 - **Materias.** Los nombres son los de los planes oficiales: [Matemática](https://facciencias.up.ac.pa/sites/facciencias/files/arch-img-ciencias/lic/Plan%20V.%20LIC.MAT.%207-16.pdf) y [Física](https://facciencias.up.ac.pa/sites/facciencias/files/2025-06/PLAN%20DE%20ESTUDIO%20LIC.%20FISICA.pdf) de la UP; de la UTP, los de 2025 de las facultades de [Eléctrica](https://fie.utp.ac.pa/), [Mecánica](https://fim.utp.ac.pa/sites/fim.utp.ac.pa/files/documentos/2025/pdf/utp-fim-ing-mecanica-2025.pdf) y [Sistemas](https://fisc.utp.ac.pa/licenciatura-en-ingenieria-de-sistemas-y-computacion). Si cambia un plan, revísalos.
 - **Convocatorias.** `resumen` es lo que se ve; `descripcion`, lo que sale al abrirla. Si pones `cierre` (AAAA-MM-DD), la página dice cuántos días faltan y el texto cambia solo a `estadoCerrado` cuando pasa la fecha. La portada muestra la próxima que cierra. Al revisar los plazos, actualiza `revisado` en `sitio.mjs` y la fecha que aparece en `textos-estudiantes.mjs`.
-- **WhatsApp.** Pega la invitación en `whatsapp`, dentro de `sitio.mjs`. Mientras esté vacío no aparece el botón para entrar al grupo.
+- **WhatsApp.** Pega la invitación en `whatsapp`, dentro de `sitio.mjs`. Mientras esté vacío no aparece el botón para entrar al grupo. Si restableces el enlace en WhatsApp, el viejo deja de servir: pega aquí el nuevo.
 - **Temas.** El `slug` es parte de la dirección (`/temas/#codigos-css`). No lo cambies una vez publicado.
 
 ## Los datos de «Por qué cuántica»

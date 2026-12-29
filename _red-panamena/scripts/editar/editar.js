@@ -69,6 +69,8 @@ const igual = (crudo) => { const e = document.createElement('div'); pintar(crudo
 // --- Los cambios --------------------------------------------------------------------------------
 // id → { antes, ahora, ruta }. Si `ahora` está vacío, eso se quita. Lo que no es un texto sino un bloque lleva además `que`,
 // para nombrarlo en la lista de cambios, y `dentro`, su primer texto, para reconocerlo si después se mueve de lugar.
+// Lo que no se puede hacer escribiendo encima (mover, añadir, cambiar un dibujo) se pide en una nota: es un cambio más, con
+// `nota.` delante del camino de lo que comenta. `ahora` es lo que dice y `que`, sobre qué.
 const cambios = new Map(memoria.leer('cambios') ?? []), sinGuardar = new Set(memoria.leer('sin-guardar') ?? []);
 
 // Lo que rodea a un texto y no tiene nada más
@@ -83,8 +85,11 @@ const piezaDe = (t, bloque) => { let suya = null; for (let e = t.closest(PIEZA);
 const pagina = `pagina.${ruta.replace(/\/$/, '') || 'portada'}`;
 const nombreFigura = (f) => `figura-${f.closest('[data-animacion]')?.dataset.animacion ?? todos('main figure').indexOf(f)}`;
 const nombreParte = (s) => s.getAttribute('aria-labelledby') ?? s.id;
+const NOMBRE_FIGURA = '.figura-titulo, .comparacion__titulo x-t';
 
 function elementos(id) {
+  if (id.startsWith('nota.')) return elementos(id.slice(5)).slice(0, 1);
+  if (id === pagina) return todos('main .indice, main h1').slice(-1);
   if (id.startsWith('pagina.')) {
     if (!id.startsWith(`${pagina}.`)) return [];
     const nombre = id.slice(pagina.length + 1), parte = [...todos('main section, #fuentes').filter((s) => nombreParte(s) === nombre), ...todos('main figure').filter((f) => nombreFigura(f) === nombre)];
@@ -97,13 +102,14 @@ function elementos(id) {
 
 function mostrar(id) {
   const cambio = cambios.get(id), quitado = cambio?.ahora === '';
+  if (id.startsWith('nota.')) { elementos(id).forEach((e) => e.classList.toggle('ed-con-nota', Boolean(cambio))); return; }
   if (id in textos && !id.startsWith('citas.')) {
     const [primero, ...mas] = (cambio?.ahora || '').split('\n');
     for (const t of lugares(id)) {
       t.original ??= [...t.childNodes];
       if (primero) pintar(primero, t); else t.replaceChildren(...t.original);
       t.classList.toggle('ed-cambiado', Boolean(cambio));
-      t.classList.toggle('ed-revisar', !cambio && revisar.includes(id));
+      t.classList.toggle('ed-revisar', !cambio && id in revisar);
       t.mas?.forEach((e) => e.remove());
       let ultimo = t.closest('[data-mas]');
       t.mas = ultimo ? mas.map((s) => {
@@ -198,7 +204,7 @@ function recibir(lista, completo) {
 }
 
 async function empezar() {
-  revisar.forEach(mostrar);
+  Object.keys(revisar).forEach(mostrar);
   cambios.forEach((_, id) => mostrar(id));
   contar();
   const abierto = await abrirAlmacen();
@@ -218,57 +224,69 @@ let abierta = null;
 
 function cerrar() {
   if (!abierta) return;
-  const { id, campo, tarjeta, reloj } = abierta;
-  clearTimeout(reloj);
-  if (campo.isContentEditable) escribir(id, campo);
+  clearTimeout(abierta.reloj);
+  escribirTarjeta();
+  abierta.tarjeta.remove();
   abierta = null;
-  tarjeta.remove();
+}
+function escribirTarjeta() {
+  const { id, campo, nota, sobre } = abierta, clave = `nota.${id}`, dice = nota.value.trim();
+  if (campo.isContentEditable) escribir(id, campo);
+  if (dice !== (cambios.get(clave)?.ahora ?? '')) cambiar(clave, dice || null, sobre);
 }
 const escribir = (id, campo) => { const ahora = ordenar(leer(campo)), habia = cambios.get(id)?.ahora ?? igual(textos[id]); if (ahora !== habia) cambiar(id, ahora); };
 
-function abrir(t) {
+function abrir(t, id = camino(t)) {
   cerrar();
-  const id = camino(t), crudo = textos[id], cambio = cambios.get(id), titulo = t.closest('h1, h2');
-  const cita = id.startsWith('citas.'), quitado = cambio?.ahora === '', fijo = cita || quitado || /\{\{(?!raiz)/.test(crudo), varios = lugares(id).some((x) => x.parentElement.matches('[data-mas]'));
-  const campo = crear('div', { className: 'ed-campo', role: 'textbox', ariaLabel: 'Texto', ariaMultiLine: String(varios) });
+  const esTexto = id in textos, crudo = textos[id] ?? '', cambio = cambios.get(id), titulo = t.closest('h1, h2');
+  const cita = id.startsWith('citas.'), quitado = cambio?.ahora === '', fijo = !esTexto || cita || quitado || /\{\{(?!raiz)/.test(crudo), varios = lugares(id).some((x) => x.parentElement.matches('[data-mas]'));
+  const campo = crear('div', { className: 'ed-campo', hidden: !esTexto, role: 'textbox', ariaLabel: 'Texto', ariaMultiLine: String(varios) });
   (cambio?.ahora || crudo).split('\n').forEach((s, i) => { const e = document.createElement('div'); pintar(s, e); campo.append(...(i ? ['\n'] : []), ...e.childNodes); });
 
   // Qué se puede quitar: el texto, su bloque, el dibujo y la parte de la página
   const quitar = [], bloque = bloqueDe(id), pieza = bloque && piezaDe(t, bloque), figura = t.closest('main figure:not(.cita)'), parte = t.closest('main section, #fuentes');
-  const nombre = (e, que) => { const s = e.querySelector(que)?.textContent.replace(/\s+/g, ' ').trim() ?? ''; return s && ` «${s.length > 42 ? `${s.slice(0, 40)}…` : s}»`; };
-  if (!titulo) quitar.push([cita ? 'Esta cita' : 'Solo este texto', id]);
+  const entre = (s) => s && ` «${s.length > 42 ? `${s.slice(0, 40)}…` : s}»`, nombre = (e, que) => entre(e.querySelector(que)?.textContent.replace(/\s+/g, ' ').trim() ?? '');
+  if (esTexto && !titulo) quitar.push([cita ? 'Esta cita' : 'Solo este texto', id]);
   if (pieza) quitar.push([`Todo${nombre(pieza, 'h3, h4, dt, b, a')}`, bloque]);
-  if (figura) quitar.push([`El dibujo${nombre(figura, '.figura-titulo, .comparacion__titulo x-t')}`, `${pagina}.${nombreFigura(figura)}`]);
+  if (figura) quitar.push([`El dibujo${nombre(figura, NOMBRE_FIGURA)}`, `${pagina}.${nombreFigura(figura)}`]);
   if (parte) quitar.push([`Toda la sección${nombre(parte, 'h2')}`, `${pagina}.${nombreParte(parte)}`]);
   const quitados = quitar.filter(([, k]) => cambios.get(k)?.ahora === '');
 
   const opciones = crear('div', { className: 'ed-opciones', hidden: true }, ...quitar.map(([texto, k]) => boton(texto, () => { abierta.campo.contentEditable = 'false'; cerrar(); cambiar(k, '', texto); })));
-  const aviso = crear('p', { className: 'ed-aviso', textContent: (!cambio && revisar.includes(id) ? 'Falta decirlo con tus palabras. ' : '') + (quitado ? 'Este texto está quitado.' : cita ? 'Es una cita: se puede quitar, pero no cambiar.' : fijo ? 'Este texto lleva un número que se calcula solo. Dile a Claude cómo lo quieres.' : varios ? 'Cada renglón es un párrafo. Para un enlace, escribe [palabras](https://dirección).' : '') });
+  const aviso = crear('p', { className: 'ed-aviso' }, ...(!cambio && id in revisar ? [crear('b', { textContent: revisar[id] }), ' '] : []), !esTexto ? 'Esto no se cambia escribiendo encima. Di aquí qué quieres y Claude lo hace.' : quitado ? 'Este texto está quitado.' : cita ? 'Es una cita: se puede quitar, pero no cambiar.' : fijo ? 'Este texto lleva un número que se calcula solo. Deja una nota de cómo lo quieres.' : varios ? 'Cada renglón es un párrafo. Para un enlace, escribe [palabras](https://dirección).' : '');
+  const sobre = (esTexto ? entre(palabras(crudo)) : figura ? `el dibujo${nombre(figura, NOMBRE_FIGURA)}` : parte ? `la sección${nombre(parte, 'h2')}` : 'toda la página').trim();
+  const nota = crear('textarea', { className: 'ed-nota', rows: 2, value: cambios.get(`nota.${id}`)?.ahora ?? '', placeholder: 'Mueve esto al principio, añade aquí que…, cambia el dibujo…', ariaLabel: 'Nota para Claude' });
+  nota.hidden = esTexto && !nota.value;
   const botones = crear('div', { className: 'ed-botones' },
     boton('Listo', cerrar, 'ed-principal'),
     ...(varios && !fijo ? [boton('Añadir párrafo', () => { campo.append('\n\n'); campo.focus(); getSelection().selectAllChildren(campo); getSelection().collapseToEnd(); })] : []),
+    ...(nota.hidden ? [boton('Nota para Claude', (e) => { e.target.remove(); nota.hidden = false; nota.focus(); tarjeta.scrollIntoView({ block: 'nearest' }); })] : []),
     ...(quitar.length ? [boton('Quitar…', () => { opciones.hidden = !opciones.hidden; if (!opciones.hidden) opciones.scrollIntoView({ block: 'nearest' }); })] : []),
     ...(cambio && !quitado ? [boton('Dejar como estaba', () => { campo.contentEditable = 'false'; cerrar(); cambiar(id, null); })] : []),
     ...quitados.map(([texto, k]) => boton(quitados.length > 1 ? `Devolver: ${texto}` : 'Devolver', () => { campo.contentEditable = 'false'; cerrar(); cambiar(k, null); })));
-  const tarjeta = crear('div', { className: 'ed-tarjeta', role: 'dialog', ariaLabel: 'Cambiar este texto' }, campo, aviso, botones, opciones);
+  const tarjeta = crear('div', { className: 'ed-tarjeta', role: 'dialog', ariaLabel: esTexto ? 'Cambiar este texto' : 'Nota para Claude' }, campo, aviso, nota, botones, opciones);
   document.body.append(tarjeta);
-  abierta = { id, t, campo, tarjeta };
+  abierta = { id, t, campo, nota, sobre, tarjeta };
   colocar();
+
+  const guardarSolo = () => { clearTimeout(abierta.reloj); abierta.reloj = setTimeout(escribirTarjeta, 900); };
+  nota.addEventListener('input', guardarSolo);
+  nota.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); cerrar(); } });
 
   if (!fijo) {
     try { campo.contentEditable = 'plaintext-only'; } catch { campo.contentEditable = 'true'; }
     campo.addEventListener('paste', (e) => { e.preventDefault(); const s = e.clipboardData.getData('text/plain').trim(); document.execCommand('insertText', false, varios ? s : s.replace(/\s+/g, ' ')); });
     campo.addEventListener('keydown', (e) => { if (e.key === 'Escape' || (e.key === 'Enter' && !varios)) { e.preventDefault(); cerrar(); } });
-    campo.addEventListener('input', () => { clearTimeout(abierta.reloj); abierta.reloj = setTimeout(() => escribir(id, campo), 900); });
-    campo.focus({ preventScroll: true });
+    campo.addEventListener('input', guardarSolo);
   }
+  if (!fijo || !esTexto) (esTexto ? campo : nota).focus({ preventScroll: true });
   tarjeta.scrollIntoView({ block: 'nearest' });
 }
 
 // La tarjeta tapa el texto que se está cambiando
 function colocar() {
   if (!abierta) return;
-  if (!abierta.t.isConnected) [abierta.t] = lugares(abierta.id);
+  if (!abierta.t.isConnected) [abierta.t] = [...lugares(abierta.id), ...elementos(abierta.id)];
   const r = cajaDe(abierta.t).getBoundingClientRect(), total = document.documentElement.clientWidth, ancho = Math.min(Math.max(r.width + 30, 340), 700, total - 12);
   Object.assign(abierta.tarjeta.style, { width: `${ancho}px`, left: `${Math.max(6, Math.min(r.left - 15, total - ancho - 6)) + scrollX}px`, top: `${r.top + scrollY - 11}px` });
 }
@@ -289,7 +307,7 @@ function editar(si) {
   memoria.guardar('editando', si);
   document.documentElement.classList.toggle('ed-editando', si);
   modo.textContent = si ? 'Ver cómo queda' : 'Editar los textos';
-  decir(!si ? '' : todos('main .ed-revisar').length ? 'Toca un texto para cambiarlo. Con puntos, lo que falta decir con tus palabras' : 'Toca un texto para cambiarlo');
+  decir(!si ? '' : todos('main .ed-revisar').length ? 'Toca un texto para cambiarlo. Con puntos, lo que conviene mirar primero' : 'Toca un texto para cambiarlo');
   // Para editar se ve todo, también lo plegado
   if (si) plegados = todos('main details:not([open])');
   plegados.forEach((d) => { d.open = si; });
@@ -301,10 +319,21 @@ document.addEventListener('click', (e) => {
   const cerca = todos('x-t', e.target), t = e.target.closest('x-t') ?? (cerca.length === 1 && /^(?:P|LI|H[1-4]|D[TD]|B|SUMMARY|FIGCAPTION|BLOCKQUOTE)$/.test(e.target.nodeName) ? cerca[0] : null);
   if (t && !t.closest('.cabecera, .menu, .mapa-sitio')) { e.preventDefault(); e.stopPropagation(); abrir(t); return; }
   cerrar();
-  if (e.target.closest('main') && !e.target.closest('a, button, input, summary, label') && e.target.closest('text, p, li, td, th')) decir('Eso no se cambia aquí: díselo a Claude');
+  // Un dibujo, una fecha o un número no son textos de un archivo: se deja una nota sobre el dibujo o la parte de la página
+  const otro = e.target.closest('main') && !e.target.closest('a, button, input, summary, label') && e.target.closest('svg, canvas, p, li, dt, td, th');
+  if (!otro) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const figura = otro.closest('main figure:not(.cita)'), parte = otro.closest('main section, #fuentes');
+  abrir(otro, figura ? `${pagina}.${nombreFigura(figura)}` : parte ? `${pagina}.${nombreParte(parte)}` : pagina);
 }, true);
 
-const irAlCambio = (id) => { if (!editando) editar(true); elementos(id)[0]?.scrollIntoView({ block: 'center' }); };
+function irAlCambio(id) {
+  if (!editando) editar(true);
+  const [e] = elementos(id), sobre = id.slice(5);
+  e?.scrollIntoView({ block: 'center' });
+  if (e && id.startsWith('nota.')) abrir(lugares(sobre)[0] ?? e, sobre);
+}
 
 // Lo que cambió, con unas palabras alrededor
 const palabras = (crudo) => analizar(crudo.replace(/\n/g, ' ¶ ')).textContent.replace(new RegExp(FUENTES, 'g'), '');
@@ -323,7 +352,7 @@ function verCambios() {
   const irA = Object.fromEntries(paginas.map(([r], i) => [r, i ? todos('.menu a')[i - 1] : document.querySelector('.nombre')]));
   for (const [id, c] of cambios) {
     const aqui = c.ruta === ruta;
-    const fila = crear('li', {}, crear('p', { className: 'ed-donde', textContent: paginas.find(([r]) => r === c.ruta)?.[1] ?? '' }), c.antes ? diferencia(c) : crear('p', { textContent: `Quitar: ${c.que}` }),
+    const fila = crear('li', {}, crear('p', { className: 'ed-donde', textContent: paginas.find(([r]) => r === c.ruta)?.[1] ?? '' }), id.startsWith('nota.') ? crear('p', {}, crear('b', { textContent: 'Nota: ' }), `${c.ahora} (sobre ${c.que})`) : c.antes ? diferencia(c) : crear('p', { textContent: `Quitar: ${c.que}` }),
       crear('div', { className: 'ed-botones' }, boton('Ver', () => { dialogo.close(); if (aqui) irAlCambio(id); else { memoria.guardar('ir', id); irA[c.ruta].click(); } }), boton('Deshacer', () => { cambiar(id, null); fila.remove(); if (!cambios.size) dialogo.close(); })));
     lista.append(fila);
   }

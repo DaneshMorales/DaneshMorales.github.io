@@ -72,5 +72,6 @@ export const textosEstudiantes = {
   charla: {
     titulo: 'Diálogo sobre el desarrollo de oportunidades de investigación teórica en&nbsp;Panamá',
     texto: ['Fue el 31 de octubre de 2026 y está en YouTube: 35 minutos de exposición y casi 40 de preguntas. Salta a la parte que te interese.'],
+    pdf: 'Resumen del diálogo en dos páginas',
   },
 };

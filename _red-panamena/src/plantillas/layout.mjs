@@ -91,7 +91,7 @@ function cierre(ctx, publico) {
         <ul class="correos">
           ${contacto.personas.map((p) => `<li>${esc(p.nombre)}<br><a href="mailto:${esc(p.correo)}?subject=${asunto}">${esc(p.correo)}</a></li>`).join('\n          ')}
         </ul>
-        ${sitio.whatsapp ? `<p><a class="boton" href="${esc(sitio.whatsapp)}">Entrar al grupo de WhatsApp</a></p>` : ''}
+        ${sitio.whatsapp ? `<p><a class="boton boton--lleno" href="${esc(sitio.whatsapp)}">Entrar al grupo de WhatsApp</a></p>` : ''}
         ${sitio.url ? `<p><a class="boton" href="https://wa.me/?text=${mensaje}">Compartir por WhatsApp</a></p>` : ''}
       </div>
     </div>
