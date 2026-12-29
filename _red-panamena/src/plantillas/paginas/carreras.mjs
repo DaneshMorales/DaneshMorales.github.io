@@ -4,7 +4,7 @@
 import { textosCarreras as t } from '../../contenido/textos-carreras.mjs';
 import { citas, definiciones } from '../../contenido/citas.mjs';
 import { temas } from '../../contenido/temas.mjs';
-import { botonPausa } from '../componentes.mjs';
+import { indice, botonPausa } from '../componentes.mjs';
 import * as dibujos from '../graficos-carreras.mjs';
 import { conRaiz, parrafos, enlace, esc } from '../utilidades.mjs';
 
@@ -70,8 +70,12 @@ const rutas = (lista, ctx) => `<dl class="rutas">
 ${lista.map(([de, a, materias]) => `<div><dt>${de}${materias ? ` <span>${materias}</span>` : ''}</dt><dd>${a.map((x) => (x.tema ? tema(x.tema, ctx).enlace : `<a href="#${x}">${buscar(maquinas, x, 'Máquina desconocida')}</a>`)).join(', ')}</dd></div>`).join('\n')}
   </dl>`;
 
-const encabezado = (id, { titulo, casa, texto }, ctx) => `<h2 id="${id}">${titulo} <span class="casa">${casa}</span></h2>
-  ${parrafos(texto, ctx)}`;
+// Una carrera. Con JavaScript se ven de una en una (js/carreras.js); sin él, las tres seguidas.
+const carrera = (id, { titulo, casa, texto }, contenido, ctx) => `<section class="carrera" aria-labelledby="${id}">
+  <h2 id="${id}"><span class="carrera__nombre">${titulo}</span> <span class="casa">${casa}</span></h2>
+  ${parrafos(texto, ctx)}
+  ${contenido}
+</section>`;
 
 function computadora(m) {
   const c = m.control;
@@ -98,30 +102,42 @@ export function render(ctx) {
 <div class="portada">
   <h1>${t.encabezado}</h1>
   <p class="entrada">${conRaiz(t.entrada, ctx)}</p>
-  <nav aria-label="En esta página"><ul class="accesos">${t.indice.map(([id, texto]) => `<li><a href="#${id}">${texto}</a></li>`).join('')}</ul></nav>
+  ${indice(ctx)}
 </div>
 
-<section class="seccion" aria-labelledby="matematica">
-  ${encabezado('matematica', mat, ctx)}
-${mat.materias.map((m) => `  <div class="razon">
+<div class="seccion carreras" data-carreras>
+<nav class="carreras__cual" aria-label="Carreras"><ul>${['matematica', 'fisica', 'ingenieria'].map((id) => `<li><a href="#${id}">${t[id].titulo}</a></li>`).join('')}</ul></nav>
+<div>
+${carrera('matematica', mat, `${mat.materias.map((m) => `<div class="razon">
   <h3>${m.materia}</h3>
   ${figura(m.figura)}
   <p>${conRaiz(m.idea ? tema(m.idea, ctx).idea : m.texto, ctx)}</p>
   ${citar(m.citas)}
   <p class="nota">${t.rotulos.tesis}: ${m.temas.map((s) => tema(s, ctx).enlace).join('; ')}.</p>
   ${definir(m.definiciones)}
-  </div>`).join('\n')}
+  </div>`).join('\n  ')}
   <div class="razon">
   <h3>${mat.otras.titulo}</h3>
   ${pares(mat.otras.lista, ctx)}
-  </div>
-</section>
+  </div>`, ctx)}
 
-<section class="seccion" aria-labelledby="fisica">
-  ${encabezado('fisica', fisica, ctx)}
-  ${rutas(fisica.lista, ctx)}
-  ${empezar(fisica.temas, ctx)}
-</section>
+${carrera('fisica', fisica, `${rutas(fisica.lista, ctx)}
+  ${empezar(fisica.temas, ctx)}`, ctx)}
+
+${carrera('ingenieria', ing, `<div class="razon">
+  <h3>${ing.otras.titulo}</h3>
+  ${rutas(ing.otras.lista, ctx)}
+  </div>
+  <div class="razon" id="nevera">
+  <h3>${ing.figura.materia}</h3>
+  ${citar(ing.figura.citas)}
+  <p>${conRaiz(ing.figura.texto, ctx)}</p>
+  ${figura(ing.figura)}
+  ${definir(ing.figura.definiciones)}
+  </div>
+  ${empezar(ing.temas, ctx)}`, ctx)}
+</div>
+</div>
 </div>
 
 <section class="banda" aria-labelledby="computadoras">
@@ -137,22 +153,6 @@ ${comp.lista.map(computadora).join('\n')}
 </section>
 
 <div class="caja">
-<section class="seccion" aria-labelledby="ingenieria">
-  ${encabezado('ingenieria', ing, ctx)}
-  <div class="razon">
-  <h3>${ing.otras.titulo}</h3>
-  ${rutas(ing.otras.lista, ctx)}
-  </div>
-  <div class="razon" id="nevera">
-  <h3>${ing.figura.materia}</h3>
-  ${citar(ing.figura.citas)}
-  <p>${conRaiz(ing.figura.texto, ctx)}</p>
-  ${figura(ing.figura)}
-  ${definir(ing.figura.definiciones)}
-  </div>
-  ${empezar(ing.temas, ctx)}
-</section>
-
 <section class="seccion" aria-labelledby="profesores">
   <h2 id="profesores">${profesores.titulo}</h2>
   ${parrafos(profesores.texto, ctx)}
@@ -162,6 +162,6 @@ ${comp.lista.map(computadora).join('\n')}
 
   return {
     titulo: t.titulo, descripcion: t.descripcion, cuerpo, publico: 'estudiantes',
-    guiones: ['cuadrado', 'rosca', 'potencias', 'transmon', 'iones', 'atomos', 'fotones', 'rmn', 'nevera'],
+    guiones: ['carreras', 'cuadrado', 'rosca', 'potencias', 'transmon', 'iones', 'atomos', 'fotones', 'rmn', 'nevera'],
   };
 }

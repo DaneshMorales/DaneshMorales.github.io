@@ -2,7 +2,7 @@
 
 import { temas, grupos, otros } from '../../contenido/temas.mjs';
 import { textosTemas as t } from '../../contenido/textos-temas.mjs';
-import { referencia, botonPausa } from '../componentes.mjs';
+import { indice, referencia, botonPausa } from '../componentes.mjs';
 import { circuitoRepeticion, toro, dosRuidos, dosEsferas, dosBrazos, ahorroBrazo } from '../graficos.mjs';
 import { conRaiz, parrafos, tamanoArchivo, esc } from '../utilidades.mjs';
 
@@ -55,25 +55,22 @@ ${figuras[x.slug]?.() ?? ''}
 </div>
 </details>`;
 
-const otro = (x) => `<div id="${x.slug}">
-<h3>${x.titulo}</h3>
-<p class="nota">${x.area}</p>
-<p>${x.pregunta} ${x.idea}</p>
+const otro = (x) => `<details class="desplegable desplegable--tema" id="${x.slug}">
+<summary><h3>${x.titulo}</h3><span class="tema__pregunta">${x.pregunta}<span class="nota">${x.area}</span></span></summary>
+<div class="desplegable__cuerpo">
+<p>${x.idea}</p>
 ${x.referencias.length ? `<ul class="fuentes fuentes--tema">${x.referencias.map(referencia).join('')}</ul>` : ''}
-</div>`;
+</div>
+</details>`;
 
 export function render(ctx) {
   const cuerpo = `<div class="caja">
 <div class="portada">
   <h1>${t.titulo}</h1>
   <p class="entrada">${conRaiz(t.entrada, ctx)}</p>
-  <ul class="accesos">${ctx.materiales.has(PDF) ? `<li><a href="${ctx.raiz}${PDF}">${t.pdf}</a> (${tamanoArchivo(ctx.materiales.get(PDF))})</li>` : ''}<li><a href="${ctx.raiz}carreras/">${t.porCarrera}</a></li></ul>
+  ${ctx.materiales.has(PDF) ? `<p class="nota"><a href="${ctx.raiz}${PDF}">${t.pdf}</a> (${tamanoArchivo(ctx.materiales.get(PDF))})</p>` : ''}
+  ${indice(ctx)}
 </div>
-
-<section class="seccion" aria-labelledby="trabajamos">
-  <h2 id="trabajamos">${t.comoFunciona.titulo}</h2>
-  ${parrafos(t.comoFunciona.texto, ctx)}
-</section>
 
 ${grupos.map((g) => `<section class="seccion" aria-labelledby="${g.clave}">
   <h2 id="${g.clave}">${g.titulo}</h2>
@@ -88,9 +85,14 @@ ${temas.filter((x) => x.grupo === g.clave).map(tema).join('\n')}
   <h2 id="otros">${t.otros.titulo}</h2>
   ${parrafos(t.otros.texto, ctx)}
   ${animaciones.otros()}
-  <div class="pares">
+  <div class="ancho">
 ${otros.map(otro).join('\n')}
   </div>
+</section>
+
+<section class="seccion" aria-labelledby="trabajamos">
+  <h2 id="trabajamos">${t.comoFunciona.titulo}</h2>
+  ${parrafos(t.comoFunciona.texto, ctx)}
 </section>
 
 <section class="seccion" aria-labelledby="propio">

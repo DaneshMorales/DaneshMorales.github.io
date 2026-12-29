@@ -6,15 +6,17 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { sitio, redirecciones } from '../src/contenido/sitio.mjs';
+import { sitio, navegacion, redirecciones } from '../src/contenido/sitio.mjs';
 import { temas, grupos, otros } from '../src/contenido/temas.mjs';
 import { referencias } from '../src/contenido/referencias.mjs';
 import { fuentes } from '../src/contenido/fuentes.mjs';
 import { documento, redireccion } from '../src/plantillas/layout.mjs';
 import * as inicio from '../src/plantillas/paginas/inicio.mjs';
-import * as temasPagina from '../src/plantillas/paginas/temas.mjs';
+import * as porQue from '../src/plantillas/paginas/por-que.mjs';
 import * as carreras from '../src/plantillas/paginas/carreras.mjs';
+import * as temasPagina from '../src/plantillas/paginas/temas.mjs';
 import * as estudiantes from '../src/plantillas/paginas/estudiantes.mjs';
+import * as propuesta from '../src/plantillas/paginas/propuesta.mjs';
 import * as error404 from '../src/plantillas/paginas/error404.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,7 +26,7 @@ const DIST = path.resolve(RAIZ, process.env.SALIDA || 'dist');
 // Marca que identifica una carpeta generada por este script (y que, por tanto, se puede vaciar).
 const MARCA = '.generado-por-quantum-panama';
 
-const paginas = [inicio, temasPagina, carreras, estudiantes, error404];
+const paginas = [inicio, porQue, carreras, temasPagina, estudiantes, propuesta, error404];
 
 // --- Validación del contenido -------------------------------------------
 function validar() {
@@ -42,6 +44,7 @@ function validar() {
     if (!t.referencias?.length) errores.push(`Tema ${t.slug}: no tiene lecturas`);
   }
   for (const t of [...temas, ...otros]) t.referencias.forEach((k) => referencias[k] || errores.push(`Tema ${t.slug}: referencia desconocida «${k}»`));
+  for (const { ruta, sigue } of navegacion) for (const r of [ruta, sigue]) if (r && !paginas.some((p) => p.ruta === r)) errores.push(`El mapa del sitio nombra «${r}», que no es una página`);
   for (const [de, a] of Object.entries(redirecciones)) {
     if (!de.endsWith('/')) errores.push(`La redirección «${de}» debe terminar en «/»`);
     if (paginas.some((p) => p.ruta === de)) errores.push(`«${de}» es una página: no puede ser también una redirección a «${a}»`);

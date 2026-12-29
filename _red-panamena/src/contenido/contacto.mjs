@@ -1,5 +1,5 @@
 // Cierre de todas las páginas: a quién escribir y qué decir.
-// `universidades` aparece en la portada (trato de usted) y `estudiantes` en las otras páginas (trato de tú).
+// `universidades` aparece en la portada y en la propuesta (trato de usted) y `estudiantes` en las otras páginas (trato de tú).
 
 export const contacto = {
   personas: [

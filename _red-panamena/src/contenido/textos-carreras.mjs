@@ -16,13 +16,6 @@ export const textosCarreras = {
   entrada:
     'La computación cuántica es un punto de encuentro entre física, matemática, química e ingeniería. Busca tu carrera: cada materia lleva a un dibujo o a un tema de tesis.',
 
-  indice: [
-    ['matematica', 'Matemática'],
-    ['fisica', 'Física'],
-    ['ingenieria', 'Ingeniería'],
-    ['computadoras', 'Las cinco computadoras'],
-  ],
-
   rotulos: { tesis: 'Para tu tesis', propio: 'trae tu propia pregunta', empezar: 'Temas de tesis para empezar', definiciones: 'Definiciones en Wikipedia', leer: 'Para leer más', licencia: 'Las citas de Wikipedia se publican con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. El signo […] indica un corte.' },
 
   // --- Matemática -------------------------------------------------------------------------
@@ -165,15 +158,15 @@ export const textosCarreras = {
         leer: ['NMR techniques for quantum control and computation', 'L. M. K. Vandersypen e I. L. Chuang', 'quant-ph/0404064'],
       },
     ],
-    mas: 'Hay más maneras. Una, con <a href="{{raiz}}#c-tasc">qubits de silicio</a>, está en la portada.',
+    mas: 'Hay más maneras. Una, con <a href="{{raiz}}propuesta/#c-tasc">qubits de silicio</a>, está en la propuesta.',
   },
 
   // --- Ingeniería -------------------------------------------------------------------------
   ingenieria: {
     titulo: 'Ingeniería',
     casa: 'Universidad Tecnológica de Panamá',
-    // De la portada, donde están las fuentes
-    texto: ['El Centro de Tecnología Avanzada de Semiconductores (C-TASC), con sede en la UTP, abrió en febrero de 2026 un laboratorio para diseñar chips. Con esa misma tecnología <a href="{{raiz}}#c-tasc">se hacen qubits</a>, las piezas de una computadora cuántica.'],
+    // De «La propuesta», donde están las fuentes
+    texto: ['El Centro de Tecnología Avanzada de Semiconductores (C-TASC), con sede en la UTP, abrió en febrero de 2026 un laboratorio para diseñar chips. Con esa misma tecnología <a href="{{raiz}}propuesta/#c-tasc">se hacen qubits</a>, las piezas de una computadora cuántica.'],
     figura: {
       dibujo: 'nevera',
       materia: 'Microondas: el cable que llega al qubit',

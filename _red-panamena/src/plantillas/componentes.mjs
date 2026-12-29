@@ -1,7 +1,24 @@
 // Componentes reutilizables.
 
 import { referencias } from '../contenido/referencias.mjs';
+import { navegacion } from '../contenido/sitio.mjs';
 import { esc, enlace, unir } from './utilidades.mjs';
+
+// --- En esta página ----------------------------------------------------------------
+// Las partes de cada página se escriben en sitio.mjs.
+export const indice = (ctx) => `<nav class="indice" aria-labelledby="en-esta-pagina"><p id="en-esta-pagina">En esta página</p><ul class="accesos">${navegacion.find((p) => p.ruta === ctx.ruta).partes.map(([id, nombre]) => `<li><a href="#${id}">${nombre}</a></li>`).join('')}</ul></nav>`;
+
+// --- Lo esencial a la vista y lo demás plegado -----------------------------------------
+export const masDatos = (html) => (html ? `<details class="mas"><summary>Más datos</summary>${html}</details>` : '');
+
+// --- Plazo de una convocatoria ------------------------------------------------------
+// Si la página se compila después del plazo, sale ya como vencida; si vence después, lo cambia js/sitio.js.
+export const vencida = (o) => Boolean(o.cierre) && new Date().toISOString().slice(0, 10) > o.cierre;
+export const plazo = (o) => {
+  if (!o.estado) return '';
+  const datos = o.cierre && !vencida(o) ? ` data-cierre="${o.cierre}" data-cerrado="${esc(o.estadoCerrado)}"` : '';
+  return `<p class="plazo${vencida(o) || o.cerrada ? ' es-cerrada' : ''}"${datos}>${vencida(o) ? o.estadoCerrado : o.estado}</p>`;
+};
 
 // --- Fuentes numeradas -----------------------------------------------------------
 // En los textos se cita con [[clave]] (claves de contenido/fuentes.mjs). Los números
