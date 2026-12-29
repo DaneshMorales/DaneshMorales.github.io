@@ -32,6 +32,12 @@ function keepTogether(math) {
   }
 }
 
+/* Until its spoken text is ready, MathJax 4.1.3 answers a click on an equation number by opening a
+   page called "null". The link still has its address then, so the browser follows it instead. */
+addEventListener('click', event => {
+  if (event.target.closest?.('mjx-container a[href]')) event.stopPropagation();
+}, true);
+
 window.MathJax = {
   tex: {
     tags: 'ams',

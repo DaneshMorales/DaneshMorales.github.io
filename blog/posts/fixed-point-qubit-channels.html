@@ -41,6 +41,14 @@
   <link rel="preload" href="../../assets/fonts/site-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../../script.js?v=20261229"></script>
   <link rel="stylesheet" href="../../styles.css?v=20261229">
+  <style>
+    /* The interactive figure loads late and reports its height only then. It starts at about the height
+       it ends up with, so links to the sections below it land where they should. */
+    .post-embed-frame { height: 33.5rem; }
+    @media (pointer: coarse) { .post-embed-frame { height: 40.7rem; } }
+    @media (max-width: 46.5rem) { .post-embed-frame { height: 57.4rem; } }
+    @media (max-width: 34.5rem) { .post-embed-frame { height: 69rem; } }
+  </style>
 
   <!-- MathJax: shared blog configuration -->
   <script src="../mathjax-config.js?v=20261229"></script>

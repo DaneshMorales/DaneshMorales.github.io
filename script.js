@@ -39,6 +39,12 @@ themeToggle.addEventListener('click', () => {
     // The current page already reflects the new preference.
   }
 });
+// A page brought back with the Back button is as it was left, so it takes up a newer choice here.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  try { savedTheme = localStorage.getItem('theme'); } catch { return; }
+  applyTheme();
+});
 
 /* =============================================
    Addresses without .html
@@ -161,7 +167,7 @@ function initCitations() {
 
       // [N] label + content wrapper keep text flowing naturally (no flex columns)
       let html = `<span class="ref-num">[${num}]</span><span class="ref-content">`;
-      html += `<span class="ref-authors">${c.authors}.</span> `;
+      html += `<span class="ref-authors">${c.authors.replace(/\.$/, '')}.</span> `; // "et al." has its period
       html += `&ldquo;<span class="ref-title">${c.title}</span>.&rdquo; `;
       if (c.venue)  html += `<em>${c.venue}</em>`;
       if (c.volume) html += `, <strong>${c.volume}</strong>`;
@@ -169,7 +175,9 @@ function initCitations() {
       if (c.pages)  html += `, pp.&nbsp;${c.pages}`;
       if (c.year)   html += ` (${c.year})`;
       html += '.';
-      if (c.note)   html += ` <span class="ref-note">${c.note}</span>`;
+      // A tag such as [quant-ph] stays on one line.
+      const note = c.note?.replace(/\[[^\]]+\]/, '<span style="white-space: nowrap">$&</span>');
+      if (note)     html += ` <span class="ref-note">${note}</span>`;
       if (c.url)    html += ` <a href="${c.url}" class="ref-url">Source</a>`;
       html += `</span>`;
 
