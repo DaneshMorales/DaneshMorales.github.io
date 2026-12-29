@@ -23,33 +23,26 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=736ecfcb54">
 <link rel="preload" href="../fuentes/alegreya-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fuentes/alegreya-extrabold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/estilos.css?v=ccf6004538">
-<script src="../js/sitio.js?v=9c77bc0869" defer></script>
-<script type="module" src="../js/aparecer.js?v=9c77bc0869"></script>
-<script type="module" src="../js/toro.js?v=9c77bc0869"></script>
-<script type="module" src="../js/ruido.js?v=9c77bc0869"></script>
-<script type="module" src="../js/esferas.js?v=9c77bc0869"></script>
-<script type="module" src="../js/brazo.js?v=9c77bc0869"></script>
+<link rel="stylesheet" href="../css/estilos.css?v=62fde38c3b">
+<script src="../js/sitio.js?v=6bd5c11288" defer></script>
+<script type="module" src="../js/aparecer.js?v=6bd5c11288"></script>
+<script type="module" src="../js/toro.js?v=6bd5c11288"></script>
+<script type="module" src="../js/ruido.js?v=6bd5c11288"></script>
+<script type="module" src="../js/esferas.js?v=6bd5c11288"></script>
+<script type="module" src="../js/brazo.js?v=6bd5c11288"></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="caja cabecera">
-  <a class="nombre" href="../"><span>Red Panameña de Computación e Información Cuántica</span></a>
-  <nav class="menu" aria-label="Páginas del sitio"><ul><li><a href="../">La propuesta</a></li><li><a href="../temas/" aria-current="page">Temas de tesis</a></li><li><a href="../carreras/">Por carrera</a></li><li><a href="../estudiantes/">Para estudiantes</a></li></ul></nav>
-</header>
+<header class="caja cabecera"><a class="nombre" href="../"><span>Red Panameña de Computación e Información Cuántica</span></a></header>
+<nav class="menu" aria-label="Páginas del sitio"><ul class="caja"><li><a href="../por-que/"><span class="largo">Por qué cuántica</span><span class="corto">Por qué</span></a></li><li><a href="../temas/" aria-current="page"><span class="largo">Temas de tesis</span><span class="corto">Tesis</span></a></li><li><a href="../estudiantes/"><span class="largo">Cómo empezar</span><span class="corto">Empezar</span></a></li><li><a href="../propuesta/"><span class="largo">La propuesta</span><span class="corto">Propuesta</span></a></li></ul></nav>
 <main id="contenido" tabindex="-1">
 <div class="caja">
 <div class="portada">
   <h1>Temas de tesis que podemos supervisar</h1>
   <p class="entrada">Catorce temas de computación cuántica para una tesis de licenciatura y, al final, ideas de otras áreas que podemos apoyar. Ninguno necesita laboratorio: se trabajan con lápiz, papel y una laptop.</p>
-  <ul class="accesos"><li><a href="../materiales/temas-tesis-informacion-cuantica.pdf">Todos los temas en un PDF</a> (114 KB)</li><li><a href="../carreras/">¿Cuál va con tu carrera?</a></li></ul>
+  <p class="nota"><a href="../materiales/temas-tesis-informacion-cuantica.pdf">Todos los temas en un PDF</a> (114 KB)</p>
+  <nav class="indice" aria-labelledby="en-esta-pagina"><p id="en-esta-pagina">En esta página</p><ul class="accesos"><li><a href="#corregir">Corregir errores</a></li><li><a href="#ruido">Medir y reducir el ruido</a></li><li><a href="#matematica">La matemática de la cuántica</a></li><li><a href="#otros">Fuera de la cuántica</a></li><li><a href="#trabajamos">Cómo trabajamos</a></li></ul></nav>
 </div>
-
-<section class="seccion" aria-labelledby="trabajamos">
-  <h2 id="trabajamos">Cómo trabajamos</h2>
-  <p>Escoges un tema o traes el tuyo. Te damos lecturas para empezar, nos reunimos por videollamada cada semana o cada dos y revisamos tus borradores. No cobramos.</p>
-<p>El asesor oficial de la tesis es un profesor de tu universidad; si no tienes uno, te ayudamos a buscarlo y a explicarle el tema. Cuántas tesis podemos llevar a la vez depende del semestre, así que escríbenos con tiempo.</p>
-</section>
 
 <section class="seccion" aria-labelledby="corregir">
   <h2 id="corregir">Corregir errores</h2>
@@ -249,38 +242,49 @@
     <div class="par-rotulos"><p>Cada articulación por su cuenta</p><p>Por la geodésica</p></div>
     <figcaption><p>Los dos brazos salen de la misma postura, llegan a la misma y tardan lo mismo. El de la derecha sigue la geodésica: recoge el codo en el camino y, en promedio, necesita un 29&nbsp;% menos de energía de movimiento.</p><p class="mando"><button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Animar" hidden>Pausar</button></p></figcaption>
   </figure>
-  <div class="pares">
-<div id="robots">
-<h3>Robots que se mueven con menos esfuerzo</h3>
-<p class="nota">Geometría diferencial</p>
-<p>¿Cuál es el camino que menos energía le cuesta a un brazo robótico? La masa del brazo define una geometría, y en ella el camino más barato entre dos posturas es una curva: una geodésica.</p>
+  <div class="ancho">
+<details class="desplegable desplegable--tema" id="robots">
+<summary><h3>Robots que se mueven con menos esfuerzo</h3><span class="tema__pregunta">¿Cuál es el camino que menos energía le cuesta a un brazo robótico?<span class="nota">Geometría diferencial</span></span></summary>
+<div class="desplegable__cuerpo">
+<p>La masa del brazo define una geometría, y en ella el camino más barato entre dos posturas es una curva: una geodésica.</p>
 <ul class="fuentes fuentes--tema"><li>Y. Li, J. Qiu y S. Calinon (2024). <cite lang="en">A Riemannian Take on Distance Fields and Geodesic Flows in Robotics</cite>. <a href="https://arxiv.org/abs/2412.05197">arXiv:2412.05197</a>.</li><li>J. Choi, A. Cabrera y R. L. Hatton (2024). <cite lang="en">Riemannian Variational Calculus: Optimal Trajectories Under Inertia, Gravity, and Drag Effects</cite>. <a href="https://arxiv.org/abs/2410.09657">arXiv:2410.09657</a>.</li></ul>
 </div>
-<div id="bombas-de-agua">
-<h3>Bombas de agua que gastan menos</h3>
-<p class="nota">Control</p>
-<p>¿A qué horas conviene encender las bombas de un acueducto si la luz cuesta distinto durante el día? Un modelo aprende de los datos cómo responden los tanques, y con él se decide cuándo bombear sin que falte agua.</p>
+</details>
+<details class="desplegable desplegable--tema" id="bombas-de-agua">
+<summary><h3>Bombas de agua que gastan menos</h3><span class="tema__pregunta">¿A qué horas conviene encender las bombas de un acueducto si la luz cuesta distinto durante el día?<span class="nota">Control</span></span></summary>
+<div class="desplegable__cuerpo">
+<p>Un modelo aprende de los datos cómo responden los tanques, y con él se decide cuándo bombear sin que falte agua.</p>
 <ul class="fuentes fuentes--tema"><li>S. A. Putri, F. Moazeni y J. Khazaei (2024). <cite lang="en">Data-driven predictive control strategies of water distribution systems using sparse regression</cite>. <em>Journal of Water Process Engineering</em>. <a href="https://doi.org/10.1016/j.jwpe.2024.104885">DOI</a>.</li></ul>
 </div>
-<div id="sol-baterias-y-riego">
-<h3>Sol, baterías y riego</h3>
-<p class="nota">Control y probabilidad</p>
-<p>¿Cómo se reparte la energía de unos paneles solares sin saber cuánto sol habrá mañana? El pronóstico siempre trae duda. Se puede decidir cuándo cargar la batería y cuándo regar teniendo en cuenta esa duda.</p>
+</details>
+<details class="desplegable desplegable--tema" id="sol-baterias-y-riego">
+<summary><h3>Sol, baterías y riego</h3><span class="tema__pregunta">¿Cómo se reparte la energía de unos paneles solares sin saber cuánto sol habrá mañana?<span class="nota">Control y probabilidad</span></span></summary>
+<div class="desplegable__cuerpo">
+<p>El pronóstico siempre trae duda. Se puede decidir cuándo cargar la batería y cuándo regar teniendo en cuenta esa duda.</p>
 <ul class="fuentes fuentes--tema"><li>P. Brown y M. Göl (2026). <cite lang="en">Bayesian probabilistic photovoltaic power forecasting and stochastic model-predictive control for an agricultural microgrid</cite>. <em>Solar Energy</em>. <a href="https://doi.org/10.1016/j.solener.2025.114197">DOI</a>.</li></ul>
 </div>
-<div id="sistemas-dinamicos">
-<h3>Sistemas dinámicos</h3>
-<p class="nota">Matemática aplicada</p>
-<p>¿Por qué un sistema que parecía estable cambia de golpe? Poblaciones, péndulos, clima: con ecuaciones cortas se estudian equilibrios, bifurcaciones y caos.</p>
+</details>
+<details class="desplegable desplegable--tema" id="sistemas-dinamicos">
+<summary><h3>Sistemas dinámicos</h3><span class="tema__pregunta">¿Por qué un sistema que parecía estable cambia de golpe?<span class="nota">Matemática aplicada</span></span></summary>
+<div class="desplegable__cuerpo">
+<p>Poblaciones, péndulos, clima: con ecuaciones cortas se estudian equilibrios, bifurcaciones y caos.</p>
 <ul class="fuentes fuentes--tema"><li>S. H. Strogatz (2018). <cite lang="en">Nonlinear Dynamics and Chaos</cite>. CRC Press. <a href="https://doi.org/10.1201/9780429492563">DOI</a>.</li></ul>
 </div>
-<div id="matematica-pura">
-<h3>Matemática pura y física teórica</h3>
-<p class="nota">Geometría, topología, relatividad</p>
-<p>¿Qué tema de un curso te dejó con ganas de más? Formas diferenciales, topología, órbitas alrededor de un agujero negro. Trae la tuya y te ayudamos a convertirla en una pregunta que quepa en una tesis.</p>
+</details>
+<details class="desplegable desplegable--tema" id="matematica-pura">
+<summary><h3>Matemática pura y física teórica</h3><span class="tema__pregunta">¿Qué tema de un curso te dejó con ganas de más?<span class="nota">Geometría, topología, relatividad</span></span></summary>
+<div class="desplegable__cuerpo">
+<p>Formas diferenciales, topología, órbitas alrededor de un agujero negro. Trae la tuya y te ayudamos a convertirla en una pregunta que quepa en una tesis.</p>
 
 </div>
+</details>
   </div>
+</section>
+
+<section class="seccion" aria-labelledby="trabajamos">
+  <h2 id="trabajamos">Cómo trabajamos</h2>
+  <p>Escoges un tema o traes el tuyo. Te damos lecturas para empezar, nos reunimos por videollamada cada semana o cada dos y revisamos tus borradores. No cobramos.</p>
+<p>El asesor oficial de la tesis es un profesor de tu universidad; si no tienes uno, te ayudamos a buscarlo y a explicarle el tema. Cuántas tesis podemos llevar a la vez depende del semestre, así que escríbenos con tiempo.</p>
 </section>
 
 <section class="seccion" aria-labelledby="propio">
@@ -288,6 +292,10 @@
   <p>Escríbenos aunque la idea esté a medias. Si no sabemos del tema, te ayudamos a buscar a alguien que sí.</p>
 </section>
 </div>
+<nav class="caja seccion siguiente" aria-labelledby="siguiente">
+<h2 id="siguiente">Siguiente</h2>
+<div class="puerta"><div class="puerta__dibujo" data-de="estudiantes" aria-hidden="true"><svg class="figura-panel" viewBox="30 0 200 222"><path class="q-arco" d="M198 192A152 152 0 0 0 46 40"/><path class="g-linea" d="M46 32V192H206M282 192h72M382 192h72"/><g class="fijo"><path class="q-componente" d="M46 192H170.5M46 192V104.8"/><path class="q-guia" d="M170.5 104.8V192M170.5 104.8H46"/><path class="q-flecha" d="M46 192L170.5 104.8M153.5 106L170.5 104.8M163.6 120.3L170.5 104.8"/><path class="q-teoria" d="M282 80.3h72M382 135.7h72"/><path class="q-puntos" d="M296 185h0M307 185h0M318 185h0M329 185h0M396 185h0M407 185h0M340 185h0M418 185h0M296 176.9h0M429 185h0M307 176.9h0M440 185h0M396 176.9h0M318 176.9h0M407 176.9h0M329 176.9h0M340 176.9h0M418 176.9h0M296 168.8h0M429 176.9h0M307 168.8h0M318 168.8h0M329 168.8h0M340 168.8h0M296 160.7h0M440 176.9h0M396 168.8h0M307 160.7h0M318 160.7h0M329 160.7h0M407 168.8h0M340 160.7h0M296 152.6h0M307 152.6h0M418 168.8h0M429 168.8h0M318 152.6h0M440 168.8h0M396 160.7h0M329 152.6h0M340 152.6h0M296 144.5h0M407 160.7h0M307 144.5h0M318 144.5h0M418 160.7h0M329 144.5h0M429 160.7h0M340 144.5h0M440 160.7h0M296 136.4h0M396 152.6h0M307 136.4h0M407 152.6h0M418 152.6h0M318 136.4h0M329 136.4h0M340 136.4h0M296 128.3h0M429 152.6h0M440 152.6h0M396 144.5h0M307 128.3h0M407 144.5h0M318 128.3h0M329 128.3h0M340 128.3h0M418 144.5h0M296 120.2h0M307 120.2h0M318 120.2h0M329 120.2h0M429 144.5h0M340 120.2h0M296 112.1h0M307 112.1h0M318 112.1h0M440 144.5h0M396 136.4h0M407 136.4h0M418 136.4h0M429 136.4h0M329 112.1h0M340 112.1h0M296 104h0M307 104h0M318 104h0M440 136.4h0M396 128.3h0M329 104h0M407 128.3h0M418 128.3h0M340 104h0M296 95.9h0M429 128.3h0M307 95.9h0M440 128.3h0M318 95.9h0M329 95.9h0M340 95.9h0"/></g></svg></div><div><h3><a href="../estudiantes/">Cómo empezar</a></h3><p>Los primeros pasos, las convocatorias con sus fechas y material gratuito.</p><div class="proxima" data-proxima><p>Próxima convocatoria</p><div><p class="proxima__nombre">USEQIP</p><p class="plazo" data-cierre="2027-01-03" data-cerrado="La edición de 2027 cerró el 3 de enero. Vuelve a mirar a finales de año.">Hasta el 3 de enero de 2027</p></div><div hidden><p class="proxima__nombre" lang="en">Fields Undergraduate Summer Research Program</p><p class="plazo" data-cierre="2027-01-04" data-cerrado="La edición de 2027 cerró el 4 de enero. Vuelve a mirar a finales de año.">Hasta el 4 de enero de 2027, 1:00&nbsp;p.&nbsp;m.</p></div><div hidden><p class="proxima__nombre" lang="en">PSI Start</p><p class="plazo" data-cierre="2027-01-17" data-cerrado="La edición de 2027 cerró el 17 de enero. Vuelve a mirar a finales de año.">Hasta el 17 de enero de 2027</p></div><div hidden><p class="proxima__nombre" lang="en">CERN Summer Student Programme</p><p class="plazo" data-cierre="2027-01-21" data-cerrado="La edición de 2027 cerró el 21 de enero. Vuelve a mirar a finales de año.">Hasta el 21 de enero de 2027, 5:59&nbsp;p.&nbsp;m.</p></div><div hidden><p class="proxima__nombre" lang="en">DESY Summer Student Programme</p><p class="plazo" data-cierre="2027-01-31" data-cerrado="La edición de 2027 cerró el 31 de enero. Vuelve a mirar a finales de año.">Hasta el 31 de enero de 2027</p></div><div hidden><p class="proxima__nombre" lang="en">MCQST Summer Bachelor Program</p><p class="plazo" data-cierre="2027-02-01" data-cerrado="La edición de 2027 cerró el 1 de febrero. Vuelve a mirar a finales de año.">Hasta el 1 de febrero de 2027, 4:59&nbsp;p.&nbsp;m.</p></div><div hidden><p class="proxima__nombre">Becas de maestría y doctorado de SENACYT</p><p class="plazo" data-cierre="2027-02-03" data-cerrado="La de centros de excelencia cerró el 3 de febrero de 2027.">Hasta el 3 de febrero de 2027, 2:00&nbsp;p.&nbsp;m.</p></div><div hidden><p class="proxima__nombre">Escuela CIMPA en El Salvador</p><p class="plazo" data-cierre="2027-03-11" data-cerrado="El plazo cerró el 11 de marzo de 2027.">Hasta el 11 de marzo de 2027</p></div></div></div></div>
+</nav>
 </main>
 <footer class="cierre" id="contacto">
   <div class="caja">
@@ -306,6 +314,7 @@
         <p><a class="boton" href="https://wa.me/?text=Temas%20de%20tesis%20en%20computaci%C3%B3n%20cu%C3%A1ntica%2C%20f%C3%ADsica%20y%20matem%C3%A1tica%20para%20estudiantes%20de%20Panam%C3%A1%3A%20https%3A%2F%2Fdaneshmorales.github.io%2Fquantum-panama%2Ftemas%2F">Compartir por WhatsApp</a></p>
       </div>
     </div>
+    <nav class="mapa-sitio" aria-label="Mapa del sitio"><ul><li><a href="../por-que/">Por qué cuántica</a><ul><li><a href="../por-que/#para-que">Para qué sirve</a></li><li><a href="../por-que/#publicaciones">Quién publica</a></li><li><a href="../por-que/#dinero">Quién pone dinero</a></li><li><a href="../por-que/#trabajo">Qué trabajo hay</a></li><li><a href="../por-que/#respaldo">Y si tarda</a></li><li><a href="../por-que/#panama">Por qué en Panamá</a></li></ul></li><li><a href="../temas/">Temas de tesis</a><ul><li><a href="../temas/#corregir">Corregir errores</a></li><li><a href="../temas/#ruido">Medir y reducir el ruido</a></li><li><a href="../temas/#matematica">La matemática de la cuántica</a></li><li><a href="../temas/#otros">Fuera de la cuántica</a></li><li><a href="../temas/#trabajamos">Cómo trabajamos</a></li></ul></li><li><a href="../estudiantes/">Cómo empezar</a><ul><li><a href="../estudiantes/#empezar">Cuatro pasos</a></li><li><a href="../estudiantes/#convocatorias">Convocatorias</a></li><li><a href="../estudiantes/#recursos">Material gratuito</a></li><li><a href="../estudiantes/#consejos">Consejos</a></li><li><a href="../estudiantes/#charla">El diálogo en YouTube</a></li><li><a href="../estudiantes/#colegio">Si estás en el colegio</a></li><li><a href="../estudiantes/#volver">Si estás afuera</a></li></ul></li><li><a href="../propuesta/">La propuesta</a><ul><li><a href="../propuesta/#proponemos">Qué proponemos</a></li><li><a href="../propuesta/#gana">Qué gana la universidad</a></li><li><a href="../propuesta/#poner">Qué tiene que poner</a></li><li><a href="../propuesta/#talento">Por qué una red</a></li><li><a href="../propuesta/#ya-hay">Lo que ya hay</a></li><li><a href="../propuesta/#c-tasc">El C-TASC</a></li><li><a href="../propuesta/#metas">Adónde queremos llegar</a></li><li><a href="../propuesta/#preguntas">Preguntas</a></li></ul></li></ul></nav>
     <div class="pie">
       <p>Iniciativa independiente. Las universidades e instituciones que se nombran aquí no la patrocinan ni la avalan.</p>
       <p>Letra: Alegreya, de Juan Pablo del Peral, Huerta Tipográfica (Argentina). Mapas: World Data Bank II y Natural Earth.</p>

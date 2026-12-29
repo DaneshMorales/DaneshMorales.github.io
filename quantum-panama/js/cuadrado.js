@@ -1,8 +1,8 @@
 // Un cuadrado que se voltea con X y con Z, y la rueda de sus ocho posiciones, cada una con el nombre de su Pauli.
 
-import { suave } from './lienzo.js?v=9c77bc0869';
-import { RUEDA, PAULIS, nombre, mover, amedias, aplicar, por } from './cuadrado-fisica.js?v=9c77bc0869';
-import { rotulo, montar } from './nube.js?v=9c77bc0869';
+import { suave } from './lienzo.js?v=6bd5c11288';
+import { RUEDA, PAULIS, nombre, mover, amedias, aplicar, por } from './cuadrado-fisica.js?v=6bd5c11288';
+import { rotulo, montar } from './nube.js?v=6bd5c11288';
 
 const AZUL = '#1547b0', ROJO = '#d0202c', CLARO = '#e6ecfa', GRIS = '#7c8596';
 export const CUADRO = [122, 132, 58], ANILLO = [352, 132, 98], CHICO = 17, NOMBRE = 60;

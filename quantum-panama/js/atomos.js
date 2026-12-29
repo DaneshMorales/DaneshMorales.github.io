@@ -1,8 +1,8 @@
 // Átomos neutros en pinzas de luz. Cada pinza atrapa un átomo más o menos la mitad de las veces; después se
 // ordenan, se acercan por parejas y un láser enlaza todas las parejas a la vez.
 
-import { guion, suave } from './lienzo.js?v=9c77bc0869';
-import { crearNube, pintarNubes, gota, montar, LUZ } from './nube.js?v=9c77bc0869';
+import { guion, suave } from './lienzo.js?v=6bd5c11288';
+import { crearNube, pintarNubes, gota, montar, LUZ } from './nube.js?v=6bd5c11288';
 
 export const COLUMNAS = 10, FILAS = 4, PASO = 46;
 export const enX = (c) => 240 + PASO * (c - (COLUMNAS - 1) / 2), enY = (f) => 41 + 56 * f;

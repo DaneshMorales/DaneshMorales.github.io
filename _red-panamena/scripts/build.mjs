@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { editable } from './textos.mjs'; // va antes que las plantillas
-import { sitio, navegacion, redirecciones } from '../src/contenido/sitio.mjs';
+import { sitio, navegacion, borradores, redirecciones } from '../src/contenido/sitio.mjs';
 import { temas, grupos, otros } from '../src/contenido/temas.mjs';
 import { referencias } from '../src/contenido/referencias.mjs';
 import { fuentes } from '../src/contenido/fuentes.mjs';
@@ -29,7 +29,7 @@ const DIST = path.resolve(RAIZ, process.env.SALIDA || 'dist');
 const MARCA = '.generado-por-quantum-panama';
 const EDITAR = Boolean(process.env.EDITAR);
 
-const paginas = [inicio, porQue, carreras, temasPagina, estudiantes, propuesta, error404];
+const paginas = [inicio, porQue, carreras, temasPagina, estudiantes, propuesta, error404].filter((p) => !borradores.some((b) => b.ruta === p.ruta));
 
 // --- Validación del contenido -------------------------------------------
 function validar() {

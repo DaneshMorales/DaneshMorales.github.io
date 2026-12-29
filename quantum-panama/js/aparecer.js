@@ -9,10 +9,10 @@
 
 const calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const FILAS = '.filas > li, .desplegable:not(.desplegable--fuentes), .capitulos > li';
+const FILAS = '.desplegable:not(.desplegable--fuentes), .pregunta-afuera, .capitulos > li';
 const BLOQUES = [
   '.seccion > p', '.seccion > figure', '.seccion > div > p', '.seccion > div > ul > li',
-  '.razon > p', '.razon > figure', '.pares > *', '.preguntas > *', '.pasos > li', '.recursos > li', '.pareja > *', '.computadora > *',
+  '.razon > p', '.razon > figure', '.pares > *', '.pasos > li', '.recursos > li', '.pareja > *', '.computadora > *', '.puerta',
   '.metas > p', '.etapas > li', '.cierre__rejilla p', '.cierre__rejilla li',
 ].join(', ');
 

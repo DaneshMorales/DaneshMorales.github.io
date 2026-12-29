@@ -26,6 +26,7 @@
   --ancho: 66rem;
   --margen: clamp(1.15rem, 5vw, 2.5rem);
   --margen-titulo: 19rem;
+  --pestanas: 3.1rem; /* lo que ocupan las pestañas, que se quedan arriba al bajar */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -36,7 +37,7 @@
 [hidden] { display: none !important; }
 /* Sin scroll-behavior: smooth. En Chrome la animación se corta si el destino está en un desplegable
    cerrado, y las citas y los enlaces a los temas se quedan a medio camino. */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--pestanas) + 1.3rem); }
 body {
   margin: 0;
   background: var(--fondo);
@@ -54,7 +55,7 @@ h2 { font-size: clamp(1.7rem, 1.35rem + 1.5vw, 2.4rem); max-width: 25ch; margin-
 h3, h4 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.005em; margin-bottom: .25em; }
 p, ul, ol, dl { margin: 0 0 1em; }
 p, li, dd { text-wrap: pretty; }
-p, .texto { max-width: var(--columna); }
+p { max-width: var(--columna); }
 ul, ol { padding-left: 1.15em; }
 li { margin-bottom: .35em; }
 li::marker { color: var(--gris); }
@@ -73,14 +74,17 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .saltar:focus { top: .5rem; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Cabecera */
-.cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 2rem; padding-block: 1.35rem; font: 500 1.15rem/1.3 var(--sans); }
-.nombre { font: 800 1.5rem/1 var(--serif); color: var(--tinta); letter-spacing: -.01em; padding-block: .2rem; }
+/* Cabecera. Al bajar, el nombre se va y las pestañas se quedan. La de la página en que estás va en negro y subrayada. */
+.cabecera { padding-block: 1.35rem .5rem; }
+.nombre { font: 800 1.5rem/1 var(--serif); color: var(--tinta); letter-spacing: -.01em; }
 .nombre:hover { color: var(--azul); text-decoration: none; }
-.menu ul { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; margin: 0; padding: 0; list-style: none; }
+.menu { position: sticky; top: 0; z-index: 4; background: var(--fondo); border-bottom: 1px solid var(--linea); font: 700 1.15rem/1.3 var(--sans); }
+.menu ul { display: flex; gap: 0 2.2rem; padding: 0; margin-block: 0; list-style: none; }
 .menu li { margin: 0; }
-.menu a { display: block; padding-block: .35rem; }
-.menu [aria-current] { color: var(--tinta); }
+.menu a { display: flex; align-items: center; height: var(--pestanas); margin-bottom: -1px; border-bottom: 4px solid transparent; padding-top: 4px; white-space: nowrap; }
+.menu a:hover { text-decoration: none; border-color: #c4d1ee; }
+.menu [aria-current] { color: var(--tinta); border-color: var(--azul) !important; }
+.menu .corto { display: none; }
 
 /* Secciones: las separan el espacio y los títulos, sin líneas. En pantallas anchas
    el título queda al margen y el texto a su derecha; .ancho ocupa las dos columnas. */
@@ -90,17 +94,21 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   .seccion > :is(h2, .titulo-margen) { grid-column: 1; grid-row: 1 / span 14; font-size: 1.95rem; margin: -.12em 0 1.2rem; }
   .seccion > .ancho { grid-column: 1 / -1; }
   /* El título acompaña al texto mientras se lee, salvo donde algo ocupa todo el ancho. */
-  .seccion:not(:has(> .ancho)) > h2 { position: sticky; top: 1.6rem; }
+  .seccion:not(:has(> .ancho)) > h2 { position: sticky; top: calc(var(--pestanas) + 1.6rem); }
 }
 .portada { padding-top: clamp(1.4rem, 4vw, 3.2rem); }
-/* Tres enlaces en fila, separados por espacio */
+/* Enlaces en fila, separados por espacio */
 .accesos { display: flex; flex-wrap: wrap; gap: .3rem 2rem; list-style: none; margin: 1.3rem 0 0; padding: 0; font: 700 1.2rem/1.4 var(--sans); }
 .accesos li { margin: 0; font-weight: 400; color: var(--gris); }
 .accesos a { font-weight: 700; }
+.indice { margin-top: 1.5rem; }
+.indice p { margin: 0; font: 400 1.1rem/1.4 var(--sans); color: var(--gris); }
+.indice .accesos { margin-top: .1rem; }
+.portada .nota { margin: 0; }
 .entrada { font-size: clamp(1.3rem, 1.2rem + .4vw, 1.5rem); line-height: 1.42; margin-top: 1.15rem; }
 .seccion { margin-top: clamp(3.4rem, 8vw, 6rem); }
 .titulo-margen { font-size: clamp(1.6rem, 1.35rem + 1vw, 1.95rem); line-height: 1.08; margin-bottom: .6em; }
-.seccion > :last-child, .texto > :last-child { margin-bottom: 0; }
+.seccion > :last-child { margin-bottom: 0; }
 .nota, figcaption { font: 400 1.1rem/1.4 var(--sans); color: var(--gris); }
 .nota a, figcaption a { font-weight: 500; }
 figure { margin: 0; }
@@ -122,6 +130,41 @@ figure { margin: 0; }
 .mando { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 1rem 0 0; max-width: none; font: 400 1.1rem/1.35 var(--sans); }
 .mando__boton { min-height: 2.6rem; padding: .35rem .95rem; border: 1.5px solid var(--azul); border-radius: 4px; background: none; color: var(--azul); font: 700 1.08rem/1.2 var(--sans); cursor: pointer; }
 .mando__boton:hover { background: var(--azul); color: #fff; }
+
+/* Puertas: el dibujo de una página, su nombre y una frase. Se puede pulsar en cualquier parte. El dibujo va a la
+   izquierda; donde hay sitio para varias en fila, va encima. */
+.puerta { position: relative; display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0 1.2rem; align-items: start; }
+.puerta h3 { font-size: 1.65rem; margin-bottom: .15em; }
+.puerta h3 a::after { content: ""; position: absolute; inset: 0; }
+.puerta:hover h3 a { text-decoration-line: underline; text-decoration-thickness: 2px; }
+.puerta p { margin: 0; }
+.puerta .nota { position: relative; margin-top: .4rem; }
+.puerta__dibujo { padding-top: .35rem; }
+.puerta__dibujo svg { display: block; width: 100%; height: auto; }
+.puerta__dibujo[data-de="por-que"] { fill: var(--azul); }
+.puerta__dibujo[data-de="propuesta"] svg { background: var(--noche); border-radius: 4px; }
+.puertas { display: grid; gap: 2rem 2.6rem; }
+.proxima { margin-top: .7rem; font: 400 1.1rem/1.35 var(--sans); color: var(--gris); }
+.proxima__nombre { font-weight: 700; color: var(--tinta); }
+@media (min-width: 40rem) {
+  .puerta { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 2.4rem; }
+  .puertas { grid-template-columns: 1fr 1fr; }
+  .puertas .puerta { display: block; }
+  .puertas .puerta__dibujo { height: 8.6rem; padding: 0; margin-bottom: 1rem; }
+  .puertas .puerta__dibujo svg { width: auto; max-width: 100%; height: 100%; }
+}
+@media (min-width: 62rem) { .puertas { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+
+/* Lo que se lee solo si se quiere */
+.mas { max-width: var(--columna); margin: 0 0 1.4rem; }
+.mas > summary { display: inline-flex; align-items: center; gap: .55rem; padding-block: .3rem; color: var(--azul); font: 700 1.12rem/1.3 var(--sans); cursor: pointer; list-style: none; }
+.mas > summary::-webkit-details-marker { display: none; }
+.mas > summary::after { content: ""; width: .45rem; height: .45rem; border: solid; border-width: 0 2.5px 2.5px 0; transform: translateY(-.12rem) rotate(45deg); }
+.mas[open] > summary::after { transform: translateY(.1rem) rotate(225deg); }
+.mas > summary:hover { text-decoration: underline; text-underline-offset: .15em; }
+.mas > :not(summary) { margin: .4rem 0 0; }
+.mas > * + :not(summary) + :not(summary) { margin-top: 1.1rem; }
+.banda .mas > summary { color: #b5c8ff; }
 
 /* Panamá hecho de puntos: la red de qubits de la portada */
 .heroe { margin-top: clamp(1.6rem, 3.5vw, 2.6rem); }
@@ -251,7 +294,28 @@ figure { margin: 0; }
 }
 
 /* «Por carrera». El nombre de la universidad va debajo del de la carrera. */
-.casa { display: block; margin-top: .4rem; font: 500 1.15rem/1.3 var(--sans); letter-spacing: 0; color: var(--gris); }
+.carreras { margin-top: clamp(2rem, 4vw, 3.2rem); }
+.casa { display: block; text-wrap: wrap; margin-top: .4rem; font: 500 1.15rem/1.3 var(--sans); letter-spacing: 0; color: var(--gris); }
+/* Las tres carreras: los nombres al margen y, a la derecha, la que se escogió. En teléfonos, los nombres van en fila. */
+.carreras__cual ul { display: flex; gap: 0 min(1.6rem, 5vw); margin: 0 0 2rem; padding: 0; list-style: none; border-bottom: 1px solid var(--linea); }
+.carreras__cual li { margin: 0; }
+.carreras__cual a { display: block; padding: .3rem 0 .45rem; margin-bottom: -1px; border-bottom: 4px solid transparent; font: 800 min(1.45rem, 6.6vw)/1.15 var(--serif); letter-spacing: -.012em; }
+.carreras__cual a:hover { text-decoration: none; border-color: #c4d1ee; }
+.carreras__cual .accesos { gap: .2rem 1.6rem; margin: -.9rem 0 2rem; border: 0; }
+.carreras__cual .accesos a { padding: 0; border: 0; font: 700 1.12rem/1.4 var(--sans); letter-spacing: 0; }
+.carreras__cual [aria-selected="true"] { color: var(--tinta); border-color: var(--azul) !important; }
+.carrera + .carrera { margin-top: 5rem; }
+.carrera > :last-child { margin-bottom: 0; }
+.de-una-en-una .carrera { margin-top: 0; }
+.de-una-en-una .carrera__nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.de-una-en-una .carrera > h2 { max-width: none; margin-bottom: .5rem; font-size: 1.15rem; }
+.de-una-en-una .casa { margin: 0; }
+@media (min-width: 62rem) {
+  .carreras__cual { grid-column: 1; position: sticky; top: calc(var(--pestanas) + 1.6rem); }
+  .carreras__cual ul { display: grid; gap: .5rem; margin: 0; border: 0; }
+  .carreras__cual a { display: inline-block; margin: 0; font-size: 1.95rem; }
+  .carreras__cual .accesos { gap: .2rem; margin-top: 1.6rem; }
+}
 /* Los tres pasos de una animación: se enciende el que se está viendo. */
 .momentos { display: grid; gap: .5rem; max-width: var(--columna); margin: 0; padding: 0; list-style: none; counter-reset: paso; font: 400 1.17rem/1.4 var(--sans); color: var(--gris); }
 .momentos li { position: relative; margin: 0; padding-left: 2.3rem; counter-increment: paso; transition: color .3s; }
@@ -268,6 +332,7 @@ figure { margin: 0; }
 .paulis li { margin: 0; text-align: center; transition: color .3s; }
 .paulis b { display: block; margin-bottom: .1rem; font: 800 1.9rem/1.2 var(--serif); }
 .matriz { display: inline-grid; grid-template-columns: repeat(2, 1.35em); gap: 0 .15em; padding: .1em .3em; border-inline: 2px solid; border-radius: 1em / 50%; font: 500 1.25rem/1.4 var(--sans); }
+@media (max-width: 22rem) { .paulis { gap: .3rem; } .matriz { font-size: 1.1rem; } }
 .paulis__que { display: block; margin-top: .35rem; font: 400 1.05rem/1.2 var(--sans); }
 .paulis .es-actual { color: var(--tinta); }
 .paulis .es-actual b { color: var(--azul); }
@@ -391,10 +456,6 @@ figure { margin: 0; }
 .con-etapas[data-etapa="1"] .r-ciudad[data-etapa="1"] { transition-delay: 0s; }
 .con-etapas[data-etapa="3"] .r-viajero { opacity: 1; transition-delay: 1.2s; }
 
-/* Preguntas frecuentes, con la respuesta a la vista */
-.preguntas { display: grid; gap: 1.7rem; max-width: var(--columna); }
-.preguntas p { margin: 0; }
-
 /* Barras horizontales */
 .barras { max-width: var(--columna); margin: 0; padding: 0; list-style: none; font: 400 1.15rem/1.25 var(--sans); }
 .barras li { display: grid; grid-template-columns: 5.8rem minmax(0, 1fr) 2.4rem; align-items: center; gap: .2rem .7rem; margin: 0 0 .3rem; }
@@ -409,7 +470,7 @@ figure { margin: 0; }
 .comparacion h3 { font: 700 1.15rem/1.3 var(--sans); letter-spacing: 0; margin-bottom: .5rem; }
 @media (min-width: 48rem) { .comparacion { grid-template-columns: 1fr 1fr; } .comparacion__titulo { grid-column: 1 / -1; } }
 
-/* Bloques de dos en dos, pasos y filas */
+/* Bloques de dos en dos y pasos */
 .pares { display: grid; gap: 1.9rem 3.5rem; margin: 0; padding: 0; list-style: none; }
 .pares > * { min-width: 0; }
 .pares p:last-child { margin-bottom: 0; }
@@ -424,17 +485,7 @@ figure { margin: 0; }
 .pasos > li::before { content: ""; position: absolute; left: 0; top: .42rem; width: .95rem; height: .95rem; border-radius: 50%; background: var(--azul); }
 .pasos > li:not(:last-child)::after { content: ""; position: absolute; left: .355rem; top: .9rem; bottom: -.9rem; width: .24rem; z-index: -1; background: linear-gradient(var(--azul), var(--azul)) 0 0 / 100% calc(100% * var(--avance, 1)) no-repeat #c4d1ee; }
 .pasos p { margin-bottom: 0; }
-.cuando { display: block; font: 700 1.1rem/1.3 var(--sans); color: var(--rojo); }
-/* Filas con un rótulo a la izquierda y el texto a la derecha, alineadas con los títulos al margen */
-.filas { list-style: none; padding: 0; margin: .6rem 0 2.2rem; }
-.filas > * { margin: 0; padding-block: 1.05rem; border-top: 1px solid var(--linea); }
-.filas p { margin: 0; }
-.filas h3 { margin-bottom: .2em; }
-@media (min-width: 62rem) {
-  .filas > * { display: grid; grid-template-columns: var(--margen-titulo) minmax(0, 1fr); column-gap: 4rem; }
-  .filas .cuando, .filas .plazo { padding-top: .28rem; }
-}
-.seccion > .tras-lista { margin-top: 1.7rem; }
+.seccion > .pares + p { margin-top: 1.7rem; }
 
 /* Temas y recursos desplegables */
 .desplegable { max-width: 48rem; border-top: 1px solid var(--linea); }
@@ -464,7 +515,12 @@ figure { margin: 0; }
 .faltan { display: block; color: var(--tinta); font-weight: 400; }
 .dias { display: block; width: min(100%, 4px * var(--dias)); height: .6rem; margin: .15rem 0 .5rem; background: linear-gradient(90deg, var(--rojo) 2px, transparent 0) 0 0 / calc(100% / var(--dias)) 100%; }
 
-/* Temas de tesis */
+/* Preguntas que se contestan en otra página: una fila como las demás, con una flecha que sale */
+.pregunta-afuera { max-width: 48rem; margin: 0; border-top: 1px solid var(--linea); font-size: 1.3rem; font-weight: 800; line-height: 1.2; letter-spacing: -.005em; }
+.pregunta-afuera a { display: flex; justify-content: space-between; gap: 1rem; padding: .95rem .35rem .95rem 0; }
+.pregunta-afuera a::after { content: "→"; font-family: var(--sans); }
+
+/* Temas de tesis y convocatorias */
 .desplegable--tema { max-width: none; }
 .desplegable--tema figure { margin-bottom: 1.4rem; }
 .desplegable--tema:target > summary h3 { color: var(--rojo); }
@@ -472,11 +528,10 @@ figure { margin: 0; }
 .tema__pregunta { padding-right: 1rem; }
 .tema__pregunta .nota { color: var(--azul-hondo); font-weight: 700; }
 .tema__pasos { max-width: var(--columna); }
-.pares [id]:target h3 { color: var(--rojo); }
-.pares .fuentes--tema { margin-top: .5rem; }
 @media (min-width: 62rem) {
   .desplegable--tema > summary { display: grid; grid-template-columns: var(--margen-titulo) minmax(0, 1fr); column-gap: 4rem; }
   .desplegable--tema > .desplegable__cuerpo { margin-left: calc(var(--margen-titulo) + 4rem); }
+  .desplegable--plazo .plazo { padding-top: .2rem; max-width: 16rem; }
 }
 .capitulos { padding: 0; list-style: none; max-width: var(--columna); }
 .capitulos li { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: .3rem; margin: 0; border-top: 1px solid var(--linea); }
@@ -504,6 +559,12 @@ figure { margin: 0; }
 .correos { list-style: none; padding: 0; margin: 0; font: 400 1.2rem/1.4 var(--sans); }
 .correos li { margin-bottom: .9rem; }
 .correos a { overflow-wrap: anywhere; }
+/* El mapa del sitio: las páginas y sus partes */
+.mapa-sitio { margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.6rem; border-top: 1px solid #5f85d6; font: 400 1.1rem/1.35 var(--sans); }
+.mapa-sitio ul { margin: 0; padding: 0; list-style: none; }
+.mapa-sitio > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.6rem 1.8rem; }
+.mapa-sitio > ul > li > a { display: block; margin-bottom: .35rem; font: 800 1.25rem/1.2 var(--serif); }
+.mapa-sitio li li a { display: block; padding-block: .12rem; font-weight: 400; color: #dbe5ff; }
 .pie { margin-top: clamp(2.5rem, 6vw, 4rem); font: 400 1.05rem/1.45 var(--sans); }
 .pie p { margin-bottom: .35rem; max-width: 52rem; }
 
@@ -524,9 +585,11 @@ main, .cierre { overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .cabecera { view-transition-name: cabecera; }
+  .menu { view-transition-name: pestanas; }
 
   .espera { opacity: 0; }
-  :where(.portada > :not(h1), .portada + .seccion > :not(h2, .razon), .heroe figcaption) { animation: subir .8s cubic-bezier(.2, .75, .25, 1) .25s backwards; }
+  /* Si se llega por un enlace a una parte, no: el navegador mediría mal a dónde bajar. */
+  :where(html:not(:has(:target)) :is(.portada > :not(h1), .portada + .seccion:not(.carreras) > :not(h2, .razon), .heroe figcaption)) { animation: subir .8s cubic-bezier(.2, .75, .25, 1) .25s backwards; }
   .espera { animation: none; }
   .llega { animation: subir .65s cubic-bezier(.2, .75, .25, 1) calc(var(--turno, 0) * 70ms) backwards; }
 
@@ -568,9 +631,8 @@ main, .cierre { overflow-x: clip; }
 
 @media (max-width: 40rem) {
   body { font-size: 1.2rem; }
-  .cabecera { padding-block: 1.1rem .6rem; font-size: min(1.1rem, 4.5vw); }
+  .cabecera { padding-block: 1.1rem .3rem; }
   .nombre { font-size: min(1.5rem, 5.6vw); }
-  .menu ul { column-gap: min(1.25rem, 4vw); }
   /* En pantallas estrechas el mapa ocupa todo el ancho, con menos puntos y más gruesos. */
   .malla--fina { display: none; }
   .malla--gruesa { display: inline; }
@@ -599,8 +661,13 @@ main, .cierre { overflow-x: clip; }
   .tramos { font-size: .95rem; }
 }
 
-/* Donde las cuatro páginas del menú no caben en una línea, van de dos en dos. */
-@media (max-width: 30rem) { .menu ul { display: grid; grid-template-columns: auto auto; justify-content: start; } }
+/* Donde no caben los nombres completos, las cinco pestañas llevan el corto y se reparten el ancho. */
+@media (max-width: 50rem) {
+  .menu { font-size: min(1.12rem, 4.45vw); }
+  .menu ul { justify-content: space-between; gap: 0; max-width: 28rem; margin-inline: var(--margen); }
+  .menu .largo { display: none; }
+  .menu .corto { display: inline; }
+}
 
 /* En teléfonos, encima del mapa el año va en una línea y la cuenta en otra, y debajo hay sitio para dos líneas.
    Así el mapa no salta mientras pasan los años ni al tocar un país. */
@@ -616,8 +683,9 @@ main, .cierre { overflow-x: clip; }
   html { font-size: 8.4pt; }
   body { font-size: 1.25rem; }
   h1 { font-size: 3rem; }
-  .cabecera .menu, .saltar, .boton, .accesos, .mando, .marco canvas, .r-viajero, .desplegable > summary::after { display: none; }
+  .menu, .saltar, .boton, .indice, .accesos, .siguiente, .mapa-sitio, .carreras__cual, .mas > summary, .pregunta-afuera, .mando, .marco canvas, .r-viajero, .desplegable > summary::after { display: none; }
   .con-lienzo .fijo { display: inline !important; }
+  .de-una-en-una .carrera__nombre { position: static; clip-path: none; font: 800 2.4rem/1.1 var(--serif); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .espera, .fila.espera > * { opacity: 1 !important; }
   .fila.espera { border-color: var(--linea) !important; }
@@ -647,7 +715,7 @@ main, .cierre { overflow-x: clip; }
   .seccion, .desplegable--fuentes { margin-top: 2.2rem; }
   .cierre { margin-top: 2.2rem; }
   h2, h3 { break-after: avoid; }
-  figure, .pares > *, .preguntas > *, .etapas > *, .filas > * { break-inside: avoid; }
+  figure, .pares > *, .etapas > * { break-inside: avoid; }
   .cita figcaption a::after { content: " (" attr(href) ")"; }
   .banda .marco, .barras i, .columnas i, .tramos li::before, .camino__tira span, .camino__anios span::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   details::details-content { display: block; content-visibility: visible; block-size: auto !important; }

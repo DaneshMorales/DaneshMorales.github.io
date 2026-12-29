@@ -30,6 +30,7 @@ export const sitio = {
 //   resumen   la frase que acompaña al nombre en la portada y en «Siguiente»
 //   partes    [ancla, nombre] de sus secciones, para «En esta página» y el mapa del pie
 //   sigue     la página que se ofrece al terminar
+//   borrador  la página todavía no se publica: sale en la vista local y en la copia para editar, no con «npm run publicar»
 export const navegacion = [
   {
     ruta: 'por-que/', texto: 'Por qué cuántica', corto: 'Por qué', sigue: 'carreras/',
@@ -37,7 +38,7 @@ export const navegacion = [
     partes: [['para-que', 'Para qué sirve'], ['publicaciones', 'Quién publica'], ['dinero', 'Quién pone dinero'], ['trabajo', 'Qué trabajo hay'], ['respaldo', 'Y si tarda'], ['panama', 'Por qué en Panamá']],
   },
   {
-    ruta: 'carreras/', texto: 'Por carrera', corto: 'Carreras', sigue: 'temas/',
+    ruta: 'carreras/', texto: 'Por carrera', corto: 'Carreras', sigue: 'temas/', borrador: true,
     resumen: 'Cada materia lleva a un dibujo o a un tema de tesis.',
     partes: [['matematica', 'Matemática'], ['fisica', 'Física'], ['ingenieria', 'Ingeniería'], ['computadoras', 'Las cinco computadoras'], ['profesores', 'Para quien enseña']],
   },
@@ -57,6 +58,13 @@ export const navegacion = [
     partes: [['proponemos', 'Qué proponemos'], ['gana', 'Qué gana la universidad'], ['poner', 'Qué tiene que poner'], ['talento', 'Por qué una red'], ['ya-hay', 'Lo que ya hay'], ['c-tasc', 'El C-TASC'], ['metas', 'Adónde queremos llegar'], ['preguntas', 'Preguntas']],
   },
 ];
+
+// Al publicar, los borradores salen del mapa y el «Siguiente» que llevaba a uno pasa a la página de después.
+export const borradores = process.env.PUBLICAR ? navegacion.filter((p) => p.borrador) : [];
+for (const b of borradores) {
+  navegacion.splice(navegacion.indexOf(b), 1);
+  for (const p of navegacion) if (p.sigue === b.ruta) p.sigue = b.sigue;
+}
 
 // Direcciones de la versión anterior, que ya circulan por WhatsApp y correo:
 // cada una lleva a la parte equivalente del sitio nuevo.

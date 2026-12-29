@@ -1,8 +1,8 @@
 // Las dos figuras del C-TASC: un transistor y dos qubits de silicio.
 // La física está en silicio-fisica.js; aquí solo se dibuja.
 
-import { lienzo, suave } from './lienzo.js?v=9c77bc0869';
-import { tabla, aperturaDe, profundidad, RADIO } from './silicio-fisica.js?v=9c77bc0869';
+import { lienzo, suave } from './lienzo.js?v=6bd5c11288';
+import { tabla, aperturaDe, profundidad, RADIO } from './silicio-fisica.js?v=6bd5c11288';
 
 const BLANCO = '#ffffff', ROJO = '#ff8f86';
 const azar = (a, b) => a + Math.random() * (b - a);
