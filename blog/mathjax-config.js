@@ -33,8 +33,35 @@ window.MathJax = {
   /* Palatino-style math (TeX Gyre Pagella) to match the Palatino text. The -nofont
      MathJax build loads it from the CDN at MathJax's own version, so it is pinned too.
      A displayed equation wider than the column is broken across lines instead of
-     scrolling sideways. Lines break at 94% of the column because MathJax slightly
-     underestimates the room an equation number needs. */
-  output: { font: 'mathjax-pagella', displayOverflow: 'linebreak', linebreaks: { width: '94%' } },
+     scrolling sideways. Lines break a little before the edge because MathJax slightly
+     underestimates the room an equation number needs, which counts for more on phones. */
+  output: {
+    font: 'mathjax-pagella',
+    displayOverflow: 'linebreak',
+    linebreaks: { width: matchMedia('(max-width: 36rem)').matches ? '91%' : '94%' }
+  },
+  startup: {
+    /* Text that touches a formula stays on its line: the period or colon after it, the bracket
+       before it, the hyphen in "$n$-qubit". Safari would otherwise break the line in between. */
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(() => {
+        document.querySelectorAll('mjx-container:not([display="true"])').forEach(formula => {
+          const before = formula.previousSibling, after = formula.nextSibling;
+          const head = before?.nodeType === Node.TEXT_NODE && before.data.match(/[^\s\-–—]+$/);
+          const tail = after?.nodeType === Node.TEXT_NODE && after.data.match(/^(?:[^\s\-–—]+[\-–—]?|[\-–—])/);
+          if (!head && !tail) return;
+          const together = document.createElement('span');
+          together.style.whiteSpace = 'nowrap';
+          formula.before(together);
+          if (head) together.append(before.splitText(head.index));
+          together.append(formula);
+          if (tail) {
+            after.splitText(tail[0].length);
+            together.append(after);
+          }
+        });
+      });
+    }
+  },
   options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
 };
