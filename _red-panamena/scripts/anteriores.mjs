@@ -1,6 +1,7 @@
 // La dirección de antes. Uso: npm run publicar, que arma el sitio y después esta carpeta.
 // Hubo una versión en quantum-panama/, y sus enlaces ya circulan por WhatsApp y correo. Allí queda una página mínima por
-// cada dirección, que lleva a la de ahora (`anteriores`, en contenido/sitio.mjs).
+// cada dirección, que lleva a la de ahora (`anteriores`, en contenido/sitio.mjs). Si alguien vuelve a compartir un enlace
+// de esos, sale la misma imagen que con los nuevos.
 
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -28,6 +29,13 @@ location.replace(partes[parte] || (parte && pagina.indexOf('#') < 0 ? pagina + '
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=${esc(url(destino))}"></noscript>
 <link rel="canonical" href="${esc(`${sitio.url}${url(destino.split('#')[0])}`)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(sitio.nombre)}">
+<meta property="og:description" content="${esc(sitio.descripcion)}">
+<meta property="og:image" content="${esc(`${sitio.url}${url('img/social.png')}`)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <p>Esta página cambió de lugar. <a href="${esc(url(destino))}">Ir a la página nueva</a>.</p>

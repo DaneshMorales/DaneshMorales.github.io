@@ -33,7 +33,7 @@ export function documento(ctx, { titulo, descripcion, cuerpo, guiones = [], esti
 <meta property="og:site_name" content="${esc(sitio.nombre)}">
 <meta property="og:title" content="${esc(titulo || sitio.lema)}">
 <meta property="og:description" content="${esc(desc)}">
-${absoluta ? `<link rel="canonical" href="${esc(absoluta)}">\n<meta property="og:url" content="${esc(absoluta)}">\n` : '<meta name="robots" content="noindex">\n'}${imagen ? `<meta property="og:image" content="${esc(imagen)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Mapa de Panamá con el título «${esc(sitio.lema)}».">\n<meta name="twitter:card" content="summary_large_image">\n` : ''}<link rel="icon" href="${ctx.raiz}img/favicon.svg?v=${ctx.versiones.icono}" type="image/svg+xml">
+${absoluta ? `<link rel="canonical" href="${esc(absoluta)}">\n<meta property="og:url" content="${esc(absoluta)}">\n` : '<meta name="robots" content="noindex">\n'}${imagen ? `<meta property="og:image" content="${esc(imagen)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="La bandera y el mapa de Panamá, con el título «${esc(sitio.lema)}».">\n<meta name="twitter:card" content="summary_large_image">\n` : ''}<link rel="icon" href="${ctx.raiz}img/favicon.svg?v=${ctx.versiones.icono}" type="image/svg+xml">
 <link rel="icon" href="${ctx.raiz}img/favicon-32.png?v=${ctx.versiones.icono}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${ctx.raiz}img/apple-touch-icon.png?v=${ctx.versiones.icono}">
 <link rel="preload" href="${ctx.raiz}fuentes/alegreya-regular.woff2" as="font" type="font/woff2" crossorigin>

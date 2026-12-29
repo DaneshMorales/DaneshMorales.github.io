@@ -1,5 +1,21 @@
 /* Estilos de la página «Por carrera», que es un borrador (plantillas/paginas/carreras.mjs). */
 
+/* Figuras de esta página; lo que comparten con las demás está en estilos.css. */
+.figura-grupo--chica { max-width: 36rem; }
+.figura-grupo--chica .aviso { min-height: 1.4em; }
+.p-numero { font: 700 18px var(--sans); }
+.p-numero--gris { font-weight: 400; font-size: 15px; }
+.p-numero--pauli { font-size: 21px; }
+.p-numero--grande { font-size: 38px; }
+.p-numero--enorme { font-size: 58px; }
+.p-rotulo--mal { fill: var(--rojo); font-weight: 700; }
+.p-rotulo--bien { fill: var(--azul); font-weight: 700; }
+.p-espejo { fill: none; stroke: #7c8596; stroke-width: 2; stroke-dasharray: 5 6; }
+.p-placa { fill: none; stroke: #d6dff2; stroke-width: 9; stroke-linecap: round; }
+.p-cable { stroke: #7c8596; stroke-width: 2.5; }
+.p-chip { fill: #eef2fb; stroke: #b3c3ea; stroke-width: 2; }
+.razon .figura-grupo { margin-block: 0 1.7rem; }
+
 /* Las cinco computadoras van en una banda oscura de lado a lado. */
 .banda { margin-top: clamp(3.4rem, 8vw, 6rem); padding-block: clamp(3rem, 7vw, 5.5rem); background: var(--noche); color: #fff; }
 .banda a { color: #b5c8ff; }
@@ -55,8 +71,6 @@
 .banda .momentos { color: #c5cfe8; }
 .banda .momentos .es-actual { color: #fff; }
 .banda .momentos .es-actual::before { border-color: #fff; background: #fff; color: var(--noche); }
-.mando__boton[aria-pressed="true"] { background: var(--azul); color: #fff; }
-.mando__boton[aria-pressed="false"]:hover { background: #e6ecfa; color: var(--azul); }
 /* Las cuatro matrices de Pauli, debajo del cuadrado. Los paréntesis son los bordes curvos de cada una. */
 .paulis { display: flex; justify-content: space-between; gap: .5rem; max-width: 32rem; margin: 0; padding: 0; list-style: none; color: var(--gris); }
 .paulis li { margin: 0; text-align: center; transition: color .3s; }

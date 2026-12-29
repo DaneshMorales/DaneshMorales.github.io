@@ -63,7 +63,6 @@ img, svg { max-width: 100%; }
 cite { font-style: italic; }
 .junto { white-space: nowrap; }
 sup { font: 500 .68em/0 var(--sans); vertical-align: .5em; }
-math { font-size: 1.02em; }
 
 /* Los enlaces se distinguen por el color y se subrayan al pasar por encima o enfocarlos. */
 a { color: var(--azul); text-decoration: none; text-underline-offset: .15em; text-decoration-thickness: 1px; }
@@ -92,7 +91,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 @media (min-width: 62rem) {
   .seccion { display: grid; grid-template-columns: var(--margen-titulo) minmax(0, 1fr); column-gap: 4rem; align-items: start; }
   .seccion > * { grid-column: 2; }
-  .seccion > :is(h2, .titulo-margen) { grid-column: 1; grid-row: 1 / span 14; font-size: 1.95rem; margin: -.12em 0 1.2rem; }
+  .seccion > h2 { grid-column: 1; grid-row: 1 / span 14; font-size: 1.95rem; margin: -.12em 0 1.2rem; }
   .seccion > .ancho { grid-column: 1 / -1; }
   /* El título acompaña al texto mientras se lee, salvo donde algo ocupa todo el ancho. */
   .seccion:not(:has(> .ancho)) > h2 { position: sticky; top: calc(var(--pestanas) + 1.6rem); }
@@ -108,7 +107,6 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .portada .nota { margin: 0; }
 .entrada { font-size: clamp(1.3rem, 1.2rem + .4vw, 1.5rem); line-height: 1.42; margin-top: 1.15rem; }
 .seccion { margin-top: clamp(3.4rem, 8vw, 6rem); }
-.titulo-margen { font-size: clamp(1.6rem, 1.35rem + 1vw, 1.95rem); line-height: 1.08; margin-bottom: .6em; }
 .seccion > :last-child { margin-bottom: 0; }
 .nota, figcaption { font: 400 1.1rem/1.4 var(--sans); color: var(--gris); }
 .nota a, figcaption a { font-weight: 500; }
@@ -131,6 +129,8 @@ figure { margin: 0; }
 .mando { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 1rem 0 0; max-width: none; font: 400 1.1rem/1.35 var(--sans); }
 .mando__boton { min-height: 2.6rem; padding: .35rem .95rem; border: 1.5px solid var(--azul); border-radius: 4px; background: none; color: var(--azul); font: 700 1.08rem/1.2 var(--sans); cursor: pointer; }
 .mando__boton:hover { background: var(--azul); color: #fff; }
+.mando__boton[aria-pressed="true"] { background: var(--azul); color: #fff; }
+.mando__boton[aria-pressed="false"]:hover { background: #e6ecfa; color: var(--azul); }
 
 /* Puertas: el dibujo de una página, su nombre y una frase. Se puede pulsar en cualquier parte. El dibujo va a la
    izquierda; donde hay sitio para varias en fila, va encima. */
@@ -143,7 +143,6 @@ figure { margin: 0; }
 .puerta__dibujo { padding-top: .35rem; }
 .puerta__dibujo svg { display: block; width: 100%; height: auto; }
 .puerta__dibujo[data-de="por-que"] { fill: var(--azul); }
-.puerta__dibujo[data-de="propuesta"] svg { background: var(--noche); border-radius: 4px; }
 .puertas { display: grid; gap: 2rem 2.6rem; }
 .proxima { margin-top: .7rem; font: 400 1.1rem/1.35 var(--sans); color: var(--gris); }
 .proxima__nombre { font-weight: 700; color: var(--tinta); }
@@ -184,8 +183,6 @@ figure { margin: 0; }
 
 /* Figuras de la página de temas */
 .figura-grupo { max-width: 43rem; margin: .6rem 0 2rem; }
-.figura-grupo--chica { max-width: 36rem; }
-.figura-grupo--chica .aviso { min-height: 1.4em; }
 .figura-grupo .marco { margin-bottom: .6rem; }
 .figura-grupo figcaption p { margin-bottom: .6rem; }
 .figura-panel { display: block; width: 100%; height: auto; }
@@ -209,17 +206,6 @@ figure { margin: 0; }
 .p-riel { stroke: #e6ebf6; stroke-width: 12; }
 .p-rotulo { font: 500 16px var(--sans); fill: var(--gris); }
 .p-rotulo--fuerte { font-weight: 700; font-size: 19px; fill: var(--tinta); }
-.p-numero { font: 700 18px var(--sans); }
-.p-numero--gris { font-weight: 400; font-size: 15px; }
-.p-numero--pauli { font-size: 21px; }
-.p-numero--grande { font-size: 38px; }
-.p-numero--enorme { font-size: 58px; }
-.p-rotulo--mal { fill: var(--rojo); font-weight: 700; }
-.p-rotulo--bien { fill: var(--azul); font-weight: 700; }
-.p-espejo { fill: none; stroke: #7c8596; stroke-width: 2; stroke-dasharray: 5 6; }
-.p-placa { fill: none; stroke: #d6dff2; stroke-width: 9; stroke-linecap: round; }
-.p-cable { stroke: #7c8596; stroke-width: 2.5; }
-.p-chip { fill: #eef2fb; stroke: #b3c3ea; stroke-width: 2; }
 .q-arco { fill: none; stroke: #c4d1ee; stroke-width: 2; }
 .q-componente { fill: none; stroke: var(--azul); stroke-width: 9; }
 .q-guia { fill: none; stroke: #7c8596; stroke-width: 1.6; stroke-dasharray: 5 5; }
@@ -257,7 +243,6 @@ figure { margin: 0; }
 /* Por qué estudiar cuántica: cada razón con sus datos */
 .razon { margin-top: 3rem; }
 .razon h3 { font-size: 1.65rem; margin-bottom: .5em; }
-.razon .figura-grupo { margin-block: 0 1.7rem; }
 .razon > p + .figura-grupo { margin-top: 1.9rem; }
 .razon > :last-child { margin-bottom: 0; }
 .razon + .desplegable { margin-top: 2rem; }
@@ -412,7 +397,7 @@ figure { margin: 0; }
 .pie p { margin-bottom: .35rem; max-width: 52rem; }
 
 /* Botones: el lleno es el principal. Al pie, sobre el azul, van en blanco. */
-.botones { display: flex; flex-wrap: wrap; gap: .7rem; max-width: none; margin: 1.5rem 0 0; }
+.botones { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; max-width: none; margin: 1.5rem 0 0; }
 .boton { --de: var(--azul); --a: #fff; display: inline-flex; align-items: center; min-height: 2.9rem; padding: .5rem 1.2rem; border: 2px solid var(--de); border-radius: 4px; background: none; color: var(--de); font: 700 1.12rem/1.2 var(--sans); cursor: pointer; }
 .boton--lleno, .boton:hover { background: var(--de); color: var(--a); text-decoration: none; }
 .boton--lleno:hover { background: none; color: var(--de); }
@@ -538,7 +523,10 @@ main, .cierre { overflow-x: clip; }
   h1 { font-size: 3rem; }
   .carreras__cual, .menu, .saltar, .boton, .indice, .accesos, .botones, .siguiente, .mapa-sitio, .mas > summary, .mando, .marco canvas, .r-viajero, .desplegable > summary::after { display: none; }
   .con-lienzo .fijo { display: inline !important; }
-  .de-una-en-una .carrera__nombre { position: static; clip-path: none; font: 800 2.4rem/1.1 var(--serif); }
+  /* En papel salen las tres carreras, no solo la que se estaba viendo. */
+  .de-una-en-una .carrera[hidden] { display: block !important; }
+  .de-una-en-una .carrera + .carrera { margin-top: 2.2rem; }
+  .de-una-en-una .carrera__nombre { position: static; width: auto; height: auto; clip-path: none; font: 800 2.4rem/1.1 var(--serif); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .espera, .fila.espera > * { opacity: 1 !important; }
   .fila.espera { border-color: var(--linea) !important; }
@@ -553,7 +541,7 @@ main, .cierre { overflow-x: clip; }
   .cierre a, .contactos span { color: var(--tinta); }
   .seccion { margin-top: 2.2rem; }
   .cierre { margin-top: 2.2rem; }
-  h2, h3 { break-after: avoid; }
+  h1, h2, h3, summary { break-inside: avoid; break-after: avoid; }
   figure, .pares > *, .pasos > li { break-inside: avoid; }
   .barras i, .columnas i, .tramos li::before, .pasos > li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   details::details-content { display: block; content-visibility: visible; block-size: auto !important; }
