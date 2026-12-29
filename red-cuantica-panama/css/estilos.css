@@ -402,6 +402,8 @@ figure { margin: 0; }
 .boton--lleno, .boton:hover { background: var(--de); color: var(--a); text-decoration: none; }
 .boton--lleno:hover { background: none; color: var(--de); }
 .cierre .boton { --de: #fff; --a: var(--azul); }
+/* `.cierre a` deja en blanco todos los enlaces; sobre el botón lleno, que ya es blanco, la letra va en azul */
+.cierre .boton--lleno:not(:hover) { color: var(--a); }
 .cierre .botones { margin: 0; }
 
 /* El formulario para contarnos de ti. La letra no baja de 16 px: si no, el iPhone acerca la página al escribir. */
