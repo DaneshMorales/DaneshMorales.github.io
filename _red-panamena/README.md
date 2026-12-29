@@ -47,6 +47,8 @@ La manera más fácil es `npm run editar`:
 - Lo que está dentro de un dibujo, los botones, las fechas y las direcciones se cambian en el archivo.
 - Una sección o un dibujo se pueden marcar para quitarlos, pero hay que hacerlo a mano en su plantilla, en `src/plantillas/paginas/`. Quedan en la lista hasta entonces.
 
+Para no perder de vista las frases que falta decir con palabras propias, ponlas en `notas/por-revisar.json`, una lista de textos que no se sube. Al editar salen subrayadas con puntos hasta que se cambian.
+
 Si los cambios se hicieron en la copia de Claude, se pasan con `node scripts/textos.mjs cambios.json`.
 
 ## Dónde se edita cada cosa

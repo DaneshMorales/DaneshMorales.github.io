@@ -5,7 +5,7 @@
 // Los cambios se guardan solos: en la base de datos de la vista previa de Claude, en cambios.json si la página viene de
 // `npm run editar`, y si no hay ninguna de las dos, en este navegador.
 
-const { raiz, ruta, paginas, textos, rutas = {} } = JSON.parse(document.getElementById('textos').textContent);
+const { raiz, ruta, paginas, textos, revisar, rutas = {} } = JSON.parse(document.getElementById('textos').textContent);
 
 const todos = (selector, en = document) => [...en.querySelectorAll(selector)];
 const crear = (etiqueta, datos, ...hijos) => { const e = Object.assign(document.createElement(etiqueta), datos); e.append(...hijos); return e; };
@@ -103,6 +103,7 @@ function mostrar(id) {
       t.original ??= [...t.childNodes];
       if (primero) pintar(primero, t); else t.replaceChildren(...t.original);
       t.classList.toggle('ed-cambiado', Boolean(cambio));
+      t.classList.toggle('ed-revisar', !cambio && revisar.includes(id));
       t.mas?.forEach((e) => e.remove());
       let ultimo = t.closest('[data-mas]');
       t.mas = ultimo ? mas.map((s) => {
@@ -197,6 +198,7 @@ function recibir(lista, completo) {
 }
 
 async function empezar() {
+  revisar.forEach(mostrar);
   cambios.forEach((_, id) => mostrar(id));
   contar();
   const abierto = await abrirAlmacen();
@@ -241,7 +243,7 @@ function abrir(t) {
   const quitados = quitar.filter(([, k]) => cambios.get(k)?.ahora === '');
 
   const opciones = crear('div', { className: 'ed-opciones', hidden: true }, ...quitar.map(([texto, k]) => boton(texto, () => { abierta.campo.contentEditable = 'false'; cerrar(); cambiar(k, '', texto); })));
-  const aviso = crear('p', { className: 'ed-aviso', textContent: quitado ? 'Este texto está quitado.' : cita ? 'Es una cita: se puede quitar, pero no cambiar.' : fijo ? 'Este texto lleva un número que se calcula solo. Dile a Claude cómo lo quieres.' : varios ? 'Cada renglón es un párrafo. Para un enlace, escribe [palabras](https://dirección).' : '' });
+  const aviso = crear('p', { className: 'ed-aviso', textContent: (!cambio && revisar.includes(id) ? 'Falta decirlo con tus palabras. ' : '') + (quitado ? 'Este texto está quitado.' : cita ? 'Es una cita: se puede quitar, pero no cambiar.' : fijo ? 'Este texto lleva un número que se calcula solo. Dile a Claude cómo lo quieres.' : varios ? 'Cada renglón es un párrafo. Para un enlace, escribe [palabras](https://dirección).' : '') });
   const botones = crear('div', { className: 'ed-botones' },
     boton('Listo', cerrar, 'ed-principal'),
     ...(varios && !fijo ? [boton('Añadir párrafo', () => { campo.append('\n\n'); campo.focus(); getSelection().selectAllChildren(campo); getSelection().collapseToEnd(); })] : []),
@@ -287,7 +289,7 @@ function editar(si) {
   memoria.guardar('editando', si);
   document.documentElement.classList.toggle('ed-editando', si);
   modo.textContent = si ? 'Ver cómo queda' : 'Editar los textos';
-  decir(si ? 'Toca un texto para cambiarlo' : '');
+  decir(!si ? '' : todos('main .ed-revisar').length ? 'Toca un texto para cambiarlo. Con puntos, lo que falta decir con tus palabras' : 'Toca un texto para cambiarlo');
   // Para editar se ve todo, también lo plegado
   if (si) plegados = todos('main details:not([open])');
   plegados.forEach((d) => { d.open = si; });

@@ -8,6 +8,7 @@
 .ed-editando .banda x-t:hover, .ed-editando .cierre x-t:hover { outline-color: #9db8f5; }
 .ed-editando .ed-cambiado { background: #fff2b8; box-shadow: 0 0 0 .15em #fff2b8; }
 .ed-editando :is(.banda, .cierre) .ed-cambiado { background: #5a4c12; box-shadow: 0 0 0 .15em #5a4c12; }
+.ed-editando main .ed-revisar { text-decoration: underline dotted #c77700 2px; text-underline-offset: .24em; text-decoration-skip-ink: none; }
 .ed-editando .ed-quitado { opacity: .42; text-decoration: line-through; text-decoration-thickness: 2px; }
 html:not(.ed-editando) .ed-quitado { display: none !important; }
 /* Para editar se ven las tres carreras seguidas, cada una con su nombre */

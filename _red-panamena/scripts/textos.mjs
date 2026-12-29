@@ -11,7 +11,7 @@
 // página (`pagina.por-que.dinero`); las partes de una página no están en un solo archivo y se quitan a mano.
 // Para no borrar lo que no es, un bloque dice en `dentro` cuál era uno de sus textos: ['respuesta', 'No. Los temas…'].
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -151,6 +151,8 @@ if (process.env.EDITAR) {
   }
   for (const clave of Object.keys(citas.citas)) marcar(citas.citas[clave], 'texto', `citas.${clave}`);
 }
+// Los que falta decir con palabras propias: una lista de textos, si existe. Salen subrayados con puntos al editar.
+const LISTA = path.join(RAIZ, 'notas', 'por-revisar.json'), porRevisar = new Set(process.env.EDITAR && existsSync(LISTA) ? JSON.parse(readFileSync(LISTA, 'utf8')) : []);
 
 export function editable(html, { raiz, ruta }) {
   const usados = {};
@@ -162,7 +164,7 @@ export function editable(html, { raiz, ruta }) {
       return `<x-t n="${id}">`;
     })));
   const paginas = [['', 'Portada'], ...sitio.navegacion.map((p) => [p.ruta, p.texto.replace(MARCAS, '')])];
-  const datos = JSON.stringify({ raiz, ruta, paginas, textos: usados }).replace(/</g, '\\u003c');
+  const datos = JSON.stringify({ raiz, ruta, paginas, textos: usados, revisar: Object.keys(usados).filter((id) => porRevisar.has(usados[id])) }).replace(/</g, '\\u003c');
   return cuerpo.replace('</head>', () => `<link rel="stylesheet" href="${raiz}editar/editar.css">\n</head>`)
     .replace('</body>', () => `<script type="application/json" id="textos">${datos}</script>\n<script type="module" src="${raiz}editar/editar.js"></script>\n</body>`);
 }
