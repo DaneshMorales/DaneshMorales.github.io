@@ -6,10 +6,11 @@ import { articulos } from '../contenido/publicaciones.mjs';
 import { oportunidades } from '../contenido/recursos.mjs';
 import { textosEstudiantes } from '../contenido/textos-estudiantes.mjs';
 import { plazo, vencida } from './componentes.mjs';
-import { dosEsferas, dosQubits } from './graficos.mjs';
+import { dosEsferas, dosQubits, unQubit } from './graficos.mjs';
 import { rosca } from './graficos-carreras.mjs';
 
-const adorno = (svg) => svg.replace(/<title.*?<\/desc>/s, '').replace(/ role="img" aria-labelledby="[^"]*"/, '');
+const adorno = (svg, recorte) => svg.replace(/<title.*?<\/desc>/s, '').replace(/<text.*?<\/text>/gs, '').replace(/ role="img" aria-labelledby="[^"]*"/, '')
+  .replace(/viewBox="[^"]*"/, (v) => (recorte ? `viewBox="${recorte}"` : v));
 const sinTexto = { titulo: '', descripcion: '' };
 
 // Los artículos de cada año, en columnas
@@ -24,16 +25,15 @@ const proxima = () => {
   return abiertas.length ? `<div class="proxima" data-proxima><p>${textosEstudiantes.convocatorias.proxima}</p>${abiertas.map((o, i) => `<div${i ? ' hidden' : ''}><p class="proxima__nombre"${o.lang ? ` lang="${o.lang}"` : ''}>${o.nombre}</p>${plazo(o)}</div>`).join('')}</div>` : '';
 };
 
-const dibujo = (html, clase = '') => `<div class="puerta__dibujo${clase}" aria-hidden="true">${html}</div>`;
 const dibujos = {
-  'por-que/': () => dibujo(columnas(), ' puerta__dibujo--columnas'),
-  'carreras/': () => dibujo(adorno(rosca(sinTexto))),
-  'temas/': () => dibujo(adorno(dosEsferas(sinTexto))),
-  'estudiantes/': proxima,
-  'propuesta/': () => dibujo(adorno(dosQubits({ ...sinTexto, rotulos: { barrera: '', silicio: '', escala: '' } })), ' puerta__dibujo--noche'),
+  'por-que/': columnas,
+  'carreras/': () => adorno(rosca(sinTexto), '62 4 356 290'),
+  'temas/': () => adorno(dosEsferas(sinTexto)),
+  'estudiantes/': () => adorno(unQubit(sinTexto), '30 0 200 222'),
+  'propuesta/': () => adorno(dosQubits({ ...sinTexto, rotulos: { barrera: '', silicio: '', escala: '' } })),
 };
 
 export function puerta(ctx, ruta, extra = '') {
   const { texto, resumen } = navegacion.find((p) => p.ruta === ruta);
-  return `<div class="puerta">${dibujos[ruta]()}<div><h3><a href="${ctx.raiz}${ruta}">${texto}</a></h3><p>${resumen}</p>${extra}</div></div>`;
+  return `<div class="puerta"><div class="puerta__dibujo" data-de="${ruta.slice(0, -1)}" aria-hidden="true">${dibujos[ruta]()}</div><div><h3><a href="${ctx.raiz}${ruta}">${texto}</a></h3><p>${resumen}</p>${ruta === 'estudiantes/' ? proxima() : ''}${extra}</div></div>`;
 }

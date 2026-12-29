@@ -2,7 +2,7 @@
 
 import { textosPorQue as t } from '../../contenido/textos-por-que.mjs';
 import * as publicaciones from '../../contenido/publicaciones.mjs';
-import { indice, masDatos, botonRepetir, columnas, miles } from '../componentes.mjs';
+import { indice, leerMas, botonRepetir, columnas, miles } from '../componentes.mjs';
 import { mapaMundo, vistasMundo, pais } from '../graficos.mjs';
 import { TRAMOS } from '../../estatico/js/mundo.js';
 import { conRaiz, parrafos, enlace, esc } from '../utilidades.mjs';
@@ -95,7 +95,7 @@ export function render(ctx) {
   <h2 id="${id}">${titulo}</h2>
   ${antes}
   ${parrafos(texto, ctx)}
-  ${masDatos(parrafos(mas, ctx))}
+  ${leerMas(parrafos(mas, ctx))}
   ${despues}
 </section>`;
   const cuerpo = `<div class="caja">

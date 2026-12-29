@@ -39,16 +39,14 @@ ${c.pasos.map((k) => `<li data-paso>${k}</li>`).join('\n')}
 
 <section class="seccion" aria-labelledby="para-estudiantes">
   <h2 id="para-estudiantes">${t.puertas.estudiantes}</h2>
-  <div class="puertas">
+  <div class="ancho puertas">
 ${navegacion.filter((p) => p.ruta !== 'propuesta/').map((p) => puerta(ctx, p.ruta)).join('\n')}
   </div>
 </section>
 
 <section class="seccion" aria-labelledby="para-universidades">
   <h2 id="para-universidades">${t.puertas.universidades}</h2>
-  <div class="puertas">
-${puerta(ctx, 'propuesta/', ctx.materiales.has(pdf) ? `<p class="nota"><a href="${ctx.raiz}${pdf}">${propuesta.pdf}</a> (PDF)</p>` : '')}
-  </div>
+  ${puerta(ctx, 'propuesta/', ctx.materiales.has(pdf) ? `<p class="nota"><a href="${ctx.raiz}${pdf}">${propuesta.pdf}</a> (PDF)</p>` : '')}
 </section>
 
 <section class="seccion" aria-labelledby="integrantes">

@@ -3,7 +3,7 @@
 // Cada cifra está comprobada en la fuente que se enlaza (25 de diciembre de 2026). Las de publicaciones
 // salen de publicaciones.mjs: al añadir un año hay que revisar este texto.
 //
-// `mas` es lo que se ve al pulsar «Más datos».
+// `mas` es lo que se ve al pulsar «Leer más».
 
 export const textosPorQue = {
   titulo: 'Por qué estudiar computación e información cuántica',

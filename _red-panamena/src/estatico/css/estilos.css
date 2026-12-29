@@ -131,21 +131,29 @@ figure { margin: 0; }
 .mando__boton { min-height: 2.6rem; padding: .35rem .95rem; border: 1.5px solid var(--azul); border-radius: 4px; background: none; color: var(--azul); font: 700 1.08rem/1.2 var(--sans); cursor: pointer; }
 .mando__boton:hover { background: var(--azul); color: #fff; }
 
-/* Puertas: el dibujo de una página, su nombre y una frase. Se puede pulsar en cualquier parte. */
-.puertas { display: grid; gap: 2.8rem 3.5rem; }
-.puerta { position: relative; max-width: 24rem; }
-.puerta h3 { font-size: 1.65rem; margin-bottom: .2em; }
+/* Puertas: el dibujo de una página, su nombre y una frase. Se puede pulsar en cualquier parte. El dibujo va a la
+   izquierda; donde hay sitio para varias en fila, va encima. */
+.puerta { position: relative; display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0 1.2rem; align-items: start; }
+.puerta h3 { font-size: 1.65rem; margin-bottom: .15em; }
 .puerta h3 a::after { content: ""; position: absolute; inset: 0; }
+.puerta:hover h3 a { text-decoration-line: underline; text-decoration-thickness: 2px; }
 .puerta p { margin: 0; }
 .puerta .nota { position: relative; margin-top: .4rem; }
-.puerta:hover h3 a { text-decoration-line: underline; text-decoration-thickness: 2px; }
-.puerta__dibujo, .proxima { height: 9.5rem; margin-bottom: 1rem; }
-.puerta__dibujo svg { display: block; height: 100%; width: auto; max-width: 100%; }
-.puerta__dibujo--columnas svg { fill: var(--azul); }
-.puerta__dibujo--noche { background: var(--noche); border-radius: 4px; overflow: hidden; width: fit-content; }
-.proxima { padding: .75rem 0 0; border-top: 3px solid var(--rojo); font: 400 1.1rem/1.35 var(--sans); color: var(--gris); }
-.proxima__nombre { font: 800 1.35rem/1.2 var(--serif); color: var(--tinta); margin: .1rem 0 .2rem; }
-@media (min-width: 40rem) { .puertas { grid-template-columns: 1fr 1fr; } }
+.puerta__dibujo { padding-top: .35rem; }
+.puerta__dibujo svg { display: block; width: 100%; height: auto; }
+.puerta__dibujo[data-de="por-que"] { fill: var(--azul); }
+.puerta__dibujo[data-de="propuesta"] svg { background: var(--noche); border-radius: 4px; }
+.puertas { display: grid; gap: 2rem 2.6rem; }
+.proxima { margin-top: .7rem; font: 400 1.1rem/1.35 var(--sans); color: var(--gris); }
+.proxima__nombre { font-weight: 700; color: var(--tinta); }
+@media (min-width: 40rem) {
+  .puerta { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 2.4rem; }
+  .puertas { grid-template-columns: 1fr 1fr; }
+  .puertas .puerta { display: block; }
+  .puertas .puerta__dibujo { height: 8.6rem; padding: 0; margin-bottom: 1rem; }
+  .puertas .puerta__dibujo svg { width: auto; max-width: 100%; height: 100%; }
+}
+@media (min-width: 62rem) { .puertas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Lo que se lee solo si se quiere */
 .mas { max-width: var(--columna); margin: 0 0 1.4rem; }
@@ -154,7 +162,8 @@ figure { margin: 0; }
 .mas > summary::after { content: ""; width: .45rem; height: .45rem; border: solid; border-width: 0 2.5px 2.5px 0; transform: translateY(-.12rem) rotate(45deg); }
 .mas[open] > summary::after { transform: translateY(.1rem) rotate(225deg); }
 .mas > summary:hover { text-decoration: underline; text-underline-offset: .15em; }
-.mas > p { margin: .4rem 0 0; }
+.mas > :not(summary) { margin: .4rem 0 0; }
+.mas > * + :not(summary) + :not(summary) { margin-top: 1.1rem; }
 .banda .mas > summary { color: #b5c8ff; }
 
 /* Panamá hecho de puntos: la red de qubits de la portada */
@@ -285,23 +294,27 @@ figure { margin: 0; }
 }
 
 /* «Por carrera». El nombre de la universidad va debajo del de la carrera. */
-.casa { display: block; margin-top: .4rem; font: 500 1.15rem/1.3 var(--sans); letter-spacing: 0; color: var(--gris); }
+.carreras { margin-top: clamp(2rem, 4vw, 3.2rem); }
+.casa { display: block; text-wrap: wrap; margin-top: .4rem; font: 500 1.15rem/1.3 var(--sans); letter-spacing: 0; color: var(--gris); }
 /* Las tres carreras: los nombres al margen y, a la derecha, la que se escogió. En teléfonos, los nombres van en fila. */
-.carreras__cual ul { display: flex; gap: 0 1.6rem; margin: 0 0 2rem; padding: 0; list-style: none; border-bottom: 1px solid var(--linea); }
+.carreras__cual ul { display: flex; gap: 0 min(1.6rem, 5vw); margin: 0 0 2rem; padding: 0; list-style: none; border-bottom: 1px solid var(--linea); }
 .carreras__cual li { margin: 0; }
-.carreras__cual a { display: block; padding: .3rem 0 .45rem; margin-bottom: -1px; border-bottom: 4px solid transparent; font: 800 1.45rem/1.15 var(--serif); letter-spacing: -.012em; }
+.carreras__cual a { display: block; padding: .3rem 0 .45rem; margin-bottom: -1px; border-bottom: 4px solid transparent; font: 800 min(1.45rem, 6.6vw)/1.15 var(--serif); letter-spacing: -.012em; }
 .carreras__cual a:hover { text-decoration: none; border-color: #c4d1ee; }
+.carreras__cual .accesos { gap: .2rem 1.6rem; margin: -.9rem 0 2rem; border: 0; }
+.carreras__cual .accesos a { padding: 0; border: 0; font: 700 1.12rem/1.4 var(--sans); letter-spacing: 0; }
 .carreras__cual [aria-selected="true"] { color: var(--tinta); border-color: var(--azul) !important; }
 .carrera + .carrera { margin-top: 5rem; }
 .carrera > :last-child { margin-bottom: 0; }
 .de-una-en-una .carrera { margin-top: 0; }
 .de-una-en-una .carrera__nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.de-una-en-una .carrera > h2 { margin-bottom: .5rem; font-size: 1.15rem; }
+.de-una-en-una .carrera > h2 { max-width: none; margin-bottom: .5rem; font-size: 1.15rem; }
 .de-una-en-una .casa { margin: 0; }
 @media (min-width: 62rem) {
   .carreras__cual { grid-column: 1; position: sticky; top: calc(var(--pestanas) + 1.6rem); }
   .carreras__cual ul { display: grid; gap: .5rem; margin: 0; border: 0; }
   .carreras__cual a { display: inline-block; margin: 0; font-size: 1.95rem; }
+  .carreras__cual .accesos { gap: .2rem; margin-top: 1.6rem; }
 }
 /* Los tres pasos de una animación: se enciende el que se está viendo. */
 .momentos { display: grid; gap: .5rem; max-width: var(--columna); margin: 0; padding: 0; list-style: none; counter-reset: paso; font: 400 1.17rem/1.4 var(--sans); color: var(--gris); }
@@ -319,6 +332,7 @@ figure { margin: 0; }
 .paulis li { margin: 0; text-align: center; transition: color .3s; }
 .paulis b { display: block; margin-bottom: .1rem; font: 800 1.9rem/1.2 var(--serif); }
 .matriz { display: inline-grid; grid-template-columns: repeat(2, 1.35em); gap: 0 .15em; padding: .1em .3em; border-inline: 2px solid; border-radius: 1em / 50%; font: 500 1.25rem/1.4 var(--sans); }
+@media (max-width: 22rem) { .paulis { gap: .3rem; } .matriz { font-size: 1.1rem; } }
 .paulis__que { display: block; margin-top: .35rem; font: 400 1.05rem/1.2 var(--sans); }
 .paulis .es-actual { color: var(--tinta); }
 .paulis .es-actual b { color: var(--azul); }
@@ -531,9 +545,8 @@ figure { margin: 0; }
 @media (min-width: 62rem) {
   .desplegable--tema > summary { display: grid; grid-template-columns: var(--margen-titulo) minmax(0, 1fr); column-gap: 4rem; }
   .desplegable--tema > .desplegable__cuerpo { margin-left: calc(var(--margen-titulo) + 4rem); }
-  .desplegable--plazo .plazo { padding-top: .2rem; }
+  .desplegable--plazo .plazo { padding-top: .2rem; max-width: 16rem; }
 }
-.desplegable--plazo .plazo { max-width: 16rem; }
 .capitulos { padding: 0; list-style: none; max-width: var(--columna); }
 .capitulos li { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: .3rem; margin: 0; border-top: 1px solid var(--linea); }
 
@@ -589,7 +602,8 @@ main, .cierre { overflow-x: clip; }
   .menu { view-transition-name: pestanas; }
 
   .espera { opacity: 0; }
-  :where(.portada > :not(h1), .portada + .seccion > :not(h2, .razon), .heroe figcaption) { animation: subir .8s cubic-bezier(.2, .75, .25, 1) .25s backwards; }
+  /* Si se llega por un enlace a una parte, no: el navegador mediría mal a dónde bajar. */
+  :where(html:not(:has(:target)) :is(.portada > :not(h1), .portada + .seccion:not(.carreras) > :not(h2, .razon), .heroe figcaption)) { animation: subir .8s cubic-bezier(.2, .75, .25, 1) .25s backwards; }
   .espera { animation: none; }
   .llega { animation: subir .65s cubic-bezier(.2, .75, .25, 1) calc(var(--turno, 0) * 70ms) backwards; }
 
@@ -683,8 +697,9 @@ main, .cierre { overflow-x: clip; }
   html { font-size: 8.4pt; }
   body { font-size: 1.25rem; }
   h1 { font-size: 3rem; }
-  .menu, .saltar, .boton, .indice, .accesos, .siguiente, .mapa-sitio, .carreras__cual, .mando, .marco canvas, .r-viajero, .desplegable > summary::after { display: none; }
+  .menu, .saltar, .boton, .indice, .accesos, .siguiente, .mapa-sitio, .carreras__cual, .mas > summary, .pregunta-afuera, .mando, .marco canvas, .r-viajero, .desplegable > summary::after { display: none; }
   .con-lienzo .fijo { display: inline !important; }
+  .de-una-en-una .carrera__nombre { position: static; clip-path: none; font: 800 2.4rem/1.1 var(--serif); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .espera, .fila.espera > * { opacity: 1 !important; }
   .fila.espera { border-color: var(--linea) !important; }

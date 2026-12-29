@@ -4,7 +4,8 @@
 import { textosCarreras as t } from '../../contenido/textos-carreras.mjs';
 import { citas, definiciones } from '../../contenido/citas.mjs';
 import { temas } from '../../contenido/temas.mjs';
-import { indice, botonPausa } from '../componentes.mjs';
+import { navegacion } from '../../contenido/sitio.mjs';
+import { leerMas, botonPausa } from '../componentes.mjs';
 import * as dibujos from '../graficos-carreras.mjs';
 import { conRaiz, parrafos, enlace, esc } from '../utilidades.mjs';
 
@@ -98,21 +99,22 @@ function computadora(m) {
 
 export function render(ctx) {
   const { matematica: mat, fisica, computadoras: comp, ingenieria: ing, profesores } = t;
+  // Las tres carreras y, aparte, lo que es para todas
+  const { partes } = navegacion.find((p) => p.ruta === ruta), parte = ([id, nombre]) => `<li><a href="#${id}">${nombre}</a></li>`;
   const cuerpo = `<div class="caja">
 <div class="portada">
   <h1>${t.encabezado}</h1>
   <p class="entrada">${conRaiz(t.entrada, ctx)}</p>
-  ${indice(ctx)}
 </div>
 
 <div class="seccion carreras" data-carreras>
-<nav class="carreras__cual" aria-label="Carreras"><ul>${['matematica', 'fisica', 'ingenieria'].map((id) => `<li><a href="#${id}">${t[id].titulo}</a></li>`).join('')}</ul></nav>
+<nav class="carreras__cual" aria-label="En esta página"><ul>${partes.slice(0, 3).map(parte).join('')}</ul><ul class="accesos">${partes.slice(3).map(parte).join('')}</ul></nav>
 <div>
 ${carrera('matematica', mat, `${mat.materias.map((m) => `<div class="razon">
   <h3>${m.materia}</h3>
   ${figura(m.figura)}
   <p>${conRaiz(m.idea ? tema(m.idea, ctx).idea : m.texto, ctx)}</p>
-  ${citar(m.citas)}
+  ${leerMas(citar(m.citas))}
   <p class="nota">${t.rotulos.tesis}: ${m.temas.map((s) => tema(s, ctx).enlace).join('; ')}.</p>
   ${definir(m.definiciones)}
   </div>`).join('\n  ')}
@@ -130,9 +132,9 @@ ${carrera('ingenieria', ing, `<div class="razon">
   </div>
   <div class="razon" id="nevera">
   <h3>${ing.figura.materia}</h3>
-  ${citar(ing.figura.citas)}
-  <p>${conRaiz(ing.figura.texto, ctx)}</p>
   ${figura(ing.figura)}
+  <p>${conRaiz(ing.figura.texto, ctx)}</p>
+  ${leerMas(citar(ing.figura.citas))}
   ${definir(ing.figura.definiciones)}
   </div>
   ${empezar(ing.temas, ctx)}`, ctx)}

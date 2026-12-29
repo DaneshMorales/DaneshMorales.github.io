@@ -34,7 +34,8 @@ const ir = () => {
   const destino = document.getElementById(decodeURIComponent(location.hash.slice(1))), k = carreras.findIndex((c) => c.contains(destino));
   if (!destino || k < 0) return;
   elegir(k);
-  destino.scrollIntoView();
+  // Si el enlace es el de la carrera, se ven también las otras dos, para poder cambiar.
+  (destino.closest('h2') ? caja : destino).scrollIntoView();
 };
 elegir(0);
 ir();

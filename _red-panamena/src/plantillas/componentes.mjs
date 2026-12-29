@@ -9,7 +9,7 @@ import { esc, enlace, unir } from './utilidades.mjs';
 export const indice = (ctx) => `<nav class="indice" aria-labelledby="en-esta-pagina"><p id="en-esta-pagina">En esta página</p><ul class="accesos">${navegacion.find((p) => p.ruta === ctx.ruta).partes.map(([id, nombre]) => `<li><a href="#${id}">${nombre}</a></li>`).join('')}</ul></nav>`;
 
 // --- Lo esencial a la vista y lo demás plegado -----------------------------------------
-export const masDatos = (html) => (html ? `<details class="mas"><summary>Más datos</summary>${html}</details>` : '');
+export const leerMas = (html) => (html ? `<details class="mas"><summary>Leer más</summary>${html}</details>` : '');
 
 // --- Plazo de una convocatoria ------------------------------------------------------
 // Si la página se compila después del plazo, sale ya como vencida; si vence después, lo cambia js/sitio.js.
@@ -17,7 +17,9 @@ export const vencida = (o) => Boolean(o.cierre) && new Date().toISOString().slic
 export const plazo = (o) => {
   if (!o.estado) return '';
   const datos = o.cierre && !vencida(o) ? ` data-cierre="${o.cierre}" data-cerrado="${esc(o.estadoCerrado)}"` : '';
-  return `<p class="plazo${vencida(o) || o.cerrada ? ' es-cerrada' : ''}"${datos}>${vencida(o) ? o.estadoCerrado : o.estado}</p>`;
+  // La hora no se parte al final de una línea
+  const cuando = o.estado.replace(/(\d:\d\d) ([ap])\. m\./, '$1&nbsp;$2.&nbsp;m.');
+  return `<p class="plazo${vencida(o) || o.cerrada ? ' es-cerrada' : ''}"${datos}>${vencida(o) ? o.estadoCerrado : cuando}</p>`;
 };
 
 // --- Fuentes numeradas -----------------------------------------------------------

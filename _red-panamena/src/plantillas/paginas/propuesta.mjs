@@ -3,7 +3,7 @@
 import { propuesta as t } from '../../contenido/propuesta.mjs';
 import { sitio } from '../../contenido/sitio.mjs';
 import { fuentes } from '../../contenido/fuentes.mjs';
-import { crearCitas, indice, masDatos, barras, suma, botonPausa } from '../componentes.mjs';
+import { crearCitas, indice, leerMas, barras, suma, botonPausa } from '../componentes.mjs';
 import { transistor, dosQubits, mapaRed } from '../graficos.mjs';
 import { conRaiz, esc, tamanoArchivo } from '../utilidades.mjs';
 
@@ -59,7 +59,7 @@ ${['gana', 'poner'].map((k) => `<section class="seccion" aria-labelledby="${k}">
 <section class="seccion" aria-labelledby="talento">
   <h2 id="talento">${t.talento.titulo}</h2>
   ${p(t.talento.texto)}
-  ${masDatos(p(t.talento.mas))}
+  ${leerMas(p(t.talento.mas))}
   ${p(t.talento.comparacion)}
   <figure class="comparacion" data-animacion="barras" data-desde="${g.desde}" data-max="${mayor}">
     <p class="comparacion__titulo">${g.titulo}, ${g.desde}–<span data-anio>${g.hasta}</span>${x(g.fuente)}</p>
@@ -96,7 +96,7 @@ ${t.yaHay.lista.map((k) => `<div><h3>${k.titulo}</h3><p>${x(k.texto)}</p></div>`
           <output for="barrera" aria-live="off"${Object.entries(q.estados).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>${q.estados.guarda}</output>
         </div>
         <p>${x(q.leyenda)}</p>
-        ${masDatos(p(q.nota))}
+        ${leerMas(p(q.nota))}
       </figcaption>
     </figure>
   </div>

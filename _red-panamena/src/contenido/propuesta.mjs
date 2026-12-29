@@ -1,5 +1,5 @@
 // Textos de «La propuesta», escritos para profesores y autoridades (trato de usted).
-// Las citas [[clave]] remiten a fuentes.mjs. {{raiz}} es la raíz del sitio. `mas` es lo que se ve al pulsar «Más datos».
+// Las citas [[clave]] remiten a fuentes.mjs. {{raiz}} es la raíz del sitio. `mas` es lo que se ve al pulsar «Leer más».
 
 export const propuesta = {
   titulo: 'La propuesta',
