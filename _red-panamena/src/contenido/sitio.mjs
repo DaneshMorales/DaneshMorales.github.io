@@ -45,7 +45,7 @@ export const navegacion = [
   {
     ruta: 'oportunidades/', texto: 'Oportunidades para estudiantes', corto: 'Oportunidades', sigue: 'empezar/',
     resumen: 'Temas de tesis para matemática, física e ingeniería, y pasantías, escuelas y becas con sus fechas.',
-    partes: [['tesis', 'Qué te piden en una tesis'], ['matematica', 'Matemática'], ['fisica', 'Física'], ['ingenieria', 'Ingeniería'], ['convocatorias', 'Convocatorias'], ['otros', 'Fuera de la cuántica']],
+    partes: [['matematica', 'Matemática'], ['fisica', 'Física'], ['ingenieria', 'Ingeniería'], ['tesis', 'Qué te piden en una tesis'], ['convocatorias', 'Convocatorias'], ['otros', 'Fuera de la cuántica']],
   },
   {
     ruta: 'empezar/', texto: 'Cómo empezar', corto: 'Empezar',

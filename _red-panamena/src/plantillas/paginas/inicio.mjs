@@ -13,7 +13,7 @@ export const ruta = '';
 // Ciudades y líneas del mapa de la red. En Colón, Penonomé, Azuero, Santiago y David hay sedes de la UP y de la UTP.
 const red = {
   ciudades: {
-    panama: { nombre: 'Panamá', en: [8.98, -79.53], dx: 4, dy: 36 },
+    panama: { nombre: 'Panamá', en: [8.98, -79.53], dx: 24, dy: 34 },
     colon: { nombre: 'Colón', en: [9.355, -79.90], dx: -16, dy: -14, ancla: 'end' },
     penonome: { nombre: 'Penonomé', en: [8.515, -80.36], dx: 18, dy: 19 },
     chitre: { nombre: 'Chitré', en: [7.965, -80.43], dx: 18, dy: 4 },

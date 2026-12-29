@@ -9,7 +9,7 @@ export const textosEmpezar = {
     titulo: 'Cuéntanos de ti',
     texto: [
       'Puedes contactarte con nosotros: cuéntanos acerca de tus intereses y nosotros te podemos orientar.',
-      'También somos estudiantes, así que vemos cada caso según el tiempo que tengamos. No podemos prometerte una publicación, una admisión, dinero ni reconocimiento académico.',
+      'También somos estudiantes, así que vemos cada caso según el tiempo que tengamos.',
     ],
     externo: 'Llenar el formulario', // el botón, si `formulario` lleva una dirección en sitio.mjs
     // Lo que se lee si el navegador no tiene JavaScript
@@ -26,7 +26,7 @@ export const textosEmpezar = {
     enviar: { whatsapp: 'Enviar por WhatsApp', correo: 'Enviar por correo', copiar: 'Copiar el mensaje' },
     listo: '¿No se abrió? Copia el mensaje y mándalo a',
     copiado: 'Copiado.',
-    privacidad: 'Esta página no guarda lo que escribes. El mensaje le llega a Danesh, y lo leemos Danesh y Marc para poder orientarte.',
+    privacidad: 'Esta página no guarda lo que escribes. El mensaje le llega a Danesh, y lo leemos Danesh y Marc para poder orientarte. No podemos prometerte una publicación, una admisión ni dinero.',
     // Cómo empieza el mensaje, y su última línea
     saludo: 'Hola. Quiero saber más de la Red Panameña de Computación e Información Cuántica.',
     adjunto: 'Currículum: lo adjunto.',

@@ -7,6 +7,15 @@ export const textosOportunidades = {
   entrada:
     'Queremos comenzar esta iniciativa reclutando estudiantes de licenciatura o maestría de universidades nacionales que tengan interés o curiosidad por las ciencias cuánticas. Una gran manera de comenzar es escribir una tesis sobre estos temas: con la aprobación de un profesor asesor de tu universidad, nosotros podemos acompañarte como asesores externos. Si te interesan estos temas y no quieres hacer una tesis, también puedes <a href="#contacto">escribirnos</a>.',
 
+  proyectos: {
+    titulo: 'Posibles proyectos de tesis',
+    texto: ['Aquí tenemos posibles proyectos de tesis para estudiantes panameños, basados en sus carreras e intereses. Lo bueno de la investigación en computación e información cuántica es que no se necesita un laboratorio ni materiales.'],
+    pdf: 'PDF de temas de investigación',
+    escoge: 'Escoge tu carrera',
+    primero: 'Buen primer tema',
+    rotulos: { sintesis: 'Como síntesis', investigacion: 'Como investigación', necesitas: 'Necesitas' },
+  },
+
   tesis: {
     titulo: 'Qué te piden en una tesis',
     texto: ['Esto dicen los reglamentos de la Universidad de Panamá (UP) y de la Universidad Tecnológica (UTP). Cada facultad tiene además el suyo, así que confírmalo con tu profesor asesor.'],
@@ -24,16 +33,7 @@ export const textosOportunidades = {
         texto: 'Al final expones tu trabajo en público ante un tribunal de tres profesores, que te hacen preguntas. En la UTP lo preside tu asesor, y hay <a href="https://fisc.utp.ac.pa/sites/fisc.utp.ac.pa/files/pdf/Instructivo%20Completo%20de%20Trabajo%20de%20Graduaci%C3%B3n.pdf">hasta una hora para exponer y otra para responder</a>.',
       },
     ],
-    profesores: 'Si eres profesor y te gustaría asesorar uno de estos temas, <a href="#contacto">escríbenos</a> también.',
-  },
-
-  proyectos: {
-    titulo: 'Posibles proyectos de tesis',
-    texto: ['Aquí tenemos posibles proyectos de tesis para estudiantes panameños, basados en sus carreras e intereses. Lo bueno de la investigación en computación e información cuántica es que no se necesita un laboratorio ni materiales.'],
-    pdf: 'PDF de temas de investigación',
-    escoge: 'Escoge tu carrera',
-    primero: 'Buen primer tema',
-    rotulos: { sintesis: 'Como síntesis', investigacion: 'Como investigación', necesitas: 'Necesitas' },
+    profesores: 'Si eres profesor y te gustaría asesorar una tesis en estos temas, <a href="#contacto">escríbenos</a> también.',
   },
 
   figuras: {

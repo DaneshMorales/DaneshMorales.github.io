@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { sitio, anteriores } from '../src/contenido/sitio.mjs';
 import { textosPorQue } from '../src/contenido/textos-por-que.mjs';
 import * as publicaciones from '../src/contenido/publicaciones.mjs';
+import { documentos, huella } from './pdf/hojas.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.resolve(RAIZ, process.env.SALIDA || 'dist');
@@ -95,6 +96,12 @@ for (const [de, [destino, partes = {}]] of Object.entries(anteriores)) for (cons
     `se multiplicaron por ${veces(articulos)}`, `todas las ciencias juntas, por ${veces(todas)}`, `${total} en ${anio}`, `en ${anio}, ${cuantos}`,
     `recibieron ${monto} millones`, `${monto} en ${dinero.desde + dinero.serie.length - 1}`,
   ]);
+}
+
+// Un PDF no cambia solo: avisa si sus textos ya no son los que tenía cuando se hizo.
+{
+  const hechos = JSON.parse(await readFile(path.join(RAIZ, 'scripts/pdf/hechos.json'), 'utf8').catch(() => '{}'));
+  for (const [clave, d] of Object.entries(documentos)) if (hechos[clave] !== huella(clave)) avisos.push(`${d.archivo}: sus textos cambiaron. Vuelve a hacerlo con npm run pdf`);
 }
 
 if (externos) {

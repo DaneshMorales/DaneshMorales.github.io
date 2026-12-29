@@ -1,4 +1,4 @@
-// /oportunidades/ — qué es una tesis, los proyectos por carrera, las convocatorias e ideas de otras áreas (trato de tú).
+// /oportunidades/ — los proyectos por carrera, qué te piden en una tesis, las convocatorias e ideas de otras áreas (trato de tú).
 
 import { temas, grupos, otros } from '../../contenido/temas.mjs';
 import { oportunidades } from '../../contenido/recursos.mjs';
@@ -75,17 +75,10 @@ export function render(ctx) {
   ${indice(ctx)}
 </div>
 
-<section class="seccion" aria-labelledby="tesis">
-  <h2 id="tesis">${t.tesis.titulo}</h2>
-  ${parrafos(t.tesis.texto, ctx)}
-${t.tesis.lista.map((k) => `  <div class="punto"><h3>${k.titulo}</h3>${parrafos(k.texto, ctx)}</div>`).join('\n')}
-</section>
-
 <section class="seccion" aria-labelledby="proyectos">
   <h2 id="proyectos">${t.proyectos.titulo}</h2>
   ${parrafos(t.proyectos.texto, ctx)}
-  ${ctx.materiales.has(GUIA) ? `<p class="nota"><a href="${ctx.raiz}${GUIA}">${t.proyectos.pdf}</a> (${tamanoArchivo(ctx.materiales.get(GUIA))})</p>` : ''}
-  <p class="nota">${conRaiz(t.tesis.profesores, ctx)}</p>
+  ${ctx.materiales.has(GUIA) ? `<p class="botones"><a class="boton" href="${ctx.raiz}${GUIA}">${t.proyectos.pdf}</a> <span class="nota">${tamanoArchivo(ctx.materiales.get(GUIA))}</span></p>` : ''}
 </section>
 
 <div class="seccion carreras" data-carreras>
@@ -99,6 +92,13 @@ ${temas.filter((x) => x.grupo === g.clave).map((x) => tema(x, ctx)).join('\n')}
 </section>`).join('\n\n')}
 </div>
 </div>
+
+<section class="seccion" aria-labelledby="tesis">
+  <h2 id="tesis">${t.tesis.titulo}</h2>
+  ${parrafos(t.tesis.texto, ctx)}
+${t.tesis.lista.map((k) => `  <div class="punto"><h3>${k.titulo}</h3>${parrafos(k.texto, ctx)}</div>`).join('\n')}
+  <p class="nota">${conRaiz(t.tesis.profesores, ctx)}</p>
+</section>
 
 <section class="seccion" aria-labelledby="convocatorias">
   <h2 id="convocatorias">${t.convocatorias.titulo}</h2>
