@@ -21,7 +21,7 @@ const pista = (id) => (k[id].pista ? `<span class="campo__pista" id="${id}-pista
 const datos = (id) => `id="${id}" name="${id}" data-rotulo="${esc(k[id].nombre)}"${k[id].pista ? ` aria-describedby="${id}-pista"` : ''}`;
 const campo = (id, control, clase = '') => `<div class="campo${clase}"><label for="${id}">${k[id].nombre}</label>${pista(id)}${control}</div>`;
 
-const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.stringify({ telefono: contacto.telefono, correo: contacto.correo, asunto: contacto.asunto, saludo: c.saludo, adjunto: c.adjunto }))}" hidden>
+const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.stringify({ telefono: contacto.telefono, correo: contacto.correo, asunto: contacto.asunto, saludo: c.saludo }))}" hidden>
     ${campo('nombre', `<input ${datos('nombre')} type="text" autocomplete="name" required>`, ' campo--ancho')}
     ${campo('universidad', `<input ${datos('universidad')} type="text" list="universidades" autocomplete="organization" required><datalist id="universidades">${k.universidad.opciones.map((o) => `<option value="${esc(o)}"></option>`).join('')}</datalist>`, ' campo--ancho')}
     ${campo('carrera', `<input ${datos('carrera')} type="text" required>`)}
@@ -31,7 +31,6 @@ const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.s
     <p class="campo--ancho">${c.curriculum}</p>
     <p class="botones campo--ancho"><button class="boton boton--lleno" type="submit" value="whatsapp">${c.enviar.whatsapp}</button> <button class="boton" type="submit" value="correo">${c.enviar.correo}</button></p>
     <p class="formulario__listo campo--ancho" role="status" data-listo hidden>${c.listo} ${contacto.telefono.replaceAll(' ', '&nbsp;')} o a ${esc(contacto.correo)}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></p>
-    <p class="nota campo--ancho">${c.privacidad}</p>
   </form>`;
 
 export function render(ctx) {

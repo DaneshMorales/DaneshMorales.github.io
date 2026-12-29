@@ -1,7 +1,7 @@
 // Dos brazos que hacen el mismo movimiento en el mismo tiempo: articulación por articulación y por la geodésica.
 
-import { lienzo, suave } from './lienzo.js?v=a92f3013fc';
-import { caminos, puntos, energia } from './brazo-fisica.js?v=a92f3013fc';
+import { lienzo, suave } from './lienzo.js?v=6a28308890';
+import { caminos, puntos, energia } from './brazo-fisica.js?v=6a28308890';
 
 const GRIS = '#7c8596', AZUL = '#1547b0', TINTA = '#15181f', ESCALA = 58, BASE = 150, IDA = 2.8, PAUSA = 1.1, BARRA = 200;
 

@@ -13,7 +13,7 @@ export const textosEmpezar = {
     ],
     externo: 'Llenar el formulario', // el botón, si `formulario` lleva una dirección en sitio.mjs
     // Lo que se lee si el navegador no tiene JavaScript
-    sin: 'Escríbenos con tu nombre completo, tu universidad y tu carrera, tu nivel de inglés, tu índice académico, lo que te interesa y tu currículum en PDF.',
+    sin: 'Escríbenos con tu nombre completo, tu universidad y tu carrera, tu nivel de inglés, tu índice académico y lo que te interesa. Si quieres, adjunta tu currículum en PDF.',
     campos: {
       nombre: { nombre: 'Nombre completo' },
       universidad: { nombre: 'Universidad donde estudias o estudiaste', opciones: ['Universidad de Panamá', 'Universidad Tecnológica de Panamá', 'Universidad Autónoma de Chiriquí', 'Universidad Santa María La Antigua'] },
@@ -22,14 +22,12 @@ export const textosEmpezar = {
       indice: { nombre: 'Índice académico', pista: 'Déjalo en blanco si todavía no tienes.' },
       interes: { nombre: '¿Qué te interesa?', pista: 'Un tema de tesis, una materia que te gustó o una pregunta.' },
     },
-    curriculum: 'Al enviar se abre tu WhatsApp o tu correo con el mensaje listo. Antes de mandarlo, adjunta tu currículum en PDF.',
+    curriculum: 'Al enviar se abre tu WhatsApp o tu correo con el mensaje listo. Si quieres, adjunta tu currículum en PDF antes de mandarlo.',
     enviar: { whatsapp: 'Enviar por WhatsApp', correo: 'Enviar por correo', copiar: 'Copiar el mensaje' },
     listo: '¿No se abrió? Copia el mensaje y mándalo a',
     copiado: 'Copiado.',
-    privacidad: 'Esta página no guarda lo que escribes. El mensaje le llega a Danesh, y lo leemos Danesh y Marc para poder orientarte. No podemos prometerte una publicación, una admisión ni dinero.',
-    // Cómo empieza el mensaje, y su última línea
+    // Cómo empieza el mensaje
     saludo: 'Hola. Quiero saber más de la Red Panameña de Computación e Información Cuántica.',
-    adjunto: 'Currículum: lo adjunto.',
   },
 
   recursos: {

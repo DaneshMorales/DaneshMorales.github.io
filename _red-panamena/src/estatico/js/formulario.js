@@ -1,8 +1,8 @@
 // El formulario de «Cómo empezar». No manda ni guarda nada: con lo que se escribe arma un mensaje y abre WhatsApp o
-// el correo de quien lo llena, que lo revisa, adjunta su currículum y lo envía.
+// el correo de quien lo llena, que lo revisa y lo envía.
 
 document.querySelectorAll('[data-formulario]').forEach((formulario) => {
-  const { telefono, correo, asunto, saludo, adjunto } = JSON.parse(formulario.dataset.formulario);
+  const { telefono, correo, asunto, saludo } = JSON.parse(formulario.dataset.formulario);
   const listo = formulario.querySelector('[data-listo]'), copiar = formulario.querySelector('[data-copiar]');
   formulario.hidden = false;
   document.querySelectorAll('[data-sin-js]').forEach((p) => { p.hidden = true; });
@@ -10,7 +10,7 @@ document.querySelectorAll('[data-formulario]').forEach((formulario) => {
   // Un renglón por respuesta. Lo que quedó en blanco no sale.
   const mensaje = () => {
     const respuestas = [...new FormData(formulario)].map(([campo, valor]) => [formulario.querySelector(`[name="${campo}"]`).dataset.rotulo, valor.trim()]);
-    return `${saludo}\n\n${respuestas.filter(([, valor]) => valor).map(([rotulo, valor]) => `${rotulo.replace(/^¿|\?$/g, '')}: ${valor}`).join('\n')}\n\n${adjunto}`;
+    return `${saludo}\n\n${respuestas.filter(([, valor]) => valor).map(([rotulo, valor]) => `${rotulo.replace(/^¿|\?$/g, '')}: ${valor}`).join('\n')}`;
   };
 
   formulario.addEventListener('submit', (ev) => {

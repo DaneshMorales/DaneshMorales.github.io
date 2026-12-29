@@ -5,7 +5,7 @@
 // se buscan las parejas que suman la menor distancia (emparejamiento perfecto de peso mínimo) y se
 // corrige por el camino más corto. El error y la corrección forman lazos cerrados, que no dañan nada.
 
-import { lienzo, suave } from './lienzo.js?v=a92f3013fc';
+import { lienzo, suave } from './lienzo.js?v=6a28308890';
 
 // --- La red ---------------------------------------------------------------------------
 // Vecinos en diagonal de cada punto. `paso` es la separación horizontal entre columnas.
