@@ -499,7 +499,7 @@ figure { margin: 0; }
   .filas > * { display: grid; grid-template-columns: var(--margen-titulo) minmax(0, 1fr); column-gap: 4rem; }
   .filas .cuando, .filas .plazo { padding-top: .28rem; }
 }
-.seccion > .tras-lista { margin-top: 1.7rem; }
+.seccion > .pares + p { margin-top: 1.7rem; }
 
 /* Temas y recursos desplegables */
 .desplegable { max-width: 48rem; border-top: 1px solid var(--linea); }

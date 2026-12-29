@@ -5,6 +5,9 @@ import { contacto } from '../contenido/contacto.mjs';
 import { puerta } from './puertas.mjs';
 import { esc, fechaLarga, conRaiz } from './utilidades.mjs';
 
+// Un texto que se deja vacío ('') no deja hueco en la página.
+const sinHuecos = (html) => html.replace(/<(p|li|h[34]|dd)( class="[^"]*")?>\s*<\/\1>\n?/g, '').replace(/<li data-paso>\s*<\/li>/g, '<li data-paso hidden></li>');
+
 const nombre = () => `<span${sitio.idiomaNombre ? ` lang="${esc(sitio.idiomaNombre)}"` : ''}>${esc(sitio.nombre)}</span>`;
 
 // `publico`: 'universidades' (trato de usted) o 'estudiantes' (trato de tú).
@@ -41,7 +44,7 @@ ${['aparecer', ...guiones].map((g) => `<script type="module" src="${ctx.raiz}js/
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 ${cabecera(ctx)}
 <main id="contenido" tabindex="-1">
-${cuerpo}
+${sinHuecos(cuerpo)}
 ${siguiente(ctx)}</main>
 ${cierre(ctx, publico)}
 </body>

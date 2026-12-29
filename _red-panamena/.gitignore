@@ -1,4 +1,6 @@
 dist/
+vista/
+cambios.json
 node_modules/
 .DS_Store
 # Notas privadas: contactos e investigación. No se publican.

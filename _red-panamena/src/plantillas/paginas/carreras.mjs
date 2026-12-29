@@ -113,7 +113,7 @@ export function render(ctx) {
 ${carrera('matematica', mat, `${mat.materias.map((m) => `<div class="razon">
   <h3>${m.materia}</h3>
   ${figura(m.figura)}
-  <p>${conRaiz(m.idea ? tema(m.idea, ctx).idea : m.texto, ctx)}</p>
+  ${parrafos(m.idea ? tema(m.idea, ctx).idea : m.texto, ctx)}
   ${leerMas(citar(m.citas))}
   <p class="nota">${t.rotulos.tesis}: ${m.temas.map((s) => tema(s, ctx).enlace).join('; ')}.</p>
   ${definir(m.definiciones)}
@@ -133,7 +133,7 @@ ${carrera('ingenieria', ing, `<div class="razon">
   <div class="razon" id="nevera">
   <h3>${ing.figura.materia}</h3>
   ${figura(ing.figura)}
-  <p>${conRaiz(ing.figura.texto, ctx)}</p>
+  ${parrafos(ing.figura.texto, ctx)}
   ${leerMas(citar(ing.figura.citas))}
   ${definir(ing.figura.definiciones)}
   </div>
@@ -146,7 +146,7 @@ ${carrera('ingenieria', ing, `<div class="razon">
 <div class="caja">
   <h2 id="computadoras">${comp.titulo}</h2>
   ${citar(comp.citas)}
-  <p>${conRaiz(comp.texto, ctx)}</p>
+  ${parrafos(comp.texto, ctx)}
   ${definir(comp.definiciones)}
   <nav aria-label="Las cinco computadoras"><ul class="accesos">${comp.lista.map((m) => `<li><a href="#${m.id}">${m.nombre}</a></li>`).join('')}</ul></nav>
 ${comp.lista.map(computadora).join('\n')}

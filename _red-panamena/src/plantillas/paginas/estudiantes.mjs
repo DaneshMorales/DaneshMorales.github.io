@@ -33,7 +33,7 @@ export function render(ctx) {
 <section class="seccion" aria-labelledby="empezar">
   <h2 id="empezar">${t.empezar.titulo}</h2>
   <ol class="pasos">
-${t.empezar.pasos.map((p) => `<li><h3>${p.titulo}</h3><p>${conRaiz(p.texto, ctx)}</p></li>`).join('\n')}
+${t.empezar.pasos.map((p) => `<li><h3>${p.titulo}</h3>${parrafos(p.texto, ctx)}</li>`).join('\n')}
   </ol>
 </section>
 
@@ -75,7 +75,7 @@ ${[...cursos, ...lecturas].map(recurso).join('\n')}
 <section class="seccion" aria-labelledby="consejos">
   <h2 id="consejos">${t.consejos.titulo}</h2>
   <div>
-${consejos.map((c) => `<details class="desplegable"><summary><h3>${c.titulo}</h3></summary><div class="desplegable__cuerpo"><p>${conRaiz(c.texto, ctx)}</p></div></details>`).join('\n')}
+${consejos.map((c) => `<details class="desplegable"><summary><h3>${c.titulo}</h3></summary><div class="desplegable__cuerpo">${parrafos(c.texto, ctx)}</div></details>`).join('\n')}
   </div>
 </section>
 

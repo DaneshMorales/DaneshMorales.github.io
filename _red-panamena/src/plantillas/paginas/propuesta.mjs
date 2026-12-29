@@ -5,7 +5,7 @@ import { sitio } from '../../contenido/sitio.mjs';
 import { fuentes } from '../../contenido/fuentes.mjs';
 import { crearCitas, indice, leerMas, barras, suma, botonPausa } from '../componentes.mjs';
 import { transistor, dosQubits, mapaRed } from '../graficos.mjs';
-import { conRaiz, esc, tamanoArchivo } from '../utilidades.mjs';
+import { conRaiz, parrafos, esc, tamanoArchivo } from '../utilidades.mjs';
 
 export const ruta = 'propuesta/';
 
@@ -31,7 +31,7 @@ const red = {
 export function render(ctx) {
   const citas = crearCitas(fuentes);
   const x = (html) => citas.aplicar(conRaiz(html, ctx));
-  const p = (lista) => [].concat(lista).map((s) => `<p>${x(s)}</p>`).join('\n  ');
+  const p = (valor) => parrafos(valor, ctx, x);
   const { silicio: s, metas: m } = t, g = t.talento.grafico, q = s.qubits;
   const mayor = Math.max(...g.grupos.flatMap((k) => k.series.map(suma)));
 
@@ -46,9 +46,9 @@ export function render(ctx) {
 <section class="seccion" aria-labelledby="proponemos">
   <h2 id="proponemos">${t.proponemos.titulo}</h2>
   <div class="pares">
-${t.proponemos.lista.map((k) => `<div><h3>${k.titulo}</h3><p>${x(k.texto)}</p></div>`).join('\n')}
+${t.proponemos.lista.map((k) => `<div><h3>${k.titulo}</h3>${p(k.texto)}</div>`).join('\n')}
   </div>
-  ${t.proponemos.cierre.map((k, i) => `<p${i ? '' : ' class="tras-lista"'}>${x(k)}</p>`).join('\n  ')}
+  ${p(t.proponemos.cierre)}
 </section>
 
 ${['gana', 'poner'].map((k) => `<section class="seccion" aria-labelledby="${k}">
@@ -70,7 +70,7 @@ ${['gana', 'poner'].map((k) => `<section class="seccion" aria-labelledby="${k}">
 <section class="seccion" aria-labelledby="ya-hay">
   <h2 id="ya-hay">${t.yaHay.titulo}</h2>
   <div class="pares">
-${t.yaHay.lista.map((k) => `<div><h3>${k.titulo}</h3><p>${x(k.texto)}</p></div>`).join('\n')}
+${t.yaHay.lista.map((k) => `<div><h3>${k.titulo}</h3>${p(k.texto)}</div>`).join('\n')}
   </div>
 </section>
 </div>
@@ -105,7 +105,7 @@ ${t.yaHay.lista.map((k) => `<div><h3>${k.titulo}</h3><p>${x(k.texto)}</p></div>`
     <div>
     ${p(s.propuesta.texto)}
     <ul>
-${s.propuesta.lista.map((k) => `<li>${x(k)}</li>`).join('\n')}
+${s.propuesta.lista.map((k) => `<li${ctx.editar ? ' data-mas' : ''}>${x(k)}</li>`).join('\n')}
     </ul>
     </div>
   </div>
@@ -118,7 +118,7 @@ ${s.propuesta.lista.map((k) => `<li>${x(k)}</li>`).join('\n')}
   ${p(m.texto)}
   ${mapaRed({ titulo: m.titulo, descripcion: m.descripcion, ...red })}
   <ol class="etapas">
-${m.etapas.map((k) => `<li><button type="button" data-etapa-boton disabled>${k.anio}</button><h3>${k.titulo}</h3><p>${x(k.texto)}</p></li>`).join('\n')}
+${m.etapas.map((k) => `<li><button type="button" data-etapa-boton disabled>${k.anio}</button><h3>${k.titulo}</h3>${p(k.texto)}</li>`).join('\n')}
   </ol>
 </section>
 
@@ -126,7 +126,7 @@ ${m.etapas.map((k) => `<li><button type="button" data-etapa-boton disabled>${k.a
   <h2 id="preguntas">${t.preguntas.titulo}</h2>
   <div class="ancho-texto">
 ${t.preguntas.afuera.map((d) => `<p class="pregunta-afuera"><a href="${ctx.raiz}${d.enlace}">${d.pregunta}</a></p>`).join('\n')}
-${t.preguntas.lista.map((d) => `<details class="desplegable"><summary><h3>${d.pregunta}</h3></summary><div class="desplegable__cuerpo"><p>${x(d.respuesta)}</p></div></details>`).join('\n')}
+${t.preguntas.lista.map((d) => `<details class="desplegable"><summary><h3>${d.pregunta}</h3></summary><div class="desplegable__cuerpo">${p(d.respuesta)}</div></details>`).join('\n')}
   </div>
 </section>
 

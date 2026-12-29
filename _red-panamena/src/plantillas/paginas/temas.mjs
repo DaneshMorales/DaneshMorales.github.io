@@ -44,10 +44,10 @@ const animaciones = {
   otros: () => par('brazo', dosBrazos({ ...f.brazo, rotulo: f.brazo.energia }), { ...f.brazo, leyenda: f.brazo.leyenda.replace('{{ahorro}}', ahorroBrazo()) }),
 };
 
-const tema = (x) => `<details class="desplegable desplegable--tema" id="${x.slug}">
+const tema = (x, ctx) => `<details class="desplegable desplegable--tema" id="${x.slug}">
 <summary><h3>${x.titulo}</h3><span class="tema__pregunta">${x.pregunta}${x.primero ? '<span class="nota">Buen primer tema</span>' : ''}</span></summary>
 <div class="desplegable__cuerpo">
-<p>${x.idea}</p>
+${parrafos(x.idea, ctx)}
 <ol class="tema__pasos">${x.pasos.map((p) => `<li>${p}</li>`).join('')}</ol>
 ${figuras[x.slug]?.() ?? ''}
 <dl class="ficha"><dt>Necesitas</dt><dd>${x.necesitas}</dd><dt>Al final tendrás</dt><dd>${x.resultado}</dd></dl>
@@ -55,10 +55,10 @@ ${figuras[x.slug]?.() ?? ''}
 </div>
 </details>`;
 
-const otro = (x) => `<details class="desplegable desplegable--tema" id="${x.slug}">
+const otro = (x, ctx) => `<details class="desplegable desplegable--tema" id="${x.slug}">
 <summary><h3>${x.titulo}</h3><span class="tema__pregunta">${x.pregunta}<span class="nota">${x.area}</span></span></summary>
 <div class="desplegable__cuerpo">
-<p>${x.idea}</p>
+${parrafos(x.idea, ctx)}
 ${x.referencias.length ? `<ul class="fuentes fuentes--tema">${x.referencias.map(referencia).join('')}</ul>` : ''}
 </div>
 </details>`;
@@ -77,7 +77,7 @@ ${grupos.map((g) => `<section class="seccion" aria-labelledby="${g.clave}">
   ${parrafos(g.texto, ctx)}
   ${animaciones[g.clave]()}
   <div class="ancho">
-${temas.filter((x) => x.grupo === g.clave).map(tema).join('\n')}
+${temas.filter((x) => x.grupo === g.clave).map((x) => tema(x, ctx)).join('\n')}
   </div>
 </section>`).join('\n\n')}
 
@@ -86,7 +86,7 @@ ${temas.filter((x) => x.grupo === g.clave).map(tema).join('\n')}
   ${parrafos(t.otros.texto, ctx)}
   ${animaciones.otros()}
   <div class="ancho">
-${otros.map(otro).join('\n')}
+${otros.map((x) => otro(x, ctx)).join('\n')}
   </div>
 </section>
 

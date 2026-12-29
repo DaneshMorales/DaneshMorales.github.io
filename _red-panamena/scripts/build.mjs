@@ -1,4 +1,5 @@
 // Compila el sitio en dist/. Uso: node scripts/build.mjs
+// Con EDITAR=1 sale la copia para editar, con cada texto señalado (scripts/textos.mjs).
 // Sin dependencias: solo Node.js 18 o posterior.
 
 import { mkdir, writeFile, rm, cp, readFile, readdir, stat } from 'node:fs/promises';
@@ -6,6 +7,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { editable } from './textos.mjs'; // va antes que las plantillas
 import { sitio, navegacion, redirecciones } from '../src/contenido/sitio.mjs';
 import { temas, grupos, otros } from '../src/contenido/temas.mjs';
 import { referencias } from '../src/contenido/referencias.mjs';
@@ -25,6 +27,7 @@ const ESTATICO = path.join(RAIZ, 'src', 'estatico');
 const DIST = path.resolve(RAIZ, process.env.SALIDA || 'dist');
 // Marca que identifica una carpeta generada por este script (y que, por tanto, se puede vaciar).
 const MARCA = '.generado-por-quantum-panama';
+const EDITAR = Boolean(process.env.EDITAR);
 
 const paginas = [inicio, porQue, carreras, temasPagina, estudiantes, propuesta, error404];
 
@@ -118,8 +121,9 @@ async function construir() {
   const salida = [], rutas = [], citadas = new Set();
   for (const pagina of paginas) {
     const es404 = pagina.ruta === '404.html';
-    const ctx = { ruta: pagina.ruta, raiz: es404 ? rutaBase : raizRelativa(pagina.ruta), versiones, materiales, citadas };
-    salida.push([es404 ? '404.html' : `${pagina.ruta}index.html`, documento(ctx, pagina.render(ctx))]);
+    const ctx = { ruta: pagina.ruta, raiz: es404 ? rutaBase : raizRelativa(pagina.ruta), versiones, materiales, citadas, editar: EDITAR };
+    const html = documento(ctx, pagina.render(ctx));
+    salida.push([es404 ? '404.html' : `${pagina.ruta}index.html`, EDITAR ? editable(html, ctx) : html]);
     if (!es404) rutas.push(pagina.ruta);
   }
   // Direcciones de la versión anterior del sitio, que ya circulan por WhatsApp y correo.
@@ -132,6 +136,7 @@ async function construir() {
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   await cp(ESTATICO, DIST, { recursive: true, filter: (src) => !path.basename(src).startsWith('.') });
+  if (EDITAR) await cp(path.join(RAIZ, 'scripts', 'editar'), path.join(DIST, 'editar'), { recursive: true });
   await escribir(MARCA, `Carpeta generada con «npm run publicar» desde ${path.basename(RAIZ)}/. No la edites a mano: se borra en cada compilación.\n`);
   // Los módulos se importan entre sí con la misma versión, para que el navegador no mezcle archivos viejos y nuevos.
   for (const rel of guiones) {

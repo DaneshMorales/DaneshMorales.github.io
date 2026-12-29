@@ -5,6 +5,8 @@
   "description": "Sitio de la Red Panameña de Computación e Información Cuántica.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "editar": "EDITAR=1 node scripts/dev.mjs",
+    "vista": "node scripts/vista.mjs",
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs && node scripts/check.mjs",
     "pdf": "node scripts/pdf.mjs",
