@@ -40,7 +40,7 @@ export function render(ctx) {
   <h1>${t.titulo}</h1>
   <p class="entrada">${x(t.entrada)}</p>
   ${ctx.materiales.has(PDF) ? `<p class="nota"><a href="${ctx.raiz}${PDF}">${t.pdf}</a> (PDF, ${tamanoArchivo(ctx.materiales.get(PDF))})</p>` : ''}
-  ${indice(ctx)}
+  ${indice(ctx, 'universidades')}
 </div>
 
 <section class="seccion" aria-labelledby="proponemos">
@@ -133,7 +133,7 @@ ${t.preguntas.lista.map((d) => `<details class="desplegable"><summary><h3>${d.pr
 <details class="desplegable desplegable--fuentes" id="fuentes">
 <summary><h2>Fuentes</h2></summary>
 <div class="desplegable__cuerpo">
-<p class="nota">Consultadas el 24 y el 25 de diciembre de 2026. Si encuentra un error, escríbanos y lo corregimos.</p>
+<p class="nota">Consultadas el 24 y el 25 de diciembre de 2026. Si encuentra un error, <a href="#contacto">escríbanos</a> y lo corregimos.</p>
 ${citas.lista()}
 </div>
 </details>

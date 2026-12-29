@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://daneshmorales.github.io/sitemap.xml
+Sitemap: https://daneshmorales.github.io/quantum-panama/sitemap.xml

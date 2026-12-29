@@ -2,11 +2,12 @@
 
 import { referencias } from '../contenido/referencias.mjs';
 import { navegacion } from '../contenido/sitio.mjs';
+import { contacto } from '../contenido/contacto.mjs';
 import { esc, enlace, unir } from './utilidades.mjs';
 
 // --- En esta página ----------------------------------------------------------------
-// Las partes de cada página se escriben en sitio.mjs.
-export const indice = (ctx) => `<nav class="indice" aria-labelledby="en-esta-pagina"><p id="en-esta-pagina">En esta página</p><ul class="accesos">${navegacion.find((p) => p.ruta === ctx.ruta).partes.map(([id, nombre]) => `<li><a href="#${id}">${nombre}</a></li>`).join('')}</ul></nav>`;
+// Las partes de cada página se escriben en sitio.mjs. Al final va el contacto, que está al pie de todas.
+export const indice = (ctx, publico = 'estudiantes') => `<nav class="indice" aria-labelledby="en-esta-pagina"><p id="en-esta-pagina">En esta página</p><ul class="accesos">${navegacion.find((p) => p.ruta === ctx.ruta).partes.concat([['contacto', contacto[publico].titulo]]).map(([id, nombre]) => `<li><a href="#${id}">${nombre}</a></li>`).join('')}</ul></nav>`;
 
 // --- Lo esencial a la vista y lo demás plegado -----------------------------------------
 export const leerMas = (html) => (html ? `<details class="mas"><summary>Leer más</summary>${html}</details>` : '');

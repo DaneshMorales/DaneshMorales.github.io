@@ -12,7 +12,7 @@ export const textosTemas = {
     titulo: 'Cómo trabajamos',
     texto: [
       'Escoges un tema o traes el tuyo. Te damos lecturas para empezar, nos reunimos por videollamada cada semana o cada dos y revisamos tus borradores. No cobramos.',
-      'El asesor oficial de la tesis es un profesor de tu universidad; si no tienes uno, te ayudamos a buscarlo y a explicarle el tema. Cuántas tesis podemos llevar a la vez depende del semestre, así que escríbenos con tiempo.',
+      'El asesor oficial de la tesis es un profesor de tu universidad; si no tienes uno, te ayudamos a buscarlo y a explicarle el tema. Cuántas tesis podemos llevar a la vez depende del semestre, así que <a href="#contacto">escríbenos</a> con tiempo.',
     ],
   },
 
@@ -72,7 +72,7 @@ export const textosTemas = {
   propio: {
     titulo: 'También puedes traer tu propia pregunta',
     texto: [
-      'Escríbenos aunque la idea esté a medias. Si no sabemos del tema, te ayudamos a buscar a alguien que sí.',
+      '<a href="#contacto">Escríbenos</a> aunque la idea esté a medias. Si no sabemos del tema, te ayudamos a buscar a alguien que sí.',
     ],
   },
 };

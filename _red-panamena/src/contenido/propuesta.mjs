@@ -29,7 +29,7 @@ export const propuesta = {
     ],
     cierre: [
       'Fuera de la cuántica también hay ideas que se pueden realizar, en sistemas dinámicos, control, geometría diferencial y matemática pura. Podemos apoyarlas, pero no supervisarlas, porque no son nuestra especialidad.',
-      'No cobramos. Cuántas tesis podemos supervisar depende del semestre: escríbanos y lo vemos.',
+      'No cobramos. Cuántas tesis podemos supervisar depende del semestre: <a href="#contacto">escríbanos</a> y lo vemos.',
     ],
   },
 

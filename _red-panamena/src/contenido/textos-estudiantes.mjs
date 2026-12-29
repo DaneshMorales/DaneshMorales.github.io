@@ -11,7 +11,7 @@ export const textosEstudiantes = {
     titulo: 'Cuatro pasos para arrancar',
     pasos: [
       {
-        titulo: 'Escríbenos, aunque no tengas tema',
+        titulo: '<a href="#contacto">Escríbenos</a>, aunque no tengas tema',
         texto: 'Cuéntanos qué materias llevaste y qué te interesa. Te contestamos con una o dos lecturas para empezar.',
       },
       {
@@ -59,12 +59,12 @@ export const textosEstudiantes = {
 
   colegio: {
     titulo: 'Si todavía estás en el colegio',
-    texto: ['No hace falta saber qué vas a estudiar. Si te gusta resolver problemas, empieza por aquí. Y si eres docente y quieres que hablemos con tu grupo, escríbenos.'],
+    texto: ['No hace falta saber qué vas a estudiar. Si te gusta resolver problemas, empieza por aquí. Y si eres docente y quieres que hablemos con tu grupo, <a href="#contacto">escríbenos</a>.'],
   },
 
   volver: {
     titulo: 'Si estás afuera',
-    texto: ['Si haces un posgrado en física o matemática y te gustaría orientar a estudiantes de Panamá en tu área, escríbenos. Nos falta sobre todo gente de áreas distintas de la cuántica.'],
+    texto: ['Si haces un posgrado en física o matemática y te gustaría orientar a estudiantes de Panamá en tu área, <a href="#contacto">escríbenos</a>. Nos falta sobre todo gente de áreas distintas de la cuántica.'],
   },
 
   consejos: { titulo: 'Consejos para la primera tesis' },

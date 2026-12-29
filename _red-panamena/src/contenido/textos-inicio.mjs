@@ -23,11 +23,11 @@ export const textosInicio = {
     provocar: 'Provocar un error',
   },
 
-  // Los dos grupos de puertas a las otras páginas
+  // Los dos grupos de puertas a las otras páginas; también son los botones del principio
   puertas: { estudiantes: 'Para estudiantes', universidades: 'Para profesores y autoridades' },
 
   integrantes: {
     titulo: 'Estudiantes e investigadores',
-    texto: ['Estas son las personas de la red por ahora. Si usted estudia o investiga en cuántica, en Panamá o afuera, y quiere sumarse, escríbanos.'],
+    texto: ['Estas son las personas de la red por ahora. Si usted estudia o investiga en cuántica, en Panamá o afuera, y quiere sumarse, <a href="#contacto">escríbanos</a>.'],
   },
 };

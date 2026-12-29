@@ -568,9 +568,12 @@ figure { margin: 0; }
 .pie { margin-top: clamp(2.5rem, 6vw, 4rem); font: 400 1.05rem/1.45 var(--sans); }
 .pie p { margin-bottom: .35rem; max-width: 52rem; }
 
-/* Botón: solo hay uno, para compartir */
+/* Botones: compartir, al pie, y los dos con que empieza la portada */
 .boton { display: inline-flex; align-items: center; min-height: 2.9rem; padding: .5rem 1.2rem; border: 2px solid #fff; border-radius: 4px; background: none; color: #fff; font: 700 1.12rem/1.2 var(--sans); cursor: pointer; }
 .boton:hover { background: #fff; color: var(--azul) !important; text-decoration: none; }
+.entrar { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.5rem 0 0; }
+.entrar .boton { background: var(--azul); border-color: var(--azul); }
+.entrar .boton:hover { background: #fff; }
 
 /* Movimiento. Los textos y las listas suben un poco al aparecer; los títulos grandes (h1, h2 y los de
    .razon) se quedan quietos. La cabeza de cada página lo hace al cargar, sin JavaScript; el resto, al bajar (js/aparecer.js

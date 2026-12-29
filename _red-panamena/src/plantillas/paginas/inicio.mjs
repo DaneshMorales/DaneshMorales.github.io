@@ -24,6 +24,7 @@ export function render(ctx) {
 <div class="portada">
   <h1>${t.titulo}</h1>
   <p class="entrada">${conRaiz(t.entrada, ctx)}</p>
+  <p class="entrar"><a class="boton" href="#para-estudiantes">${t.puertas.estudiantes}</a> <a class="boton" href="${ctx.raiz}propuesta/">${t.puertas.universidades}</a></p>
 </div>
 
 <figure class="heroe" data-animacion="correccion">

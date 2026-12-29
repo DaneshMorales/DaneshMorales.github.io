@@ -5,6 +5,7 @@ import { textosCarreras as t } from '../../contenido/textos-carreras.mjs';
 import { citas, definiciones } from '../../contenido/citas.mjs';
 import { temas } from '../../contenido/temas.mjs';
 import { navegacion } from '../../contenido/sitio.mjs';
+import { contacto } from '../../contenido/contacto.mjs';
 import { leerMas, botonPausa } from '../componentes.mjs';
 import * as dibujos from '../graficos-carreras.mjs';
 import { conRaiz, parrafos, enlace, esc } from '../utilidades.mjs';
@@ -108,7 +109,7 @@ export function render(ctx) {
 </div>
 
 <div class="seccion carreras" data-carreras>
-<nav class="carreras__cual" aria-label="En esta página"><ul>${partes.slice(0, 3).map(parte).join('')}</ul><ul class="accesos">${partes.slice(3).map(parte).join('')}</ul></nav>
+<nav class="carreras__cual" aria-label="En esta página"><ul>${partes.slice(0, 3).map(parte).join('')}</ul><ul class="accesos">${partes.slice(3).concat([['contacto', contacto.estudiantes.titulo]]).map(parte).join('')}</ul></nav>
 <div>
 ${carrera('matematica', mat, `${mat.materias.map((m) => `<div class="razon">
   <h3>${m.materia}</h3>
