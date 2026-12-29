@@ -78,7 +78,7 @@ a:hover, a:focus-visible { color: var(--link-hover); text-decoration-line: under
 .skip-link { position: absolute; top: -5rem; z-index: 20; padding: .4rem; background: var(--bg); }
 .skip-link:focus { top: .4rem; }
 
-h1, h2, h3 { line-height: 1.18; text-wrap: pretty; }
+h1, h2, h3 { line-height: 1.18; text-wrap: balance; }
 h1 { margin: 0 0 .7rem; font-size: 2rem; font-weight: 500; }
 h2 { margin: 0 0 .75rem; font-size: 1.55rem; font-weight: 400; }
 h3 { font-size: 1.12rem; }
@@ -133,7 +133,7 @@ summary { cursor: pointer; }
   justify-self: end;
   width: 2.35rem;
   height: 2rem;
-  margin: 0 -.55rem 0 0; /* the icon itself ends at the edge of the text */
+  margin: 0 -.55rem -.1rem 0; /* the icon ends at the edge of the text and adds no height to the line */
   padding: 0;
   border: 0;
   border-radius: 2rem;
@@ -142,7 +142,13 @@ summary { cursor: pointer; }
   font: .94rem/1 var(--sans);
   cursor: pointer;
 }
-.theme-toggle:hover { background: var(--tint); color: var(--text); }
+@media (hover: hover) { .theme-toggle:hover { background: var(--tint); color: var(--text); } }
+/* A tap leaves :hover on until the next tap, and the header stays in view, so on touch screens it has no hover style. */
+@media (hover: none) {
+  .site-header a:hover { text-decoration: none; }
+  .site-title a:hover { color: inherit; }
+  .site-header nav a:not([aria-current]):hover { color: var(--muted); }
+}
 .theme-toggle svg {
   width: 1.15rem;
   height: 1.15rem;
@@ -211,7 +217,7 @@ summary { cursor: pointer; }
 .publication-year + .publication-year, .publication-year .entry + .entry { margin-top: 1.05rem; }
 .publication-year > h3 { margin: 0; }
 .publication-year .entry-list { margin: 0; }
-.entry-title { margin: 0; font-size: 1.15rem; font-weight: normal; line-height: 1.35; }
+.entry-title { margin: 0; font-size: 1.15rem; font-weight: normal; line-height: 1.35; text-wrap: balance; }
 :is(#publications, #projects) .entry-title { font-size: 1.05rem; line-height: 1.4; }
 .compact-list .entry + .entry { margin-top: .5rem; }
 .compact-list .entry-title { font-size: 1.05rem; }
@@ -242,6 +248,8 @@ summary { cursor: pointer; }
 
 .post-hero { margin-bottom: 1.25rem; }
 .post-toc { padding: .6rem 0; }
+/* script.js fills the contents and then shows them. Their line is kept free, so the text does not jump. */
+:root[data-theme] .post-toc[hidden] { display: block !important; visibility: hidden; }
 .post-toc summary { width: fit-content; }
 #toc-nav { margin: .5rem 0 .25rem 1.05rem; }
 .toc-link { display: block; width: fit-content; }
@@ -282,7 +290,7 @@ summary { cursor: pointer; }
 .post-body th { font-weight: 600; }
 .post-body tbody th { font-weight: 400; }
 /* Where the left margin has room, the contents sit there and follow along. script.js keeps them open. */
-@media (min-width: 86rem) {
+@media screen and (min-width: 86rem) {
   main:has(> .post-toc) {
     display: grid;
     grid-template-columns: 13rem 52rem;
@@ -298,15 +306,15 @@ summary { cursor: pointer; }
     align-self: start;
     max-height: calc(100vh - 4rem);
     overflow-y: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none; /* the list follows the reader by itself */
     margin: 1.225rem 0 0 -.4rem; /* the first line is level with the first heading */
     padding: .25rem .4rem; /* room for the focus outline */
   }
   .post-toc summary { display: none; }
   #toc-nav { margin: 0; }
-  .toc-link { margin-bottom: .55rem; line-height: 1.35; }
+  .toc-link { margin-bottom: .55rem; line-height: 1.35; text-wrap: balance; }
   .toc-h3 { margin-left: .9rem; }
-  main > .post-body { margin-top: 1.1rem; }
+  main > .post-body { margin-block: 1.1rem 0; }
   .post-body > h2:first-child { margin-top: 0; }
 }
 .references-section { margin-top: 3rem; }
@@ -392,7 +400,8 @@ summary { cursor: pointer; }
   .news-list li, .publication-year, .entry:has(> .entry-date), .contact-list { display: block; }
   .news-list time, .entry-date { display: block; }
   .news-list li { margin: .85rem 0; }
-  .publication-year > h3 { margin-bottom: .15rem; }
+  .news-list li:first-child { margin-top: .65rem; }
+  .publication-year > h3 { line-height: inherit; }
   .entry-list { padding-inline-start: 1.7rem; }
   .compact-list .entry + .entry { margin-top: .85rem; }
   .contact-list dt:not(:first-child) { margin-top: .6rem; }

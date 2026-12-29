@@ -28,9 +28,12 @@
   Addresses never end in .html: write blog/posts/SLUG, publications, news, ... in links, the
   canonical URL, the feed and the sitemap. GitHub Pages serves SLUG.html at blog/posts/SLUG.
 
+  Use curly quotes and apostrophes in the text (“ ” ’), as on the rest of the site.
+
   Shared assets carry a version (?v=YYYYMMDD). When you change styles.css, script.js or
-  blog/mathjax-config.js, bump it on the post pages (and embedded figures): GitHub Pages lets
-  browsers cache those files for 10 minutes, so new HTML could otherwise load old CSS/JS.
+  blog/mathjax-config.js, bump it on every page that loads them (git grep -l '?v=2'), this template
+  included: GitHub Pages lets browsers cache those files for 10 minutes, so new HTML could
+  otherwise load old CSS/JS.
 -->
 <html lang="en">
 <head>

@@ -195,20 +195,24 @@ function initTOC() {
 
   const headings = [...postBody.querySelectorAll('h2, h3')]
     .filter(h => !h.closest('.references-section'));
-  if (!headings.length) return;
+  const contents = tocNav.closest('details');
+  if (!headings.length) { contents.remove(); return; }
 
   // Section numbers such as "1. " and "3.1 " are left out of the contents and the ids.
   const sectionNumber = /^(?:\d+\.)+\d*\s+/;
 
   headings.forEach((h, i) => {
     if (!h.id) {
-      h.id = h.textContent
+      const name = h.textContent
         .toLowerCase()
         .replace(sectionNumber, '')
         .replace(/[^a-z0-9\s]/g, '')
         .trim()
         .replace(/\s+/g, '-')
         .substring(0, 60) || `section-${i}`;
+      let id = name;
+      for (let n = 2; document.getElementById(id); n++) id = `${name}-${n}`; // two sections can share a title
+      h.id = id;
     }
 
     const a = document.createElement('a');
@@ -218,7 +222,6 @@ function initTOC() {
     tocNav.appendChild(a);
   });
 
-  const contents = tocNav.closest('details');
   const inMargin = matchMedia('(min-width: 86rem)');
   const placeContents = () => { contents.open = inMargin.matches; };
   inMargin.addEventListener('change', placeContents);
@@ -227,16 +230,33 @@ function initTOC() {
 
   // The section being read is the last one whose heading is above a line near the top of the
   // window. The area watched reaches far above the window, so jumping down the page counts too.
-  const passed = new Set();
+  // An entry just clicked is highlighted even where that rule would pick another one: a subsection
+  // that starts right below it, or an earlier section when the page ends too soon. The rule is
+  // back as soon as the reader scrolls: by wheel, finger or key, or in any way once the jump is over.
+  const links = [...tocNav.children], passed = new Set();
+  let clicked = -1, jumpEnds = 0;
+  const highlight = () => {
+    const current = clicked < 0 ? headings.findLastIndex(h => passed.has(h)) : clicked;
+    links.forEach((link, i) => link.classList.toggle('active', i === current));
+    if (inMargin.matches) keepInView(links[current]);
+  };
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => passed[entry.isIntersecting ? 'add' : 'delete'](entry.target));
-    const current = headings.filter(h => passed.has(h)).at(-1);
-    tocNav.querySelectorAll('.toc-link').forEach((link, i) => {
-      link.classList.toggle('active', headings[i] === current);
-    });
-    if (inMargin.matches) keepInView(tocNav.querySelector('.active'));
+    highlight();
   }, { rootMargin: '10000% 0px -78% 0px' });
   headings.forEach(h => obs.observe(h));
+  tocNav.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // opens elsewhere
+    clicked = links.indexOf(event.target);
+    jumpEnds = performance.now() + 1500; // the longest jump takes about a second
+    highlight();
+  });
+  const release = () => { if (clicked >= 0) { clicked = -1; highlight(); } };
+  for (const type of ['wheel', 'touchmove', 'keydown']) {
+    addEventListener(type, () => { jumpEnds = 0; }, { passive: true });
+  }
+  addEventListener('scroll', () => { if (performance.now() > jumpEnds) release(); }, { passive: true });
+  addEventListener('hashchange', () => { if (links[clicked]?.hash !== location.hash) release(); }); // Back
 
   // In a low window the list in the margin is cut short, so it scrolls along with the page.
   function keepInView(link) {
