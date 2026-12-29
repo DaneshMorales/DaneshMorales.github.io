@@ -2,6 +2,8 @@
 
 .ed-editando main x-t, .ed-editando .cierre x-t { cursor: text; border-radius: .15em; }
 .ed-editando .mapa-sitio x-t { cursor: pointer; }
+/* Los enlaces que cubren todo su recuadro dejan pasar el toque hasta el texto */
+.ed-editando main a::after { pointer-events: none; }
 .ed-editando :is(main, .cierre) x-t:not(.mapa-sitio x-t):hover { outline: 2px solid color-mix(in srgb, var(--azul) 45%, transparent); outline-offset: 3px; }
 .ed-editando .banda x-t:hover, .ed-editando .cierre x-t:hover { outline-color: #9db8f5; }
 .ed-editando .ed-cambiado { background: #fff2b8; box-shadow: 0 0 0 .15em #fff2b8; }
@@ -49,6 +51,7 @@ body { padding-bottom: 4.6rem; background: linear-gradient(var(--noche), var(--n
 
 @media (max-width: 34rem) {
   .ed-barra { left: .5rem; right: .5rem; max-width: none; transform: none; }
+  body:has(.ed-tarjeta) .ed-barra { display: none; }
   .ed-mensaje { flex: 1; white-space: normal; font-size: .92rem !important; line-height: 1.15 !important; }
 }
 @media print { .ed-barra, .ed-tarjeta { display: none; } body { padding-bottom: 0; } }

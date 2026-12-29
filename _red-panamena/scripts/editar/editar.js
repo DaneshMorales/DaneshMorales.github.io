@@ -67,7 +67,8 @@ const ordenar = (crudo) => crudo.replace(/\[([^[\]\n]+)\]\((https?:\/\/[^\s)]+)\
 const igual = (crudo) => { const e = document.createElement('div'); pintar(crudo, e); return ordenar(leer(e)); };
 
 // --- Los cambios --------------------------------------------------------------------------------
-// id → { antes, ahora, ruta, que }. Si `ahora` está vacío, eso se quita; `que` lo nombra en la lista de cambios.
+// id → { antes, ahora, ruta }. Si `ahora` está vacío, eso se quita. Lo que no es un texto sino un bloque lleva además `que`,
+// para nombrarlo en la lista de cambios, y `dentro`, su primer texto, para reconocerlo si después se mueve de lugar.
 const cambios = new Map(memoria.leer('cambios') ?? []), sinGuardar = new Set(memoria.leer('sin-guardar') ?? []);
 
 // Lo que rodea a un texto y no tiene nada más
@@ -120,22 +121,23 @@ function mostrar(id) {
 }
 
 function cambiar(id, ahora, que = '') {
-  const antes = textos[id] ?? '';
-  if (ahora === null || (id in textos && ahora && ahora === igual(antes))) cambios.delete(id); else cambios.set(id, { antes, ahora, ruta, que });
+  const antes = textos[id] ?? '', primero = Object.keys(textos).find((k) => k.startsWith(`${id}.`));
+  if (ahora === null || (id in textos && ahora && ahora === igual(antes))) cambios.delete(id);
+  else cambios.set(id, { antes, ahora, ruta, ...(id in textos ? {} : { que, ...(primero && { dentro: [primero.slice(id.length + 1), textos[primero]] }) }) });
   mostrar(id);
   sinGuardar.add(id);
   guardar();
 }
 
 // --- Dónde se guardan ----------------------------------------------------------------------------
+// Un almacén avisa de lo que hay guardado, `seguir(llega, falla)`, y guarda los cambios de uno en uno.
 async function abrirAlmacen() {
   if (window.claude?.use) {
     const db = await window.claude.use('db').catch(() => null);
-    if (!db) return null;
-    const cual = (id) => db.doc(`cambios/${id}`);
-    return {
-      leer: async () => (await db.collection('cambios').get()).docs.map((d) => [d.id, d.data()]),
-      guardar: (id, cambio) => (cambio ? cual(id).set(cambio) : cual(id).delete()),
+    return db && {
+      // Lo que venga de la memoria del navegador (fromCache) puede estar incompleto o ser viejo
+      seguir: (llega, falla) => db.collection('cambios').onSnapshot((s) => llega(s.docs.map((d) => [d.id, d.data()]), !s.metadata.fromCache), falla),
+      guardar: (id, cambio) => (cambio ? db.doc(`cambios/${id}`).set(cambio) : db.doc(`cambios/${id}`).delete()),
     };
   }
   const pedir = async (que, datos) => {
@@ -146,21 +148,23 @@ async function abrirAlmacen() {
   return pedir('cambios').then((lista) => {
     const enArchivo = new Map(lista.map(({ id, ...c }) => [id, c]));
     return {
-      leer: async () => [...enArchivo],
+      seguir: (llega) => llega([...enArchivo], true),
       guardar: (id, cambio) => { if (cambio) enArchivo.set(id, cambio); else enArchivo.delete(id); return pedir('cambios', [...enArchivo].map(([k, c]) => ({ id: k, ...c }))); },
       aplicar: () => pedir('aplicar', {}),
     };
   }, () => null);
 }
 
-let almacen = null, ocupado = false, espera = 0;
+const AQUI = 'Tus cambios se quedan en este navegador';
+let almacen = null, esperando = true, ocupado = false, otraVez = 0;
 async function guardar() {
   memoria.guardar('cambios', [...cambios]);
   memoria.guardar('sin-guardar', [...sinGuardar]);
   contar();
-  if (!almacen || ocupado || !sinGuardar.size) return;
+  if (ocupado || !sinGuardar.size) return;
+  if (!almacen) { decir(esperando ? 'Guardando…' : AQUI); return; }
   ocupado = true;
-  clearTimeout(espera);
+  clearTimeout(otraVez);
   try {
     for (let id; [id] = sinGuardar, id;) {
       decir('Guardando…');
@@ -169,29 +173,42 @@ async function guardar() {
       if (cambios.get(id) === cambio) sinGuardar.delete(id); // si cambió mientras tanto, se guarda otra vez
     }
     decir('Guardado');
-  } catch {
-    decir('No se pudo guardar. Lo intento otra vez en un momento.');
-    espera = setTimeout(guardar, 5000);
+  } catch (e) {
+    if (e?.code && !/^(?:unavailable|resource_exhausted)$/.test(e.code)) soloAqui(); // no hay permiso, o ya no hay dónde
+    else { decir('No se pudo guardar. Lo intento otra vez en un momento.'); otraVez = setTimeout(guardar, 5000); }
   }
   ocupado = false;
   memoria.guardar('sin-guardar', [...sinGuardar]);
+}
+function soloAqui() { almacen = null; esperando = false; decir(AQUI); }
+
+function recibir(lista, completo) {
+  const guardados = new Map(lista);
+  for (const id of new Set([...cambios.keys(), ...guardados.keys()])) {
+    // Lo que se cambió aquí y aún no se ha guardado vale más que lo guardado; lo que se está escribiendo no se toca
+    if (sinGuardar.has(id) || abierta?.id === id) continue;
+    const nuevo = guardados.get(id), viejo = cambios.get(id);
+    if (nuevo ? nuevo.ahora === viejo?.ahora : !completo) continue;
+    if (nuevo) cambios.set(id, nuevo); else cambios.delete(id);
+    mostrar(id);
+  }
+  memoria.guardar('cambios', [...cambios]);
+  contar();
 }
 
 async function empezar() {
   cambios.forEach((_, id) => mostrar(id));
   contar();
-  almacen = await abrirAlmacen();
-  if (!almacen) { decir('Tus cambios se quedan en este navegador'); return; }
-  try {
-    const guardados = new Map(await almacen.leer());
-    // Lo que se cambió aquí y aún no se ha guardado vale más que lo guardado
-    for (const id of new Set([...cambios.keys(), ...guardados.keys()])) {
-      if (sinGuardar.has(id) || abierta?.id === id) continue;
-      if (guardados.has(id)) cambios.set(id, guardados.get(id)); else cambios.delete(id);
-      mostrar(id);
-    }
-  } catch { almacen = null; decir('No pude leer lo guardado. Tus cambios se quedan en este navegador'); return; }
-  guardar();
+  const abierto = await abrirAlmacen();
+  if (!abierto) { soloAqui(); return; }
+  const tarda = setTimeout(() => decir(`Todavía no puedo leer lo guardado. ${AQUI} mientras tanto`), 10000);
+  // Hasta que llega lo que ya estaba guardado no se guarda nada encima
+  abierto.seguir((lista, completo) => {
+    recibir(lista, completo);
+    if (!completo || almacen) return;
+    clearTimeout(tarda);
+    if (esperando) { esperando = false; almacen = abierto; if (/^Todavía/.test(mensaje.textContent)) decir(''); guardar(); }
+  }, () => { clearTimeout(tarda); soloAqui(); });
 }
 
 // --- La tarjeta para cambiar un texto ------------------------------------------------------------
@@ -278,7 +295,8 @@ function editar(si) {
 
 document.addEventListener('click', (e) => {
   if (!editando || e.target.closest('.ed-barra, .ed-tarjeta, .ed-dialogo')) return;
-  const t = e.target.closest('x-t');
+  // También vale tocar al lado de las palabras, si en ese renglón no hay otro texto
+  const cerca = todos('x-t', e.target), t = e.target.closest('x-t') ?? (cerca.length === 1 && /^(?:P|LI|H[1-4]|D[TD]|B|SUMMARY|FIGCAPTION|BLOCKQUOTE)$/.test(e.target.nodeName) ? cerca[0] : null);
   if (t && !t.closest('.cabecera, .menu, .mapa-sitio')) { e.preventDefault(); e.stopPropagation(); abrir(t); return; }
   cerrar();
   if (e.target.closest('main') && !e.target.closest('a, button, input, summary, label') && e.target.closest('text, p, li, td, th')) decir('Eso no se cambia aquí: díselo a Claude');
@@ -300,11 +318,11 @@ function diferencia({ antes, ahora }) {
 function verCambios() {
   cerrar();
   const dialogo = crear('dialog', { className: 'ed-dialogo' }), lista = crear('ul');
-  const irA = Object.fromEntries(paginas.map(([r], i) => [r, i ? todos('.menu a')[i - 1]?.href : document.querySelector('.nombre').href]));
+  const irA = Object.fromEntries(paginas.map(([r], i) => [r, i ? todos('.menu a')[i - 1] : document.querySelector('.nombre')]));
   for (const [id, c] of cambios) {
     const aqui = c.ruta === ruta;
     const fila = crear('li', {}, crear('p', { className: 'ed-donde', textContent: paginas.find(([r]) => r === c.ruta)?.[1] ?? '' }), c.antes ? diferencia(c) : crear('p', { textContent: `Quitar: ${c.que}` }),
-      crear('div', { className: 'ed-botones' }, boton('Ver', () => { if (aqui) { dialogo.close(); irAlCambio(id); } else { memoria.guardar('ir', id); location.href = irA[c.ruta]; } }), boton('Deshacer', () => { cambiar(id, null); fila.remove(); if (!cambios.size) dialogo.close(); })));
+      crear('div', { className: 'ed-botones' }, boton('Ver', () => { dialogo.close(); if (aqui) irAlCambio(id); else { memoria.guardar('ir', id); irA[c.ruta].click(); } }), boton('Deshacer', () => { cambiar(id, null); fila.remove(); if (!cambios.size) dialogo.close(); })));
     lista.append(fila);
   }
   const copiar = boton('Copiar los cambios', async () => {
@@ -313,6 +331,7 @@ function verCambios() {
   });
   const aplicar = boton('Pasarlos a los archivos', async () => {
     aplicar.disabled = true;
+    nota.textContent = 'Armando la página…';
     try { nota.textContent = await almacen.aplicar(); memoria.guardar('cambios', []); aplicar.replaceWith(boton('Ver la página nueva', () => location.reload(), 'ed-principal')); } catch (e) { nota.textContent = e.message; aplicar.disabled = false; }
   }, 'ed-principal');
   const nota = crear('p', { className: 'ed-aviso', textContent: almacen?.aplicar ? 'Se escriben en src/contenido y la página se vuelve a armar.' : almacen ? 'Ya están guardados. Dile a Claude que los pase al sitio.' : 'Cópialos y pégalos en el chat para que Claude los pase al sitio.' });

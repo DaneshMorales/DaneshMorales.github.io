@@ -51,7 +51,7 @@ async function edicion(req, que) {
   if (error) { // si el sitio no se puede armar así, los archivos quedan como estaban
     await Promise.all(archivos.map((a) => writeFile(a.ruta, a.antes)));
     compilar();
-    throw new Error(`No cambié nada, porque el sitio no se puede armar así. ${error.split('\n').slice(0, 4).join(' ')}`);
+    throw new Error(`No cambié nada, porque el sitio no se puede armar así. ${/^\w*Error: (.*)$/m.exec(error)?.[1] ?? error.split('\n')[0]}`);
   }
   await writeFile(CAMBIOS, `${JSON.stringify(aMano, null, 2)}\n`);
   return mensaje;

@@ -9,6 +9,7 @@
 // Un cambio es { id, antes, ahora }. `ahora` vacío quita el texto, y cada renglón de `ahora` es un párrafo. El `id`
 // puede ser también el de un bloque entero (`propuesta.preguntas.lista.2`), una cita (`citas.shor`) o una parte de una
 // página (`pagina.por-que.dinero`); las partes de una página no están en un solo archivo y se quitan a mano.
+// Para no borrar lo que no es, un bloque dice en `dentro` cuál era uno de sus textos: ['respuesta', 'No. Los temas…'].
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -39,6 +40,8 @@ const archivo = (nombre) => path.join(RAIZ, 'src', 'contenido', `${nombre}.mjs`)
 
 const TEXTO = /'(?:[^'\\\n]|\\[^])*'|"(?:[^"\\\n]|\\[^])*"/y;
 const literal = (s) => `'${s.replace(/[\\']/g, '\\$&')}'`;
+// Lo que nunca escribe la página para editar: otras etiquetas, programas y direcciones raras. Se deja para revisarlo a mano.
+const RARO = /<(?!\/?(?:a|b|strong|i|em|cite|var|sub|sup|span)\b)[a-z!/?]|<[^>]*\son\w+\s*=|href="(?!https?:|mailto:|#|\{\{raiz\}\})/i;
 const seguir = (objeto, camino) => camino.split('.').reduce((o, k) => o?.[k], objeto);
 
 // Solo entiende objetos, listas y textos escritos tal cual. Lo que se calcula (una llamada, una variable) se salta.
@@ -85,11 +88,13 @@ export function aplicar(cambios) {
 
   const pendientes = [];
   for (const cambio of cambios) {
-    const cita = /^citas\.(\w+)$/.exec(cambio.id)?.[1], sitios = [];
+    if (RARO.test(cambio.ahora)) { aMano.push(cambio); continue; }
+    const cita = /^citas\.(\w+)$/.exec(cambio.id)?.[1], sitios = [], [clave, texto] = cambio.dentro ?? [], lista = cambio.id.replace(/\.\d+$/, '');
     for (const [nombre, codigo] of codigos) {
-      for (const [id, l] of localizar(codigo)) {
+      const lugares = localizar(codigo), esBloque = (id) => { const l = clave && !cambio.ahora && id.replace(/\.\d+$/, '') === lista && lugares.get(`${id}.${clave}`); return l && l.tipo === 'texto' && dice(codigo, l) === texto; };
+      for (const [id, l] of lugares) {
         const suyo = cita ? l.tipo === 'texto' && /\.citas\.\d+$/.test(id) && dice(codigo, l) === cita
-          : l.tipo === 'texto' ? dice(codigo, l) === cambio.antes : id === cambio.id && !cambio.ahora;
+          : l.tipo === 'texto' ? cambio.antes && dice(codigo, l) === cambio.antes : esBloque(id);
         if (suyo) sitios.push({ nombre, id, de: l.de });
       }
     }
