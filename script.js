@@ -5,51 +5,45 @@ try {
   // A theme change can still apply to this page when storage is unavailable.
 }
 
-const themeControl = document.createElement('fieldset');
-themeControl.className = 'theme-control';
-themeControl.setAttribute('aria-label', 'Color theme');
-themeControl.innerHTML = `
-  <label title="Light mode">
-    <input type="radio" name="theme" value="light" aria-label="Light mode">
-    <span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>
-      </svg>
-    </span>
-  </label>
-  <label title="Dark mode">
-    <input type="radio" name="theme" value="dark" aria-label="Dark mode">
-    <span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"></path>
-      </svg>
-    </span>
-  </label>
-`;
-const themeOptions = themeControl.querySelectorAll('input');
+// One button, whose icon shows the mode it switches to: a sun on the dark page, a moon on the light one.
+const themeToggle = document.createElement('button');
+themeToggle.type = 'button';
+themeToggle.className = 'theme-toggle';
+const themeIcons = {
+  light: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>',
+  dark: '<path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"></path>',
+};
 
 function sendThemeToEmbed(frame, theme) {
   frame.contentWindow?.postMessage({ type: 'post-embed:theme', theme }, '*');
 }
 
 function applyTheme() {
-  // Dark unless the visitor has picked light with the switch.
+  // Dark unless the visitor has picked light with the button.
   const theme = savedTheme === 'light' ? 'light' : 'dark';
+  const other = theme === 'light' ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
-  themeOptions.forEach(option => { option.checked = option.value === theme; });
+  themeToggle.title = `Switch to ${other} mode`;
+  themeToggle.setAttribute('aria-label', themeToggle.title);
+  themeToggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${themeIcons[other]}</svg>`;
   document.querySelectorAll('iframe.post-embed-frame').forEach(frame => sendThemeToEmbed(frame, theme));
 }
 
 applyTheme();
-themeControl.addEventListener('change', event => {
-  savedTheme = event.target.value;
+themeToggle.addEventListener('click', () => {
+  savedTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   applyTheme();
   try {
     localStorage.setItem('theme', savedTheme);
   } catch {
     // The current page already reflects the new preference.
   }
+});
+// A page brought back with the Back button is as it was left, so it takes up a newer choice here.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  try { savedTheme = localStorage.getItem('theme'); } catch { return; }
+  applyTheme();
 });
 
 /* =============================================
@@ -173,7 +167,7 @@ function initCitations() {
 
       // [N] label + content wrapper keep text flowing naturally (no flex columns)
       let html = `<span class="ref-num">[${num}]</span><span class="ref-content">`;
-      html += `<span class="ref-authors">${c.authors}.</span> `;
+      html += `<span class="ref-authors">${c.authors.replace(/\.$/, '')}.</span> `; // "et al." has its period
       html += `&ldquo;<span class="ref-title">${c.title}</span>.&rdquo; `;
       if (c.venue)  html += `<em>${c.venue}</em>`;
       if (c.volume) html += `, <strong>${c.volume}</strong>`;
@@ -181,7 +175,9 @@ function initCitations() {
       if (c.pages)  html += `, pp.&nbsp;${c.pages}`;
       if (c.year)   html += ` (${c.year})`;
       html += '.';
-      if (c.note)   html += ` <span class="ref-note">${c.note}</span>`;
+      // A tag such as [quant-ph] stays on one line.
+      const note = c.note?.replace(/\[[^\]]+\]/, '<span style="white-space: nowrap">$&</span>');
+      if (note)     html += ` <span class="ref-note">${note}</span>`;
       if (c.url)    html += ` <a href="${c.url}" class="ref-url">Source</a>`;
       html += `</span>`;
 
@@ -193,9 +189,10 @@ function initCitations() {
 }
 
 /* =============================================
-   Blog post – sidebar Table of Contents
-   Reads h2/h3 from .post-body, skips .references-section,
-   highlights active heading on scroll.
+   Blog post – table of contents
+   Reads h2/h3 from .post-body, skips .references-section, highlights the
+   section being read. On wide windows the list stays open in the left margin
+   (styles.css); elsewhere it starts folded above the text.
    ============================================= */
 function initTOC() {
   const tocNav = document.getElementById('toc-nav');
@@ -206,20 +203,24 @@ function initTOC() {
 
   const headings = [...postBody.querySelectorAll('h2, h3')]
     .filter(h => !h.closest('.references-section'));
-  if (!headings.length) return;
+  const contents = tocNav.closest('details');
+  if (!headings.length) { contents.remove(); return; }
 
   // Section numbers such as "1. " and "3.1 " are left out of the contents and the ids.
   const sectionNumber = /^(?:\d+\.)+\d*\s+/;
 
   headings.forEach((h, i) => {
     if (!h.id) {
-      h.id = h.textContent
+      const name = h.textContent
         .toLowerCase()
         .replace(sectionNumber, '')
         .replace(/[^a-z0-9\s]/g, '')
         .trim()
         .replace(/\s+/g, '-')
         .substring(0, 60) || `section-${i}`;
+      let id = name;
+      for (let n = 2; document.getElementById(id); n++) id = `${name}-${n}`; // two sections can share a title
+      h.id = id;
     }
 
     const a = document.createElement('a');
@@ -229,21 +230,50 @@ function initTOC() {
     tocNav.appendChild(a);
   });
 
-  tocNav.closest('details').hidden = false;
+  const inMargin = matchMedia('(min-width: 86rem)');
+  const placeContents = () => { contents.open = inMargin.matches; };
+  inMargin.addEventListener('change', placeContents);
+  placeContents();
+  contents.hidden = false;
 
-  // Highlight active section on scroll
-  const tocLinks = tocNav.querySelectorAll('.toc-link');
+  // The section being read is the last one whose heading is above a line near the top of the
+  // window. The area watched reaches far above the window, so jumping down the page counts too.
+  // An entry just clicked is highlighted even where that rule would pick another one: a subsection
+  // that starts right below it, or an earlier section when the page ends too soon. The rule is
+  // back as soon as the reader scrolls: by wheel, finger or key, or in any way once the jump is over.
+  const links = [...tocNav.children], passed = new Set();
+  let clicked = -1, jumpEnds = 0;
+  const highlight = () => {
+    const current = clicked < 0 ? headings.findLastIndex(h => passed.has(h)) : clicked;
+    links.forEach((link, i) => link.classList.toggle('active', i === current));
+    if (inMargin.matches) keepInView(links[current]);
+  };
   const obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        tocLinks.forEach(a => a.classList.remove('active'));
-        const active = tocNav.querySelector(`a[href="#${entry.target.id}"]`);
-        if (active) active.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-15% 0px -78% 0px' });
-
+    entries.forEach(entry => passed[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+    highlight();
+  }, { rootMargin: '10000% 0px -78% 0px' });
   headings.forEach(h => obs.observe(h));
+  tocNav.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // opens elsewhere
+    clicked = links.indexOf(event.target);
+    jumpEnds = performance.now() + 1500; // the longest jump takes about a second
+    highlight();
+  });
+  const release = () => { if (clicked >= 0) { clicked = -1; highlight(); } };
+  for (const type of ['wheel', 'touchmove', 'keydown']) {
+    addEventListener(type, () => { jumpEnds = 0; }, { passive: true });
+  }
+  addEventListener('scroll', () => { if (performance.now() > jumpEnds) release(); }, { passive: true });
+  addEventListener('hashchange', () => { if (links[clicked]?.hash !== location.hash) release(); }); // Back
+
+  // In a low window the list in the margin is cut short, so it scrolls along with the page.
+  function keepInView(link) {
+    if (!link) { contents.scrollTop = 0; return; }
+    const { top, bottom } = link.getBoundingClientRect(), box = contents.getBoundingClientRect();
+    const room = 40;
+    if (top < box.top + room) contents.scrollTop -= box.top + room - top;
+    else if (bottom > box.bottom - room) contents.scrollTop += bottom - box.bottom + room;
+  }
 }
 
 /* =============================================
@@ -276,7 +306,7 @@ function initEmbeds() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelector('.site-header nav')?.before(themeControl);
+  document.querySelector('.site-header nav')?.after(themeToggle);
   initCitations();
   initTOC();
   initEmbeds();
