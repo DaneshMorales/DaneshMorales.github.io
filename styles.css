@@ -30,7 +30,7 @@
 }
 
 :root {
-  color-scheme: dark; /* dark by default; the theme button can choose light */
+  color-scheme: dark; /* dark by default; the theme switch can choose light */
   --gutter: clamp(1rem, 5vw, 1.25rem);
   --bg: light-dark(#efeee8, #272927);
   --text: light-dark(#32352f, #dcd9cf);
@@ -99,9 +99,13 @@ address { font-style: normal; }
 button, input, select { font: inherit; }
 summary { cursor: pointer; }
 
+/* The room for the theme switch is kept from the start, so nothing moves when script.js adds it. */
 .site-header {
+  --choice-width: 2.35rem;
+  --choice-height: 2rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 1.8rem;
+  grid-template-columns: minmax(0, 1fr) calc(2 * var(--choice-width) + 6px);
+  grid-template-rows: minmax(calc(var(--choice-height) + 6px), auto);
   grid-template-areas: "name theme" "nav nav";
   align-items: center;
   gap: .8rem 1rem;
@@ -121,58 +125,80 @@ summary { cursor: pointer; }
 .site-title a { color: inherit; }
 .site-title a:is(:hover, :focus-visible) { color: var(--link); text-decoration: none; }
 /* The tabs are gray, so green is left for links in the page. The current tab has the text color. */
-.site-header nav { grid-area: nav; display: flex; flex-wrap: wrap; }
+.site-header nav { grid-area: nav; display: flex; flex-wrap: wrap; font-size: 1.05rem; }
 .site-header nav a { padding: .25rem .8rem; color: var(--muted); }
 .site-header nav a:first-child { padding-inline-start: 0; }
 .site-header nav a:is(:hover, :focus-visible) { color: var(--link); }
 .site-header nav a[aria-current] { color: var(--text); }
 
-/* One icon: a sun on the dark page, a moon on the light one. script.js adds it. */
-.theme-toggle {
+/* The light/dark switch: a sun and a moon, the one in use on a filled background that slides over. */
+.theme-control {
   grid-area: theme;
-  justify-self: end;
-  width: 2.35rem;
-  height: 2rem;
-  margin: 0 -.55rem -.1rem 0; /* the icon ends at the edge of the text and adds no height to the line */
-  padding: 0;
-  border: 0;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--rule);
   border-radius: 2rem;
-  background: none;
+}
+.theme-control::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto auto 2px;
+  width: var(--choice-width);
+  height: var(--choice-height);
+  border-radius: inherit;
+  background: light-dark(#4a4e47, #494c45);
+}
+:root[data-theme="dark"] .theme-control::before { transform: translateX(100%); }
+.theme-control label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--choice-width);
+  height: var(--choice-height);
+  border-radius: 2rem;
   color: var(--muted);
-  font: .94rem/1 var(--sans);
-  cursor: pointer;
 }
-@media (hover: hover) { .theme-toggle:hover { background: var(--tint); color: var(--text); } }
-/* A tap leaves :hover on until the next tap, and the header stays in view, so on touch screens it has no hover style. */
-@media (hover: none) {
-  .site-header a:hover { text-decoration: none; }
-  .site-title a:hover { color: inherit; }
-  .site-header nav a:not([aria-current]):hover { color: var(--muted); }
-}
-.theme-toggle svg {
+.theme-control label:has(:checked) { color: light-dark(#efeee8, #dad8cf); }
+.theme-control label:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-control input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.theme-control svg {
   width: 1.15rem;
   height: 1.15rem;
-  vertical-align: -.28em; /* level with the tabs */
   fill: none;
   stroke: currentColor;
   stroke-width: 1.65;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+@media (hover: hover) {
+  .theme-control label:hover:not(:has(:checked)) { background: var(--tint); color: var(--text); }
+}
+@media (forced-colors: active) { .theme-control label:has(:checked) { outline: 1px solid Highlight; } }
+/* A tap leaves :hover on until the next tap, and the header stays in view, so on touch screens it has no hover style. */
+@media (hover: none) {
+  .site-header a:hover { text-decoration: none; }
+  .site-title a:hover { color: inherit; }
+  .site-header nav a:not([aria-current]):hover { color: var(--muted); }
+}
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
+  .theme-control::before { transition: transform .2s ease-in-out; }
 }
 
-/* Where there is room, the name, the tabs and the icon share one line. */
+/* Where there is room, the name, the tabs and the switch share one line. */
 @media (min-width: 56rem) {
   .site-header {
-    grid-template-columns: auto minmax(0, 1fr) 1.8rem;
+    grid-template-columns: auto minmax(0, 1fr) calc(2 * var(--choice-width) + 6px);
     grid-template-areas: "name nav theme";
     align-items: baseline;
     margin-top: 2.6rem;
   }
   .site-header nav { justify-content: flex-end; }
   .site-header nav a { padding-inline: .62rem; }
+  .theme-control { align-self: center; top: .15rem; } /* level with the tabs */
   main { margin-top: 4.2rem; }
 }
 
@@ -336,10 +362,11 @@ summary { cursor: pointer; }
 }
 .site-footer p { margin: 0; }
 
-/* Touch screens: larger targets around the same words and icon. */
+/* Touch screens: larger targets around the same words and icons. */
 @media (max-width: 36rem), (pointer: coarse) {
-  .theme-toggle { width: 2.75rem; height: 2.75rem; margin: -.35rem -.7rem -.35rem 0; }
-  .theme-toggle svg { width: 1.3rem; height: 1.3rem; vertical-align: -.35em; }
+  .site-header { --choice-width: 2.6rem; }
+  .theme-control input { top: -.35rem; height: calc(100% + .7rem); }
+  .theme-control svg { width: 1.25rem; height: 1.25rem; }
   .site-header nav a, .profile-links a, .list-heading > a, .post-footer nav a {
     display: inline-flex;
     align-items: center;
@@ -354,7 +381,7 @@ summary { cursor: pointer; }
   }
 }
 
-/* Phones: smaller type, and a compact header (name and theme button, then the
+/* Phones: smaller type, and a compact header (name and theme switch, then the
    tabs) that stays pinned to the top of the screen while the page scrolls. */
 @media (max-width: 36rem) {
   /* Links to a heading stop below the pinned header. */
@@ -365,10 +392,11 @@ summary { cursor: pointer; }
   main { margin-top: 1.5rem; }
 
   .site-header {
+    --choice-width: 2.3rem;
+    --choice-height: 1.85rem;
     position: sticky;
     top: -.75rem; /* once pinned, half of the top padding stays visible */
     z-index: 10;
-    grid-template-rows: 2.125rem auto;
     gap: .25rem .75rem;
     margin-top: 0;
     padding-top: 1.5rem;
@@ -390,7 +418,7 @@ summary { cursor: pointer; }
   }
   .site-title { font-size: clamp(1rem, 5.3vw, 1.5rem); }
   /* Equal padding keeps the gaps even; the negative margin lines the words up with the text column. */
-  .site-header nav { justify-content: space-between; margin-inline: -.5rem; }
+  .site-header nav { justify-content: space-between; margin-inline: -.5rem; font-size: 1rem; }
   .site-header nav a, .site-header nav a:first-child { min-width: 0; min-height: 2.5rem; padding-inline: .5rem; }
   .list-heading > a { min-height: 2.25rem; }
 }
@@ -418,6 +446,6 @@ summary { cursor: pointer; }
 @media print {
   :root { color-scheme: light !important; }
   body { width: min(52rem, 100%); font-size: 11pt; }
-  .skip-link, .site-header nav, .theme-toggle, .post-toc { display: none; }
+  .skip-link, .site-header nav, .theme-control, .post-toc { display: none; }
   a { color: inherit; }
 }

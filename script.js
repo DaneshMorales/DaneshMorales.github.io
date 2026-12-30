@@ -5,33 +5,42 @@ try {
   // A theme change can still apply to this page when storage is unavailable.
 }
 
-// One button, whose icon shows the mode it switches to: a sun on the dark page, a moon on the light one.
-const themeToggle = document.createElement('button');
-themeToggle.type = 'button';
-themeToggle.className = 'theme-toggle';
-const themeIcons = {
-  light: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>',
-  dark: '<path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"></path>',
-};
+// The light/dark switch: a sun and a moon side by side, the one in use on a filled background.
+const themeControl = document.createElement('fieldset');
+themeControl.className = 'theme-control';
+themeControl.setAttribute('aria-label', 'Color theme');
+themeControl.innerHTML = `
+  <label title="Light mode">
+    <input type="radio" name="theme" value="light" autocomplete="off" aria-label="Light mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>
+    </svg>
+  </label>
+  <label title="Dark mode">
+    <input type="radio" name="theme" value="dark" autocomplete="off" aria-label="Dark mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"></path>
+    </svg>
+  </label>
+`;
+const themeOptions = themeControl.querySelectorAll('input');
 
 function sendThemeToEmbed(frame, theme) {
   frame.contentWindow?.postMessage({ type: 'post-embed:theme', theme }, '*');
 }
 
 function applyTheme() {
-  // Dark unless the visitor has picked light with the button.
+  // Dark unless the visitor has picked light with the switch.
   const theme = savedTheme === 'light' ? 'light' : 'dark';
-  const other = theme === 'light' ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
-  themeToggle.title = `Switch to ${other} mode`;
-  themeToggle.setAttribute('aria-label', themeToggle.title);
-  themeToggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${themeIcons[other]}</svg>`;
+  themeOptions.forEach(option => { option.checked = option.value === theme; });
   document.querySelectorAll('iframe.post-embed-frame').forEach(frame => sendThemeToEmbed(frame, theme));
 }
 
 applyTheme();
-themeToggle.addEventListener('click', () => {
-  savedTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+themeControl.addEventListener('change', event => {
+  savedTheme = event.target.value;
   applyTheme();
   try {
     localStorage.setItem('theme', savedTheme);
@@ -172,7 +181,7 @@ function initCitations() {
       if (c.venue)  html += `<em>${c.venue}</em>`;
       if (c.volume) html += `, <strong>${c.volume}</strong>`;
       if (c.number) html += `(${c.number})`;
-      if (c.pages)  html += `, pp.&nbsp;${c.pages}`;
+      if (c.pages)  html += /[–-]/.test(c.pages) ? `, pp.&nbsp;${c.pages}` : `, ${c.pages}`; // a single number is an article number
       if (c.year)   html += ` (${c.year})`;
       html += '.';
       // A tag such as [quant-ph] stays on one line.
@@ -306,7 +315,7 @@ function initEmbeds() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelector('.site-header nav')?.after(themeToggle);
+  document.querySelector('.site-header nav')?.after(themeControl);
   initCitations();
   initTOC();
   initEmbeds();
