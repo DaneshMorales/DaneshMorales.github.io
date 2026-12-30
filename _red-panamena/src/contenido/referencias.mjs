@@ -1,5 +1,4 @@
-// Bibliografía de los temas de tesis. Las claves de los temas de computación cuántica coinciden
-// con las del documento «Temas_tesis_cuantica_Panama.tex».
+// Bibliografía de los temas de tesis.
 //
 // Campos: autores, anio, titulo, fuente (revista o editorial), doi, arxiv, url,
 // nota (texto breve en español), idioma ('es' si el título está en español).
@@ -29,14 +28,6 @@ export const referencias = {
     doi: '10.1016/S0003-4916(02)00018-0',
     arxiv: 'quant-ph/9707021',
   },
-  adapted: {
-    autores: 'A. S. Fletcher, P. W. Shor y M. Z. Win',
-    anio: 2008,
-    titulo: 'Structured near-optimal channel-adapted quantum error correction',
-    fuente: '<em>Physical Review A</em> <strong>77</strong>, 012320',
-    doi: '10.1103/PhysRevA.77.012320',
-    arxiv: '0708.3658',
-  },
   wootton: {
     autores: 'J. R. Wootton y D. Loss',
     anio: 2018,
@@ -51,14 +42,6 @@ export const referencias = {
     fuente: 'Tutorial de circuitos dinámicos',
     url: 'https://quantum.cloud.ibm.com/docs/en/tutorials/repetition-codes',
     nota: 'En inglés.',
-  },
-  memory: {
-    autores: 'O. Oreshkov y T. A. Brun',
-    anio: 2007,
-    titulo: 'Continuous quantum error correction for non-Markovian decoherence',
-    fuente: '<em>Physical Review A</em> <strong>76</strong>, 022318',
-    doi: '10.1103/PhysRevA.76.022318',
-    arxiv: '0705.2342',
   },
   readout: {
     autores: 'F. B. Maciejewski, Z. Zimborás y M. Oszmaniec',
@@ -75,22 +58,6 @@ export const referencias = {
     fuente: '<em>Physical Review Letters</em> <strong>106</strong>, 180504',
     doi: '10.1103/PhysRevLett.106.180504',
     arxiv: '1009.3639',
-  },
-  rc: {
-    autores: 'J. J. Wallman y J. Emerson',
-    anio: 2016,
-    titulo: 'Noise tailoring for scalable quantum computation via randomized compiling',
-    fuente: '<em>Physical Review A</em> <strong>94</strong>, 052325',
-    doi: '10.1103/PhysRevA.94.052325',
-    arxiv: '1512.01098',
-  },
-  tomography: {
-    autores: 'I. L. Chuang y M. A. Nielsen',
-    anio: 1997,
-    titulo: 'Prescription for experimental determination of the dynamics of a quantum black box',
-    fuente: '<em>Journal of Modern Optics</em> <strong>44</strong>, 2455–2467',
-    doi: '10.1080/09500349708231894',
-    arxiv: 'quant-ph/9610001',
   },
   dd: {
     autores: 'L. Viola y S. Lloyd',
@@ -123,13 +90,19 @@ export const referencias = {
     doi: '10.1103/PhysRevA.80.012304',
     arxiv: 'quant-ph/0606161',
   },
-  randomstates: {
-    autores: 'O. Giraud',
-    anio: 2007,
-    titulo: 'Distribution of bipartite entanglement for random pure states',
-    fuente: '<em>Journal of Physics A</em> <strong>40</strong>, 2793–2801',
-    doi: '10.1088/1751-8113/40/11/014',
-    arxiv: 'quant-ph/0611285',
+  sumo: {
+    autores: 'P. A. Lopez y otros',
+    anio: 2018,
+    titulo: 'Microscopic Traffic Simulation using SUMO',
+    fuente: '21st International Conference on Intelligent Transportation Systems, IEEE',
+    doi: '10.1109/ITSC.2018.8569938',
+  },
+  presion: {
+    autores: 'P. Varaiya',
+    anio: 2013,
+    titulo: 'The Max-Pressure Controller for Arbitrary Networks of Signalized Intersections',
+    fuente: 'Springer',
+    doi: '10.1007/978-1-4614-6243-9_2',
   },
   geodesicas: {
     autores: 'Y. Li, J. Qiu y S. Calinon',

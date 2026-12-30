@@ -4,7 +4,6 @@
 import { textosCarreras as t } from '../../contenido/textos-carreras.mjs';
 import { citas, definiciones } from '../../contenido/citas.mjs';
 import { temas } from '../../contenido/temas.mjs';
-import { navegacion } from '../../contenido/sitio.mjs';
 import { contacto } from '../../contenido/contacto.mjs';
 import { leerMas, botonPausa } from '../componentes.mjs';
 import * as dibujos from '../graficos-carreras.mjs';
@@ -51,8 +50,8 @@ const lectura = ([titulo, autores, arxiv]) => `${enlace(`https://arxiv.org/abs/$
 
 // Los temas de tesis, por su slug. El título y la pregunta salen de temas.mjs.
 const tema = (slug, ctx) => {
-  const x = slug === 'propio' ? { titulo: t.rotulos.propio } : buscar(Object.fromEntries(temas.map((y) => [y.slug, y])), slug, 'Tema desconocido');
-  return { ...x, enlace: `<a href="${ctx.raiz}temas/#${slug}">${x.titulo}</a>` };
+  const x = buscar(Object.fromEntries(temas.map((y) => [y.slug, y])), slug, 'Tema desconocido');
+  return { ...x, enlace: `<a href="${ctx.raiz}oportunidades/#${slug}">${x.titulo}</a>` };
 };
 const empezar = (slugs, ctx) => `<div class="razon">
   <h3>${t.rotulos.empezar}</h3>
@@ -101,7 +100,7 @@ function computadora(m) {
 export function render(ctx) {
   const { matematica: mat, fisica, computadoras: comp, ingenieria: ing, profesores } = t;
   // Las tres carreras y, aparte, lo que es para todas
-  const { partes } = navegacion.find((p) => p.ruta === ruta), parte = ([id, nombre]) => `<li><a href="#${id}">${nombre}</a></li>`;
+  const partes = [['matematica', 'Matemática'], ['fisica', 'Física'], ['ingenieria', 'Ingeniería'], ['computadoras', 'Las cinco computadoras'], ['profesores', 'Para quien enseña']], parte = ([id, nombre]) => `<li><a href="#${id}">${nombre}</a></li>`;
   const cuerpo = `<div class="caja">
 <div class="portada">
   <h1>${t.encabezado}</h1>
@@ -109,7 +108,7 @@ export function render(ctx) {
 </div>
 
 <div class="seccion carreras" data-carreras>
-<nav class="carreras__cual" aria-label="En esta página"><ul>${partes.slice(0, 3).map(parte).join('')}</ul><ul class="accesos">${partes.slice(3).concat([['contacto', contacto.estudiantes.titulo]]).map(parte).join('')}</ul></nav>
+<nav class="carreras__cual" aria-label="En esta página"><ul>${partes.slice(0, 3).map(parte).join('')}</ul><ul class="accesos">${partes.slice(3).concat([['contacto', contacto.titulo]]).map(parte).join('')}</ul></nav>
 <div>
 ${carrera('matematica', mat, `${mat.materias.map((m) => `<div class="razon">
   <h3>${m.materia}</h3>
@@ -164,7 +163,7 @@ ${comp.lista.map(computadora).join('\n')}
 </div>`;
 
   return {
-    titulo: t.titulo, descripcion: t.descripcion, cuerpo, publico: 'estudiantes',
+    titulo: t.titulo, descripcion: t.descripcion, cuerpo, estilos: ['carreras'],
     guiones: ['carreras', 'cuadrado', 'rosca', 'potencias', 'transmon', 'iones', 'atomos', 'fotones', 'rmn', 'nevera'],
   };
 }

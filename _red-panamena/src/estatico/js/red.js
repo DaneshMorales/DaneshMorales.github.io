@@ -1,64 +1,59 @@
-// El mapa de las metas: al llegar a la vista recorre 2027, 2030 y 2036 una sola vez.
-// Después, cada año es un botón. Sin JavaScript se ve la última etapa completa.
+// El mapa de la red. Al llegar a la vista se dibujan primero las líneas que unen las provincias y después las que
+// salen del país. Luego unos puntos van y vienen por ellas. El botón los detiene. Sin JavaScript, o si el sistema
+// pide menos movimiento, se ve el mapa completo y quieto.
 
 const calma = window.matchMedia('(prefers-reduced-motion: reduce)');
+const MUESTRAS = 48, VUELTA = 7; // puntos en que se mide cada línea; segundos de ida y vuelta
 
 document.querySelectorAll('[data-animacion="red"]').forEach((figura) => {
-  const mapa = figura.querySelector('svg');
-  const etapas = [...figura.querySelectorAll('[data-etapa-boton]')];
-  let relojes = [];
+  const mapa = figura.querySelector('svg'), boton = figura.querySelector('[data-pausa]');
+  let pausada = calma.matches, visible = false, llego = pausada, cuadro = 0, t = 0, antes = 0;
 
-  const mostrar = (n) => {
-    figura.dataset.etapa = n;
-    etapas.forEach((e, i) => {
-      e.setAttribute('aria-pressed', String(i + 1 === n));
-      e.closest('li').classList.toggle('es-actual', i + 1 === n);
+  const viajeros = [...mapa.querySelectorAll('.r-linea, .r-afuera')].flatMap((linea, i) => {
+    const largo = linea.getTotalLength(), afuera = linea.matches('.r-afuera');
+    const lugares = Array.from({ length: MUESTRAS + 1 }, (_, n) => linea.getPointAtLength((largo * n) / MUESTRAS));
+    return (afuera ? [0, 0.5] : [0]).map((desfase) => {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      p.setAttribute('r', 6);
+      p.setAttribute('class', 'r-viajero');
+      mapa.append(p);
+      return { p, lugares, desfase: desfase + i * 0.37 };
     });
-    viajar(n === 3);
+  });
+  const poner = () => {
+    for (const { p, lugares, desfase } of viajeros) {
+      const f = (t / VUELTA + desfase) % 1, x = (f < 0.5 ? f * 2 : 2 - f * 2) * MUESTRAS, k = Math.min(Math.floor(x), MUESTRAS - 1);
+      const a = lugares[k], b = lugares[k + 1];
+      p.setAttribute('transform', `translate(${(a.x + (b.x - a.x) * (x - k)).toFixed(1)} ${(a.y + (b.y - a.y) * (x - k)).toFixed(1)})`);
+    }
   };
-  const recorrer = () => {
-    relojes.forEach(clearTimeout);
-    relojes = [1, 2, 3].map((n, i) => setTimeout(() => mostrar(n), i * 1900));
-  };
-
-  // Viajeros: puntos que salen del país por las líneas de afuera y regresan por ellas.
-  const caminos = calma.matches ? [] : [...mapa.querySelectorAll('.r-afuera')];
-  const viajeros = caminos.flatMap((c) => [0, 0.5].map((desfase) => {
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    p.setAttribute('r', 6);
-    p.setAttribute('class', 'r-viajero');
-    mapa.append(p);
-    return { p, c, largo: c.getTotalLength(), desfase };
-  }));
-  let cuadro = 0, visible = false, activos = false, t = 0, antes = 0;
   const paso = (ahora) => {
-    cuadro = 0;
     t += antes ? Math.min((ahora - antes) / 1000, 0.05) : 0;
     antes = ahora;
-    for (const v of viajeros) {
-      const f = (t / 7 + v.desfase) % 1, ida = f < 0.5 ? f * 2 : 2 - f * 2;
-      const q = v.c.getPointAtLength(v.largo * ida);
-      v.p.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);
-    }
-    seguir();
+    poner();
+    cuadro = requestAnimationFrame(paso);
   };
   const seguir = () => {
-    if (activos && visible && !document.hidden && !calma.matches) { if (!cuadro) cuadro = requestAnimationFrame(paso); } else { cancelAnimationFrame(cuadro); cuadro = 0; antes = 0; }
+    cancelAnimationFrame(cuadro);
+    antes = 0;
+    if (!pausada && visible && llego && !document.hidden) cuadro = requestAnimationFrame(paso);
   };
-  const viajar = (si) => { activos = si; seguir(); };
+  const pausar = (si) => {
+    pausada = si;
+    boton.textContent = si ? boton.dataset.seguir : boton.dataset.pausa;
+    if (!si && calma.matches) figura.classList.add('viajan');
+    seguir();
+  };
+
+  poner();
+  boton.hidden = false;
+  boton.addEventListener('click', () => pausar(!pausada));
   document.addEventListener('visibilitychange', seguir);
-
-  etapas.forEach((e, i) => {
-    e.disabled = false;
-    e.addEventListener('click', () => { relojes.forEach(clearTimeout); mostrar(i + 1); });
-  });
-
-  let empezo = calma.matches;
-  figura.classList.add('con-etapas');
-  if (empezo) mostrar(3); else figura.dataset.etapa = 0;
+  if (!llego) figura.classList.add('por-dibujar');
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible && !empezo) { empezo = true; recorrer(); }
+    if (visible && !llego) { llego = true; figura.classList.replace('por-dibujar', 'dibujada'); }
     seguir();
   }, { threshold: 0.35 }).observe(mapa);
+  pausar(pausada);
 });

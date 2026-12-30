@@ -1,4 +1,4 @@
-// Convocatorias, material de estudio y consejos de la página «Cómo empezar».
+// Las convocatorias de «Oportunidades para estudiantes» y el material de «Cómo empezar».
 //
 // Campos de cada entrada:
 //   nombre, url, descripcion
@@ -193,53 +193,10 @@ export const colegio = [
     descripcion: 'Una fundación panameña que organiza actividades gratuitas de matemática para todas las edades.',
   },
   {
-    nombre: 'Laboratorio de péndulos de PhET',
-    url: 'https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_es.html',
-    descripcion: 'Una simulación en español. Después intenta medir la gravedad de Panamá con un péndulo de verdad, como hicieron en Portobelo en 1704.',
-  },
-  {
     nombre: 'Jóvenes Científicos',
     url: 'https://www.senacyt.gob.pa/programa-de-jovenes-cientificos-para-el-ano-2027-ronda-2/',
     estado: 'La convocatoria para 2027 ya cerró',
     cerrada: true,
     descripcion: 'Programa de SENACYT para estudiantes de octavo a duodécimo grado que quieren investigar con un científico.',
-  },
-];
-
-export const volver = [
-  {
-    nombre: 'Inserción de Profesionales, ronda II de 2026',
-    url: 'https://www.senacyt.gob.pa/convocatoria-publica-para-la-insercion-de-profesionales-2026-ronda-ii/',
-    estado: 'Hasta el 17 de febrero de 2027, 3:00 p. m.',
-    cierre: '2027-02-17',
-    estadoCerrado: 'Esta ronda cerró el 17 de febrero de 2027.',
-    descripcion: 'SENACYT paga hasta tres años para que una institución de Panamá contrate a un panameño con doctorado. Hay que haber tenido una beca de SENACYT o haber hecho el doctorado en una de las 200 primeras universidades del ranking QS, y haber vuelto al país a más tardar el 5 de febrero de 2027.',
-  },
-];
-
-export const consejos = [
-  {
-    titulo: 'Lee el artículo en desorden',
-    texto: 'Primero el resumen, las figuras y las conclusiones; después lo demás. Escribe la pregunta y el resultado con tus palabras, y anota lo que no entiendas.',
-  },
-  {
-    titulo: 'Repite antes de inventar',
-    texto: 'Reproducir una figura o un cálculo es la mejor manera de entender un artículo. Después cambia una sola cosa y compara.',
-  },
-  {
-    titulo: 'Haz la pregunta más pequeña',
-    texto: 'Si suena a «estudiar tal cosa en general», todavía es muy grande. Quédate con un solo caso que puedas terminar en dos semestres.',
-  },
-  {
-    titulo: 'Escríbele a quien hizo el trabajo',
-    texto: 'Preséntate en dos líneas, haz una pregunta concreta y no pidas más de una cosa. Si no te contesta, no lo tomes a mal y escríbele a otra persona.',
-  },
-  {
-    titulo: 'Usa la IA, pero comprueba todo',
-    texto: 'Ayuda a buscar, a programar y a revisar cuentas. La pregunta la escoges tú, y cada paso lo compruebas antes de seguir, porque los errores se acumulan.',
-  },
-  {
-    titulo: 'Un posgrado puede venir pagado',
-    texto: 'Muchos doctorados y algunas maestrías de investigación pagan un sueldo. Depende de cada lugar, así que pregunta antes de mandar la solicitud.',
   },
 ];

@@ -5,36 +5,34 @@
 //   editable(html)      la misma página, con cada texto señalado y el programa de scripts/editar/
 //   aplicar(cambios)    escribe los cambios en los archivos. También: node scripts/textos.mjs cambios.json
 //
-// Cada texto se nombra por su camino: `propuesta.preguntas.lista.2.respuesta`.
+// Cada texto se nombra por su camino: `textosOportunidades.tesis.lista.2.texto`.
 // Un cambio es { id, antes, ahora }. `ahora` vacío quita el texto, y cada renglón de `ahora` es un párrafo. El `id`
-// puede ser también el de un bloque entero (`propuesta.preguntas.lista.2`), una cita (`citas.shor`) o una parte de una
+// puede ser también el de un bloque entero (`textosOportunidades.tesis.lista.2`), una cita (`citas.shor`) o una parte de una
 // página (`pagina.por-que.dinero`); las partes de una página no están en un solo archivo y se quitan a mano.
-// Para no borrar lo que no es, un bloque dice en `dentro` cuál era uno de sus textos: ['respuesta', 'No. Los temas…'].
+// Para no borrar lo que no es, un bloque dice en `dentro` cuál era uno de sus textos: ['texto', 'Al final…'].
+// Una nota (`nota.` y el camino de lo que comenta) dice en `ahora` lo que hay que hacer allí. Nunca se aplica sola.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Se importan antes que las plantillas: para editar, los textos se señalan aquí, antes de que nadie los use.
-import * as charla from '../src/contenido/charla.mjs';
 import * as citas from '../src/contenido/citas.mjs';
 import * as contacto from '../src/contenido/contacto.mjs';
-import * as fuentes from '../src/contenido/fuentes.mjs';
 import * as integrantes from '../src/contenido/integrantes.mjs';
-import * as propuesta from '../src/contenido/propuesta.mjs';
 import * as recursos from '../src/contenido/recursos.mjs';
 import * as sitio from '../src/contenido/sitio.mjs';
 import * as temas from '../src/contenido/temas.mjs';
 import * as carreras from '../src/contenido/textos-carreras.mjs';
-import * as estudiantes from '../src/contenido/textos-estudiantes.mjs';
+import * as empezar from '../src/contenido/textos-empezar.mjs';
 import * as inicio from '../src/contenido/textos-inicio.mjs';
 import * as porQue from '../src/contenido/textos-por-que.mjs';
-import * as textosTemas from '../src/contenido/textos-temas.mjs';
+import * as textosOportunidades from '../src/contenido/textos-oportunidades.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MODULOS = {
-  charla, contacto, fuentes, integrantes, propuesta, recursos, sitio, temas,
-  'textos-carreras': carreras, 'textos-estudiantes': estudiantes, 'textos-inicio': inicio, 'textos-por-que': porQue, 'textos-temas': textosTemas,
+  contacto, integrantes, recursos, sitio, temas,
+  'textos-carreras': carreras, 'textos-empezar': empezar, 'textos-inicio': inicio, 'textos-oportunidades': textosOportunidades, 'textos-por-que': porQue,
 };
 const archivo = (nombre) => path.join(RAIZ, 'src', 'contenido', `${nombre}.mjs`);
 
@@ -88,7 +86,7 @@ export function aplicar(cambios) {
 
   const pendientes = [];
   for (const cambio of cambios) {
-    if (RARO.test(cambio.ahora)) { aMano.push(cambio); continue; }
+    if (cambio.id.startsWith('nota.') || RARO.test(cambio.ahora)) { aMano.push(cambio); continue; }
     const cita = /^citas\.(\w+)$/.exec(cambio.id)?.[1], sitios = [], [clave, texto] = cambio.dentro ?? [], lista = cambio.id.replace(/\.\d+$/, '');
     for (const [nombre, codigo] of codigos) {
       const lugares = localizar(codigo), esBloque = (id) => { const l = clave && !cambio.ahora && id.replace(/\.\d+$/, '') === lista && lugares.get(`${id}.${clave}`); return l && l.tipo === 'texto' && dice(codigo, l) === texto; };
@@ -123,7 +121,7 @@ export function aplicar(cambios) {
     if (!hechos.includes(cambio)) hechos.push(cambio);
   }
   const archivos = [...codigos].map(([n, ahora]) => ({ nombre: `${n}.mjs`, ruta: archivo(n), antes: readFileSync(archivo(n), 'utf8'), ahora })).filter((x) => x.antes !== x.ahora);
-  const mensaje = `${hechos.length} de ${cambios.length} cambio(s) pasados a ${archivos.map((x) => x.nombre).join(', ') || 'ningún archivo'}.${aMano.length ? ` Para hacer a mano: ${aMano.map((c) => c.id).join(', ')}.` : ''}`;
+  const mensaje = `${hechos.length} de ${cambios.length} cambio(s) pasados a ${archivos.map((x) => x.nombre).join(', ') || 'ningún archivo'}.${aMano.length ? ` Para hacer a mano: ${aMano.map((c) => (c.id.startsWith('nota.') ? `la nota «${c.ahora}»` : c.id)).join(', ')}.` : ''}`;
   return { archivos, aMano, mensaje };
 }
 
@@ -134,7 +132,7 @@ const [ABRE, CIERRA, FIN, CIFRA] = ['\uE000', '\uE001', '\uE002', 0xe010];
 const MARCAS = /[\uE000-\uE01F]/g;
 const textos = [];
 // Lo que no es texto para leer: claves, direcciones, fechas y números de los dibujos.
-const NO = /(?:^|\.)(?:asunto|compartir|slug|clave|grupo|url|ruta|sigue|idiomaNombre|rutaBase|whatsapp|revisado|id|lang|cierre|correo|web|video|fecha|minuto|dibujo|animacion|citas|definiciones|temas\.\d+|tema|referencias|leer|casos|matrices\.\d+\.[01]|botones\.\d+\.0|partes\.\d+\.0|materias\.\d+\.idea|lista\.\d+\.1\.\d+|afuera\.\d+\.enlace)(?:\.|$)/;
+const NO = /(?:^|\.)(?:anterior|anteriores|formulario|telefono|asunto|compartir|slug|clave|grupo|url|ruta|sigue|idiomaNombre|rutaBase|whatsapp|revisado|id|lang|cierre(?!\.)|correo|web|video|fecha|minuto|dibujo|animacion|citas|definiciones|temas\.\d+|tema|referencias|leer|casos|matrices\.\d+\.[01]|grupos\.\d+\.nombre|botones\.\d+\.0|partes\.\d+\.0|materias\.\d+\.idea|lista\.\d+\.1\.\d+|afuera\.\d+\.enlace)(?:\.|$)/;
 
 if (process.env.EDITAR) {
   const marcar = (objeto, clave, id) => {
@@ -151,8 +149,9 @@ if (process.env.EDITAR) {
   }
   for (const clave of Object.keys(citas.citas)) marcar(citas.citas[clave], 'texto', `citas.${clave}`);
 }
-// Los que falta decir con palabras propias: una lista de textos, si existe. Salen subrayados con puntos al editar.
-const LISTA = path.join(RAIZ, 'notas', 'por-revisar.json'), porRevisar = new Set(process.env.EDITAR && existsSync(LISTA) ? JSON.parse(readFileSync(LISTA, 'utf8')) : []);
+// Los que conviene mirar primero: una lista, si existe, de textos o de pares [texto, por qué]. Salen subrayados con puntos al editar.
+const LISTA = path.join(RAIZ, 'notas', 'por-revisar.json');
+const porRevisar = new Map((process.env.EDITAR && existsSync(LISTA) ? JSON.parse(readFileSync(LISTA, 'utf8')) : []).map((x) => (Array.isArray(x) ? x : [x, 'Falta decirlo con tus palabras.'])));
 
 export function editable(html, { raiz, ruta }) {
   const usados = {};
@@ -163,8 +162,8 @@ export function editable(html, { raiz, ruta }) {
       usados[id] = valor;
       return `<x-t n="${id}">`;
     })));
-  const paginas = [['', 'Portada'], ...sitio.navegacion.map((p) => [p.ruta, p.texto.replace(MARCAS, '')])];
-  const datos = JSON.stringify({ raiz, ruta, paginas, textos: usados, revisar: Object.keys(usados).filter((id) => porRevisar.has(usados[id])) }).replace(/</g, '\\u003c');
+  const paginas = [sitio.portada, ...sitio.navegacion].map((p) => [p.ruta, p.texto.replace(MARCAS, '')]);
+  const datos = JSON.stringify({ raiz, ruta, paginas, textos: usados, revisar: Object.fromEntries(Object.entries(usados).filter(([, texto]) => porRevisar.has(texto)).map(([id, texto]) => [id, porRevisar.get(texto)])) }).replace(/</g, '\\u003c');
   return cuerpo.replace('</head>', () => `<link rel="stylesheet" href="${raiz}editar/editar.css">\n</head>`)
     .replace('</body>', () => `<script type="application/json" id="textos">${datos}</script>\n<script type="module" src="${raiz}editar/editar.js"></script>\n</body>`);
 }

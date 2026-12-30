@@ -1,13 +1,7 @@
-// El sitio funciona completo sin JavaScript. Este archivo añade los días que faltan para cada plazo, la apertura
-// de un tema o de una fuente cuando se llega por su enlace (temas/#codigos-css) y el paso a la página nueva cuando
-// el enlace es de una parte que se mudó.
-// Las animaciones están en los otros archivos de esta carpeta.
+// El sitio funciona completo sin JavaScript. Este archivo añade los días que faltan para cada plazo y la apertura de
+// un tema cuando se llega por su enlace (oportunidades/#codigos-css). Lo demás está en los otros archivos de esta carpeta.
 (function () {
   'use strict';
-
-  // --- Partes que se mudaron de página (contenido/sitio.mjs) ---------------------------
-  var mudanza = JSON.parse(document.body.getAttribute('data-mudanzas') || '{}')[location.hash.slice(1)];
-  if (mudanza) { location.replace(mudanza); return; }
 
   // --- Plazos de convocatorias ---------------------------------------------------
   // Si un plazo venció después de publicar la página, cambia el texto. Si no, dice cuántos días faltan
@@ -42,7 +36,7 @@
     caja.hidden = !abierta;
   });
 
-  // --- Abrir el tema o la fuente a la que apunta la dirección --------------------------
+  // --- Abrir el tema al que apunta la dirección -----------------------------------------
   var abrir = function () {
     var id = decodeURIComponent(location.hash.slice(1));
     var el = id && document.getElementById(id);

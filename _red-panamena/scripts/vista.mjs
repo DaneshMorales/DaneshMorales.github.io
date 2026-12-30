@@ -11,8 +11,8 @@ import { sitio, navegacion } from '../src/contenido/sitio.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), SALIDA = path.join(RAIZ, 'vista');
 const PUBLICO = `${sitio.url}${sitio.rutaBase}`;
-const TITULO = 'Quantum Panama: orden nuevo, para editar';
-const RESUMEN = 'Copia privada del sitio de la Red Panameña de Computación e Información Cuántica, con las páginas en un orden nuevo. La portada es corta y lleva a «Por qué cuántica», «Por carrera», «Temas de tesis», «Cómo empezar» y «La propuesta». El botón «Editar los textos» permite tocar una frase para cambiarla, quitarla o añadir otra; los cambios se guardan solos y se ven en una lista. Fondo blanco, azul y rojo.';
+const TITULO = 'Red cuántica de Panamá: copia para editar';
+const RESUMEN = 'Copia privada del sitio de la Red Panameña de Computación e Información Cuántica. La portada lleva a tres páginas: «Por qué cuántica», «Oportunidades para estudiantes» y «Cómo empezar». El botón «Editar los textos» permite tocar una frase para cambiarla, quitarla o añadir otra; los cambios se guardan solos y se ven en una lista. Fondo blanco, azul y rojo.';
 
 // Página del sitio → archivo de la copia
 const PAGINAS = Object.fromEntries([['', 'index.html'], ...navegacion.map((p) => [p.ruta, `${p.ruta.slice(0, -1)}.html`])]);
@@ -38,7 +38,6 @@ const destino = (desde, ref) => {
 for (const [desde, archivo] of Object.entries(PAGINAS)) {
   const html = sinVersion(readFileSync(path.join(origen, desde, 'index.html'), 'utf8'))
     .replace(/\b(href|src)="([^"]*)"/g, (_, a, ref) => `${a}="${destino(desde, ref)}"`)
-    .replace(/data-mudanzas="([^"]*)"/, (_, m) => `data-mudanzas="${m.replace(/(&quot;:&quot;)([^&]*)/g, (__, dos, ref) => dos + destino(desde, ref))}"`)
     .replace(/(id="textos">)(.*?)(<\/script>)/s, (_, a, datos, z) => `${a}${JSON.stringify({ ...JSON.parse(datos), raiz: '', rutas: PAGINAS }).replace(/</g, '\\u003c')}${z}`)
     // Las etiquetas para redes y buscadores apuntan al sitio publicado
     .replace(/<meta (?:property="og:|name="twitter:)[^>]*>\n?/g, '').replace(/<link rel="canonical"[^>]*>\n?/, '');

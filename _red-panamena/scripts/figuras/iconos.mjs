@@ -1,40 +1,45 @@
-// Genera el icono del sitio (src/estatico/img/favicon.svg) y las páginas que se
-// fotografían para hacer los PNG: el icono, con la silueta del istmo, y la imagen que aparece al
-// compartir el enlace, con el mapa de puntos de la portada.
-// Uso: node scripts/figuras/iconos.mjs [carpeta-para-las-páginas]
-//
-// Los PNG son capturas de esas páginas, hechas con cualquier navegador:
-//   icono.html a 32 × 32 (favicon-32.png) y a 180 × 180 (apple-touch-icon.png)
-//   social.html a 1200 × 630 (social.png)
+// Hace los iconos del sitio, la imagen que aparece al compartir el enlace y el logo suelto. Uso: npm run imagenes
+//   src/estatico/img/   favicon.svg, favicon-32.png y apple-touch-icon.png   el logo en un cuadrado blanco
+//                       social.png (1200 × 630)                              el logo, el nombre y el mapa de puntos
+//   logo/               logo.svg, logo-sobre-azul.svg y logo-perfil.png      para afiches, presentaciones y redes; no se publica
+// El logo está en src/plantillas/graficos.mjs. Los PNG los fotografía Chrome (scripts/pdf/navegador.mjs).
+// Si cambia el logo, el nombre o el lema, hay que volver a hacerlos.
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { silueta } from '../../src/contenido/mapa-geometria.mjs';
-import { mapaPuntos } from '../../src/plantillas/graficos.mjs';
+import { logo, logoCuadrado, SOBRE_AZUL, mapaPuntos } from '../../src/plantillas/graficos.mjs';
 import { sitio } from '../../src/contenido/sitio.mjs';
+import { abrirNavegador } from '../pdf/navegador.mjs';
 
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const AZUL = '#1547b0';
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), IMG = path.join(RAIZ, 'src/estatico/img'), LOGO = path.join(RAIZ, 'logo');
+const suelto = (svg) => `${svg.replace(/<svg[^>]*?viewBox=("[^"]*")[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox=$1>')}\n`;
+const guardar = (carpeta, archivo, datos) => { mkdirSync(carpeta, { recursive: true }); writeFileSync(path.join(carpeta, archivo), datos); console.log(`${path.relative(RAIZ, carpeta)}/${archivo}`); };
 
-// La silueta mide 1000 × 419; en el icono ocupa casi todo el ancho y se engorda un poco para que se lea.
-const icono = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200"><rect width="1200" height="1200" fill="${AZUL}"/><path transform="translate(70 335) scale(1.06 1.26)" d="${silueta}" fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"/></svg>\n`;
-writeFileSync(path.join(RAIZ, 'src/estatico/img/favicon.svg'), icono);
+guardar(IMG, 'favicon.svg', suelto(logoCuadrado({ redondo: 10 })));
+guardar(LOGO, 'logo.svg', suelto(logo()));
+guardar(LOGO, 'logo-sobre-azul.svg', suelto(logo(SOBRE_AZUL)));
 
-const destino = process.argv[2];
-if (destino) {
-  mkdirSync(destino, { recursive: true });
-  const fuentes = path.join(RAIZ, 'src/estatico/fuentes');
-  const base = 'html,body{margin:0;height:100%}svg{display:block}';
-  writeFileSync(path.join(destino, 'icono.html'), `<!doctype html><meta charset="utf-8"><style>${base}svg{width:100vw;height:100vh}</style>${icono}`);
-  writeFileSync(path.join(destino, 'social.html'), `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:A;src:url(alegreya-extrabold.woff2)}
-${base}body{background:#0b1a40;color:#fff;font:800 80px/1.02 A;letter-spacing:-.012em;position:relative;overflow:hidden}
-p{position:absolute;left:64px;top:46px;margin:0;font-size:32px;letter-spacing:-.005em;color:#c5cfe8}
-h1{position:absolute;left:62px;top:96px;margin:0;font-size:66px;white-space:nowrap}
-svg{position:absolute;left:142px;top:198px;width:916px;overflow:visible}
+const letra = readFileSync(path.join(RAIZ, 'src/estatico/fuentes/alegreya-extrabold.woff2')).toString('base64');
+const hoja = (estilo, cuerpo) => `<!doctype html><meta charset="utf-8"><style>@font-face{font-family:A;src:url(data:font/woff2;base64,${letra})}html,body{margin:0}svg{display:block}${estilo}</style>${cuerpo}`;
+const social = hoja(`body{width:1200px;height:630px;background:#1547b0;color:#fff;font-family:A;position:relative;overflow:hidden}
+.logo{position:absolute;left:62px;top:52px;width:128px}
+p{position:absolute;left:212px;top:54px;margin:0;max-width:13.8em;font-size:31px;line-height:33px}
+h1{position:absolute;left:62px;top:146px;margin:0;font-size:67px;line-height:1;letter-spacing:-.012em;white-space:nowrap}
+.mapa{position:absolute;left:180px;top:238px;width:840px;overflow:visible}
 .malla--gruesa{display:none}.m-lineas,.m-puntos,.m-error,.m-arreglo{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.m-lineas{stroke:#2b4891}.m-puntos{stroke:#c9d7ff}.m-error{stroke:#ff5a52}.m-arreglo{stroke:#5b8cff}.m-luz{fill:#fff}
-</style><p>${sitio.nombre}</p><h1>${sitio.lema}</h1>${mapaPuntos({ titulo: '', descripcion: '' })}`);
-  console.log(`Páginas en ${destino}. Copie ahí ${path.join(fuentes, 'alegreya-extrabold.woff2')} antes de capturar social.html.`);
+.m-lineas{stroke:#5b82d8}.m-puntos{stroke:#fff}.m-error{stroke:#ff6f67}.m-arreglo{stroke:#a9c4ff}.m-luz{fill:#fff}`,
+`${logo(SOBRE_AZUL)}<p>${sitio.nombre}</p><h1>${sitio.lema}</h1>${mapaPuntos({ titulo: '', descripcion: '' })}`);
+
+const chrome = await abrirNavegador();
+try {
+  const foto = async (carpeta, archivo, html, width, height) => guardar(carpeta, archivo, await (await chrome.pagina(html)).foto({ x: 0, y: 0, width, height, scale: 1 }));
+  const cuadrado = (lado, svg) => hoja(`svg{width:${lado}px;height:${lado}px}`, svg);
+  await foto(IMG, 'favicon-32.png', cuadrado(32, logoCuadrado()), 32, 32);
+  await foto(IMG, 'apple-touch-icon.png', cuadrado(180, logoCuadrado({ aire: 5 })), 180, 180);
+  // Las fotos de perfil se recortan en círculo: el logo ocupa tres cuartos del ancho
+  await foto(LOGO, 'logo-perfil.png', hoja('body{width:1080px;height:1080px;display:grid;place-items:center;background:#fff}svg{width:800px}', logo()), 1080, 1080);
+  await foto(IMG, 'social.png', social, 1200, 630);
+} finally {
+  await chrome.cerrar();
 }

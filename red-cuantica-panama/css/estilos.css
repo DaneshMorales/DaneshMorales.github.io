@@ -1,0 +1,551 @@
+/* Red Panameña de Computación e Información Cuántica
+   Dos colores con el mismo papel en todas las figuras:
+   azul = lo que funciona o lo que ya hay; rojo = el error o el cambio. */
+
+/* Fuentes: Alegreya y Alegreya Sans, de Huerta Tipográfica (Argentina). */
+@font-face { font-family: Alegreya; src: url(../fuentes/alegreya-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(../fuentes/alegreya-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(../fuentes/alegreya-extrabold.woff2) format("woff2"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../fuentes/alegreyasans-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../fuentes/alegreyasans-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../fuentes/alegreyasans-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../fuentes/alegreyasans-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --azul: #1547b0;
+  --azul-hondo: #0d3183;
+  --noche: #0b1a40;
+  --rojo: #d0202c;
+  --tinta: #15181f;
+  --gris: #4b515e;
+  --linea: #d6dbe4;
+  --fondo: #fff;
+  --serif: Alegreya, "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Alegreya Sans", "Gill Sans", "Segoe UI", system-ui, sans-serif;
+  --columna: 41rem;
+  --ancho: 66rem;
+  --margen: clamp(1.15rem, 5vw, 2.5rem);
+  --margen-titulo: 19rem;
+  --pestanas: 3.1rem; /* lo que ocupan las pestañas, que se quedan arriba al bajar */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Cifras altas: en esta letra, el cero antiguo se confunde con una o. Lleva !important porque el atajo `font`
+   las devuelve a su forma normal. Donde una cifra cambia o va en columna, --cifras las hace del mismo ancho. */
+*, *::before, *::after { font-variant-numeric: lining-nums var(--cifras,) !important; }
+.mando, .barras b, [data-anio] { --cifras: tabular-nums; }
+[hidden] { display: none !important; }
+/* Sin scroll-behavior: smooth. En Chrome la animación se corta si el destino está en un desplegable
+   cerrado, y las citas y los enlaces a los temas se quedan a medio camino. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--pestanas) + 1.3rem); }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 400 1.25rem/1.5 var(--serif);
+  overflow-wrap: break-word;
+}
+
+/* Todo se alinea a una misma columna; lo que necesita más ancho lo pide con .ancho */
+.caja { width: min(var(--ancho), 100% - 2 * var(--margen)); margin-inline: auto; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 800; line-height: 1.08; letter-spacing: -.012em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 1.45rem + 3.7vw, 4rem); line-height: 1.02; }
+h2 { font-size: clamp(1.7rem, 1.35rem + 1.5vw, 2.4rem); max-width: 25ch; margin-bottom: .6em; }
+h3, h4 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.005em; margin-bottom: .25em; }
+p, ul, ol, dl { margin: 0 0 1em; }
+p, li, dd { text-wrap: pretty; }
+p { max-width: var(--columna); }
+ul, ol { padding-left: 1.15em; }
+li { margin-bottom: .35em; }
+li::marker { color: var(--gris); }
+img, svg { max-width: 100%; }
+cite { font-style: italic; }
+.junto { white-space: nowrap; }
+sup { font: 500 .68em/0 var(--sans); vertical-align: .5em; }
+
+/* Los enlaces se distinguen por el color y se subrayan al pasar por encima o enfocarlos. */
+a { color: var(--azul); text-decoration: none; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+a:hover, a:focus-visible { text-decoration-line: underline; }
+:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+main:focus, [tabindex="-1"]:focus { outline: none; }
+.saltar { position: absolute; top: -5rem; left: var(--margen); z-index: 5; padding: .5rem .9rem; background: var(--tinta); color: #fff; }
+.saltar:focus { top: .5rem; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Cabecera. El logo y, a su lado, el nombre en dos líneas parejas: el ancho de la letra decide dónde se parte.
+   Al bajar, el nombre se va y las pestañas se quedan: se reparten todo el ancho y cada una va centrada en su parte.
+   La de la página en que estás va en negro y subrayada. */
+.cabecera { padding-block: 1.35rem .6rem; }
+.nombre { display: inline-flex; align-items: center; gap: .55em; font: 800 1.5rem/1.05 var(--serif); color: var(--tinta); letter-spacing: -.01em; }
+.nombre > span { max-width: 13.6em; }
+.logo { flex: none; width: 3.6em; height: auto; }
+.nombre:hover { color: var(--azul); text-decoration: none; }
+.menu { position: sticky; top: 0; z-index: 4; background: var(--fondo); border-bottom: 1px solid var(--linea); font: 700 1.15rem/1.3 var(--sans); }
+.menu ul { display: flex; padding: 0; margin-block: 0; list-style: none; }
+.menu li { flex: 1 1 auto; margin: 0; }
+.menu a { display: flex; justify-content: center; align-items: center; height: var(--pestanas); margin-bottom: -1px; border-bottom: 4px solid transparent; padding-top: 4px; white-space: nowrap; }
+.menu a:hover { text-decoration: none; border-color: #c4d1ee; }
+.menu [aria-current] { color: var(--tinta); border-color: var(--azul) !important; }
+.menu .corto { display: none; }
+
+/* Secciones: las separan el espacio y los títulos, sin líneas. En pantallas anchas
+   el título queda al margen y el texto a su derecha; .ancho ocupa las dos columnas. */
+@media (min-width: 62rem) {
+  .seccion { display: grid; grid-template-columns: var(--margen-titulo) minmax(0, 1fr); column-gap: 4rem; align-items: start; }
+  .seccion > * { grid-column: 2; }
+  .seccion > h2 { grid-column: 1; grid-row: 1 / span 14; font-size: 1.95rem; margin: -.12em 0 1.2rem; }
+  .seccion > .ancho { grid-column: 1 / -1; }
+  /* El título acompaña al texto mientras se lee, salvo donde algo ocupa todo el ancho. */
+  .seccion:not(:has(> .ancho)) > h2 { position: sticky; top: calc(var(--pestanas) + 1.6rem); }
+}
+.portada { padding-top: clamp(1.4rem, 4vw, 3.2rem); }
+/* Enlaces en fila, separados por espacio */
+.accesos { display: flex; flex-wrap: wrap; gap: .3rem 2rem; list-style: none; margin: 1.3rem 0 0; padding: 0; font: 700 1.2rem/1.4 var(--sans); }
+.accesos li { margin: 0; font-weight: 400; color: var(--gris); }
+.accesos a { font-weight: 700; }
+.indice { margin-top: 1.5rem; }
+.indice p { margin: 0; font: 400 1.1rem/1.4 var(--sans); color: var(--gris); }
+.indice .accesos { margin-top: .1rem; }
+.portada .nota { margin: 0; }
+.entrada { font-size: clamp(1.3rem, 1.2rem + .4vw, 1.5rem); line-height: 1.42; margin-top: 1.15rem; }
+.seccion { margin-top: clamp(3.4rem, 8vw, 6rem); }
+.seccion > :last-child { margin-bottom: 0; }
+.nota, figcaption { font: 400 1.1rem/1.4 var(--sans); color: var(--gris); }
+.nota a, figcaption a { font-weight: 500; }
+figure { margin: 0; }
+
+/* Figuras */
+.g-eje { font: 400 15.5px var(--sans); fill: var(--gris); }
+.g-sub { font-size: 11px; }
+.g-linea { fill: none; stroke: #7c8596; stroke-width: 1.3; }
+.g-trazo { fill: none; stroke: var(--tinta); stroke-width: 1.8; }
+.g-relleno { fill: var(--tinta); }
+.g-caja { fill: var(--fondo); stroke: #7c8596; stroke-width: 1.3; }
+.mapa { display: block; width: 100%; height: auto; overflow: visible; }
+.figura-titulo { font: 700 1.2rem/1.3 var(--sans); color: var(--tinta); margin: 0 0 .5rem; }
+
+/* Animaciones: un lienzo transparente encima de la figura fija */
+.marco { position: relative; }
+.marco canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.con-lienzo:not(.quieta) .fijo { display: none; }
+.mando { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 1rem 0 0; max-width: none; font: 400 1.1rem/1.35 var(--sans); }
+.mando__boton { min-height: 2.6rem; padding: .35rem .95rem; border: 1.5px solid var(--azul); border-radius: 4px; background: none; color: var(--azul); font: 700 1.08rem/1.2 var(--sans); cursor: pointer; }
+.mando__boton:hover { background: var(--azul); color: #fff; }
+.mando__boton[aria-pressed="true"] { background: var(--azul); color: #fff; }
+.mando__boton[aria-pressed="false"]:hover { background: #e6ecfa; color: var(--azul); }
+
+/* Puertas: el dibujo de una página, su nombre y una frase. Se puede pulsar en cualquier parte. El dibujo va a la
+   izquierda; donde hay sitio para varias en fila, va encima. */
+.puerta { position: relative; display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0 1.2rem; align-items: start; }
+.puerta h3 { font-size: 1.65rem; margin-bottom: .15em; }
+.puerta h3 a::after { content: ""; position: absolute; inset: 0; }
+.puerta:hover h3 a { text-decoration-line: underline; text-decoration-thickness: 2px; }
+.puerta p { margin: 0; }
+.puerta .nota { position: relative; margin-top: .4rem; }
+.puerta__dibujo { padding-top: .35rem; }
+.puerta__dibujo svg { display: block; width: 100%; height: auto; }
+.puerta__dibujo[data-de="por-que"] { fill: var(--azul); }
+.puertas { display: grid; gap: 2rem 2.6rem; }
+.proxima { margin-top: .7rem; font: 400 1.1rem/1.35 var(--sans); color: var(--gris); }
+.proxima__nombre { font-weight: 700; color: var(--tinta); }
+@media (min-width: 40rem) {
+  .puerta { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 2.4rem; }
+  .puertas { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: min(2.6rem, 3.4vw); }
+  .puertas .puerta { display: block; }
+  .puertas .puerta__dibujo { height: 8.6rem; padding: 0; margin-bottom: 1rem; }
+  .puertas .puerta__dibujo svg { width: auto; max-width: 100%; height: 100%; }
+}
+@media (min-width: 40rem) and (max-width: 56rem) { .puertas .puerta h3 { font-size: 1.4rem; } .puertas .puerta__dibujo { height: 6.6rem; } }
+
+/* Lo que se lee solo si se quiere */
+.mas { max-width: var(--columna); margin: 0 0 1.4rem; }
+.mas > summary { display: inline-flex; align-items: center; gap: .55rem; padding-block: .3rem; color: var(--azul); font: 700 1.12rem/1.3 var(--sans); cursor: pointer; list-style: none; }
+.mas > summary::-webkit-details-marker { display: none; }
+.mas > summary::after { content: ""; width: .45rem; height: .45rem; border: solid; border-width: 0 2.5px 2.5px 0; transform: translateY(-.12rem) rotate(45deg); }
+.mas[open] > summary::after { transform: translateY(.1rem) rotate(225deg); }
+.mas > summary:hover { text-decoration: underline; text-underline-offset: .15em; }
+.mas > :not(summary) { margin: .4rem 0 0; }
+.mas > * + :not(summary) + :not(summary) { margin-top: 1.1rem; }
+
+/* Panamá hecho de puntos: la red de qubits de la portada */
+.heroe { margin-top: clamp(1.6rem, 3.5vw, 2.6rem); }
+.heroe .marco { cursor: pointer; }
+.malla--gruesa { display: none; }
+.m-lineas { fill: none; stroke: #c4d1ee; }
+.m-puntos { fill: none; stroke: var(--azul); stroke-linecap: round; }
+.m-error, .m-arreglo { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.m-error { stroke: var(--rojo); }
+.m-arreglo { stroke: var(--azul); }
+.m-luz { fill: var(--azul-hondo); }
+/* Un control que se desliza, con su nombre encima */
+.mando--deslizar { display: grid; gap: .1rem; margin: 0; color: var(--gris); }
+.mando--deslizar label { font-weight: 700; color: var(--tinta); }
+.mando--deslizar input { width: 100%; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--rojo); cursor: pointer; }
+.mando--azul input { accent-color: var(--azul); }
+
+/* Figuras de la página de temas */
+.figura-grupo { max-width: 43rem; margin: .6rem 0 2rem; }
+.figura-grupo .marco { margin-bottom: .6rem; }
+.figura-grupo figcaption p { margin-bottom: .6rem; }
+.figura-panel { display: block; width: 100%; height: auto; }
+.par-rotulos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; text-align: center; font: 700 1.1rem/1.3 var(--sans); }
+.par-rotulos p { margin: 0 0 .7rem; }
+.g-borde { fill: none; stroke: #7c8596; stroke-width: 1.4; stroke-dasharray: 5 5; }
+.p-esfera { fill: #f3f6fd; stroke: #c4d1ee; stroke-width: 2; }
+.p-sector { fill: var(--rojo); opacity: .2; }
+.p-arco { fill: none; stroke: var(--rojo); stroke-width: 5; }
+.p-aguja { stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; }
+.p-marcas { stroke: var(--rojo); stroke-width: 2.5; stroke-linecap: round; opacity: .55; }
+.p-lejos, .p-cerca { fill: none; stroke-linecap: round; stroke: #b3c3ea; stroke-width: 2.8; }
+.p-cerca { stroke: var(--azul); stroke-width: 3.8; }
+.p-brazo { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.p-brazo--sombra { stroke: #dfe6f5; stroke-width: 7; }
+.p-brazo--gris { stroke: #7c8596; fill: #7c8596; }
+.p-brazo--azul { stroke: var(--azul); fill: var(--azul); }
+.p-brazo--gris rect, .p-brazo--azul rect { stroke: none; }
+.p-estela { fill: none; stroke-width: 2.5; opacity: .5; }
+.p-eje { fill: #fff; stroke: var(--tinta); stroke-width: 2.5; }
+.p-riel { stroke: #e6ebf6; stroke-width: 12; }
+.p-rotulo { font: 500 16px var(--sans); fill: var(--gris); }
+.p-rotulo--fuerte { font-weight: 700; font-size: 19px; fill: var(--tinta); }
+.q-arco { fill: none; stroke: #c4d1ee; stroke-width: 2; }
+.q-componente { fill: none; stroke: var(--azul); stroke-width: 9; }
+.q-guia { fill: none; stroke: #7c8596; stroke-width: 1.6; stroke-dasharray: 5 5; }
+.q-flecha { fill: none; stroke: var(--tinta); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.q-teoria { stroke: var(--tinta); stroke-width: 2.6; }
+.q-puntos { fill: none; stroke: var(--azul); stroke-width: 6.8; stroke-linecap: round; }
+.cuentas { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; color: var(--tinta); }
+.aviso { min-height: 2.7em; font-weight: 700; color: var(--azul); }
+.aviso.es-mal { color: var(--rojo); }
+@media (min-width: 40rem) {
+  .figura-grupo--toro { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 0 2.2rem; }
+  .figura-grupo--toro > .figura-titulo { grid-column: 1 / -1; }
+  .figura-grupo--toro > .marco { align-self: start; }
+}
+
+/* Escoger carrera: los nombres al margen y, a la derecha, la que se escogió. En teléfonos, los nombres van en fila.
+   js/carreras.js las muestra de una en una; sin él van las tres seguidas. */
+.carreras { margin-top: clamp(2rem, 4vw, 3.2rem); }
+.carreras__cual ul { display: flex; gap: 0 min(1.6rem, 5vw); margin: 0 0 1.6rem; padding: 0; list-style: none; border-bottom: 1px solid var(--linea); }
+.carreras__cual li { margin: 0; }
+.carreras__cual a { display: block; padding: .3rem 0 .45rem; margin-bottom: -1px; border-bottom: 4px solid transparent; font: 800 min(1.45rem, 6.6vw)/1.15 var(--serif); letter-spacing: -.012em; }
+.carreras__cual a:hover { text-decoration: none; border-color: #c4d1ee; }
+.carreras__cual [aria-selected="true"] { color: var(--tinta); border-color: var(--azul) !important; }
+.carrera + .carrera { margin-top: 5rem; }
+.carrera > :last-child { margin-bottom: 0; }
+.carrera ~ .nota { margin: 1.8rem 0 0; }
+.de-una-en-una .carrera { margin-top: 0; }
+.de-una-en-una .carrera__nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.de-una-en-una .carrera > h2 { max-width: none; margin-bottom: .5rem; font-size: 1.15rem; }
+@media (min-width: 62rem) {
+  .carreras__cual { grid-column: 1; position: sticky; top: calc(var(--pestanas) + 1.6rem); }
+  .carreras__cual ul { display: grid; gap: .5rem; margin: 0; border: 0; }
+  .carreras__cual a { display: inline-block; margin: 0; font-size: 1.95rem; }
+}
+
+/* Por qué estudiar cuántica: cada razón con sus datos */
+.razon { margin-top: 3rem; }
+.razon h3 { font-size: 1.65rem; margin-bottom: .5em; }
+.razon > p + .figura-grupo { margin-top: 1.9rem; }
+.razon > :last-child { margin-bottom: 0; }
+.razon + .desplegable { margin-top: 2rem; }
+
+/* Gráficas que avanzan año por año */
+.anual { --cifras: tabular-nums; --tramo-0: #e3e6ec; --tramo-1: #9fb7ee; --tramo-2: #7394e2; --tramo-3: #4169cb; --tramo-4: #1547b0; --tramo-5: #0a2562; }
+.anual__lectura { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7rem; margin: 0 0 .5rem; font: 400 1.2rem/1.35 var(--sans); }
+.anual__lectura b { font: 800 2.4rem/1.1 var(--serif); letter-spacing: -.01em; }
+.anual__letrero { margin: .3rem 0 0; min-height: 1.4em; font: 400 1.1rem/1.4 var(--sans); color: var(--gris); }
+.anual figcaption { margin-top: .9rem; }
+.mundo { --letra: .023px; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.w-paises path, .w-punto, .w-panama, .w-marca { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.w-paises path { fill: var(--c); stroke: #fff; stroke-width: .7px; }
+.w-punto { fill: none; stroke: var(--c); stroke-width: 6px; }
+.w-panama { fill: none; stroke: var(--rojo); stroke-width: 1.8px; pointer-events: none; }
+.w-marca { fill: none; stroke: var(--tinta); stroke-width: 1.8px; pointer-events: none; }
+.w-marca.w-punto { stroke-width: 9px; }
+.w-rotulo { font: 500 calc(var(--letra) * var(--ancho)) var(--sans); fill: var(--tinta); stroke: #fff; stroke-width: calc(var(--letra) * var(--ancho) * .2); stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
+.w-rotulo--panama { fill: var(--rojo); font-weight: 700; }
+/* Los colores del mapa, del más claro al más oscuro */
+.tramos { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin: .5rem 0 0; padding: 0; font: 400 1.02rem/1.3 var(--sans); color: var(--gris); }
+.tramos li { margin: 0; padding: 0; white-space: nowrap; }
+.tramos li::before { content: ""; display: block; height: .7rem; margin: 0 0 .15rem; background: var(--c); }
+.mando--vistas { gap: .5rem; margin-block: .7rem .9rem; }
+.columnas, .columnas-anios { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 2px; font: 400 1rem/1.3 var(--sans); }
+.columnas { grid-template-rows: 100%; align-items: end; height: 8.5rem; padding-top: 1.6rem; border-bottom: 1.5px solid #7c8596; }
+.anual--alta .columnas { height: 15rem; }
+.anual--alta :is(.columnas, .columnas-anios) { column-gap: min(.9rem, 1.6vw); }
+.columnas i { position: relative; height: calc(var(--v) * var(--f, 1)); background: var(--azul); border-radius: 3px 3px 0 0; font-style: normal; }
+.columnas .es-despues { background: #c4d1ee; }
+.columnas span { position: absolute; bottom: calc(100% + .1rem); left: 50%; transform: translateX(-50%); font-size: 1.05rem; font-weight: 500; white-space: nowrap; }
+.columnas i:first-child span { left: 0; transform: none; }
+.columnas i:last-child span { left: auto; right: 0; transform: none; font-weight: 700; }
+.columnas .es-falta span { visibility: hidden; }
+.columnas-anios { margin-top: .3rem; color: var(--gris); }
+.columnas-anios span { grid-row: 1; justify-self: center; white-space: nowrap; }
+.columnas-anios span[style="grid-column:1"] { justify-self: start; }
+.columnas-anios span:last-child { justify-self: end; }
+/* El centro del botón del control cae debajo de la columna de su año. */
+.anual__control input { width: auto !important; margin-inline: calc((100% / var(--n) - 1rem) / 2) !important; }
+
+.tabla { border-collapse: collapse; width: 100%; max-width: 40rem; font: 400 1.05rem/1.3 var(--sans); --cifras: tabular-nums; }
+.tabla :is(th, td) { padding: .32rem 0 .32rem 1rem; text-align: right; border-bottom: 1px solid var(--linea); vertical-align: bottom; }
+.tabla :is(th, td):first-child { padding-left: 0; text-align: left; }
+.tabla th { font-weight: 700; }
+
+/* El mapa de la red. Las líneas se dibujan de una punta a la otra, una tras otra; js/red.js pone las clases. */
+.red { margin-top: .8rem; }
+.r-tierra { fill: #dfe6f5; }
+.r-agua { fill: var(--fondo); }
+.r-linea, .r-afuera { fill: none; stroke: var(--azul); stroke-width: 4; stroke-linecap: round; }
+.r-afuera { stroke-width: 3; opacity: .55; }
+.r-ciudad circle { fill: var(--rojo); stroke: #fff; stroke-width: 3; }
+.r-ciudad text { font: 500 18px var(--sans); fill: var(--tinta); }
+.r-viajero { fill: var(--azul-hondo); opacity: 0; }
+.dibujada .r-viajero, .viajan .r-viajero { opacity: 1; }
+
+/* Barras horizontales */
+.barras { max-width: var(--columna); margin: 0; padding: 0; list-style: none; font: 400 1.15rem/1.25 var(--sans); }
+.barras li { display: grid; grid-template-columns: 5.8rem minmax(0, 1fr) 2.4rem; align-items: center; gap: .2rem .7rem; margin: 0 0 .3rem; }
+.barras i { display: block; height: 1.15rem; background: #9aa3b2; border-radius: 0 3px 3px 0; }
+.barras b { font-weight: 500; text-align: right; }
+.contando [data-anio] { color: var(--azul); font-weight: 700; }
+.barras .es-destacada { font-weight: 700; }
+.barras .es-destacada i { background: var(--azul); }
+.barras .es-destacada b { font-weight: 700; }
+.comparacion { margin-block: 1.9rem; max-width: 56rem; display: grid; gap: 1.2rem 3.5rem; }
+.comparacion__titulo { font: 500 1.15rem/1.35 var(--sans); margin: 0; }
+.comparacion h3 { font: 700 1.15rem/1.3 var(--sans); letter-spacing: 0; margin-bottom: .5rem; }
+@media (min-width: 48rem) { .comparacion { grid-template-columns: 1fr 1fr; } :is(.comparacion__titulo, .comparacion figcaption) { grid-column: 1 / -1; } }
+
+/* Bloques de dos en dos y pasos */
+.pares { display: grid; gap: 1.9rem 3.5rem; margin: 0; padding: 0; list-style: none; }
+.pares > * { min-width: 0; }
+.pares p:last-child { margin-bottom: 0; }
+@media (min-width: 52rem) { .pares { grid-template-columns: 1fr 1fr; } }
+.seccion > p + .pares { margin-top: .6rem; }
+.personas > li { margin: 0; }
+.personas p { margin-bottom: .3rem; }
+/* Los pasos son puntos unidos por una línea, como los del mapa. `--avance` llena cada tramo al bajar. */
+.pasos { padding: 0; list-style: none; max-width: var(--columna); margin: 0; }
+.pasos > li { position: relative; margin: 0; padding: 0 0 1.6rem 2.1rem; }
+.pasos > li:last-child { padding-bottom: 0; }
+.pasos > li::before { content: ""; position: absolute; left: 0; top: .42rem; width: .95rem; height: .95rem; border-radius: 50%; background: var(--azul); }
+.pasos > li:not(:last-child)::after { content: ""; position: absolute; left: .355rem; top: .9rem; bottom: -.9rem; width: .24rem; z-index: -1; background: linear-gradient(var(--azul), var(--azul)) 0 0 / 100% calc(100% * var(--avance, 1)) no-repeat #c4d1ee; }
+.pasos p { margin-bottom: 0; }
+.seccion > .pares + p { margin-top: 1.7rem; }
+
+/* Temas y recursos desplegables */
+.desplegable { max-width: 48rem; border-top: 1px solid var(--linea); }
+.desplegable:last-of-type { border-bottom: 1px solid var(--linea); }
+.desplegable > summary { position: relative; padding: .95rem 2.4rem .95rem 0; cursor: pointer; list-style: none; }
+.desplegable > summary::-webkit-details-marker { display: none; }
+.desplegable > summary::after { content: ""; position: absolute; right: .5rem; top: 1.5rem; width: .6rem; height: .6rem; border: solid var(--azul); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.desplegable[open] > summary::after { transform: translateY(.3rem) rotate(225deg); }
+.desplegable > summary:hover h3 { color: var(--azul); }
+.desplegable summary h3 { font-size: 1.3rem; }
+.desplegable summary p { margin: 0; }
+.desplegable__cuerpo { padding: .1rem 0 1.6rem; }
+.desplegable__cuerpo > :last-child { margin-bottom: 0; }
+.necesitas { font: 400 1.12rem/1.42 var(--sans); }
+.figura-tema { display: block; width: min(25rem, 100%); height: auto; margin: 1.2rem 0; }
+
+.recursos { margin: 0; padding: 0; list-style: none; max-width: 46rem; }
+.recursos > li { margin: 0 0 1.5rem; }
+.recursos p { margin: 0; max-width: none; }
+.recursos .nota { margin-top: .15rem; }
+.plazo { font: 700 1.1rem/1.4 var(--sans); color: var(--rojo); }
+.plazo.es-cerrada { color: var(--gris); font-weight: 400; }
+/* Los días que faltan, con una raya por día */
+.faltan { display: block; color: var(--tinta); font-weight: 400; }
+.dias { display: block; width: min(100%, 4px * var(--dias)); height: .6rem; margin: .15rem 0 .5rem; background: linear-gradient(90deg, var(--rojo) 2px, transparent 0) 0 0 / calc(100% / var(--dias)) 100%; }
+
+/* Temas de tesis y convocatorias */
+.desplegable--tema { max-width: none; }
+.desplegable--tema figure { margin-bottom: 1.4rem; }
+.desplegable--tema:target > summary h3 { color: var(--rojo); }
+.tema__pregunta, .tema__pregunta .nota { display: block; }
+.tema__pregunta { padding-right: 1rem; }
+.tema__pregunta .nota { color: var(--azul-hondo); font-weight: 700; }
+@media (min-width: 62rem) {
+  .ancho .desplegable--tema > summary { display: grid; grid-template-columns: var(--margen-titulo) minmax(0, 1fr); column-gap: 4rem; }
+  .ancho .desplegable--tema > .desplegable__cuerpo { margin-left: calc(var(--margen-titulo) + 4rem); }
+  .desplegable--plazo .plazo { padding-top: .2rem; max-width: 16rem; }
+}
+/* Las lecturas de un tema */
+.fuentes { list-style: none; margin: 0; padding: 0; font: 400 1rem/1.42 var(--sans); color: var(--gris); }
+.fuentes li { margin-bottom: .4em; max-width: 48rem; }
+
+/* Cierre azul: contacto y pie */
+.cierre { margin-top: clamp(4rem, 9vw, 7rem); background: var(--azul); color: #fff; padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
+.cierre a { color: #fff; font-weight: 700; }
+.cierre :focus-visible { outline-color: #fff; }
+.cierre h2 { max-width: 20ch; }
+.cierre__rejilla { display: grid; gap: 1.5rem 4rem; }
+.cierre__rejilla > * { min-width: 0; margin: 0; }
+.contactos { display: grid; gap: 1rem 4rem; padding: 0; list-style: none; font: 400 1.2rem/1.35 var(--sans); }
+.contactos li { margin: 0; }
+.contactos span { display: block; color: #dbe5ff; }
+.contactos a { overflow-wrap: anywhere; font-size: 1.35rem; }
+@media (min-width: 52rem) { .contactos { grid-template-columns: max-content 1fr; } }
+/* El mapa del sitio: las páginas y sus partes */
+.mapa-sitio { margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.6rem; border-top: 1px solid #5f85d6; font: 400 1.1rem/1.35 var(--sans); }
+.mapa-sitio ul { margin: 0; padding: 0; list-style: none; }
+/* Cuatro columnas, dos o una: nunca tres, que dejarían la última sola en otra fila */
+.mapa-sitio > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(9.5rem, 34%), 1fr)); gap: 1.6rem 1.8rem; }
+@media (min-width: 46rem) { .mapa-sitio > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mapa-sitio > ul > li > a { display: block; margin-bottom: .35rem; font: 800 1.25rem/1.2 var(--serif); }
+.mapa-sitio li li a { display: block; padding-block: .12rem; font-weight: 400; color: #dbe5ff; }
+.pie { margin-top: clamp(2.5rem, 6vw, 4rem); font: 400 1.05rem/1.45 var(--sans); }
+.pie p { margin-bottom: .35rem; max-width: 52rem; }
+
+/* Botones: el lleno es el principal. Al pie, sobre el azul, van en blanco. */
+.botones { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; max-width: none; margin: 1.5rem 0 0; }
+.boton { --de: var(--azul); --a: #fff; display: inline-flex; align-items: center; min-height: 2.9rem; padding: .5rem 1.2rem; border: 2px solid var(--de); border-radius: 4px; background: none; color: var(--de); font: 700 1.12rem/1.2 var(--sans); cursor: pointer; }
+.boton--lleno, .boton:hover { background: var(--de); color: var(--a); text-decoration: none; }
+.boton--lleno:hover { background: none; color: var(--de); }
+.cierre .boton { --de: #fff; --a: var(--azul); }
+.cierre .botones { margin: 0; }
+
+/* El formulario para contarnos de ti. La letra no baja de 16 px: si no, el iPhone acerca la página al escribir. */
+.formulario { display: grid; gap: 1.35rem 1.6rem; max-width: var(--columna); margin-top: 1.6rem; }
+.formulario p { margin-bottom: 0; }
+.campo { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; border: 0; font: 400 1.15rem/1.35 var(--sans); }
+.campo > label, .campo legend { padding: 0; font-weight: 700; }
+.campo__pista { color: var(--gris); font-size: 1.05rem; }
+.campo > :is(input, textarea) { width: 100%; margin-top: auto; padding: .6rem .75rem; border: 1.5px solid #7c8596; border-radius: 4px; background: #fff; color: var(--tinta); font: 400 1.15rem/1.35 var(--sans); }
+.campo > :is(input, textarea):is(:hover, :focus) { border-color: var(--azul); }
+.campo > label + input, .campo > label + textarea, .campo__pista + input, .campo__pista + textarea, .opciones { margin-top: .35rem; }
+.campo textarea { resize: vertical; }
+.opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opciones label { position: relative; cursor: pointer; }
+.opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opciones span { display: block; padding: .55rem 1.1rem; border: 1.5px solid #7c8596; border-radius: 4px; }
+.opciones label:hover span { border-color: var(--azul); }
+.opciones :checked + span { border-color: var(--azul); background: var(--azul); color: #fff; font-weight: 700; }
+.opciones :focus-visible + span { outline: 3px solid var(--rojo); outline-offset: 3px; }
+.formulario .botones { margin-top: 0; }
+.formulario__listo { font: 400 1.15rem/1.6 var(--sans); }
+@media (min-width: 40rem) { .formulario { grid-template-columns: 1fr 1fr; } .campo--ancho { grid-column: 1 / -1; } }
+
+/* Movimiento. Los textos y las listas suben un poco al aparecer; los títulos grandes (h1, h2 y los de
+   .razon) se quedan quietos. La cabeza de cada página lo hace al cargar, sin JavaScript; el resto, al bajar (js/aparecer.js
+   pone .espera y .llega). */
+main, .cierre { overflow-x: clip; }
+.mando__boton, .boton { transition: background-color .15s, color .15s; }
+.desplegable > summary::after { transition: transform .3s; }
+.desplegable > summary h3 { transition: color .15s; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .w-paises path { transition: fill .25s; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .cabecera { view-transition-name: cabecera; }
+  .menu { view-transition-name: pestanas; }
+
+  .espera { opacity: 0; }
+  /* Si se llega por un enlace a una parte, no: el navegador mediría mal a dónde bajar. */
+  :where(html:not(:has(:target)) :is(.portada > :not(h1), .portada + .seccion:not(.carreras) > :not(h2, .razon), .heroe figcaption)) { animation: subir .8s cubic-bezier(.2, .75, .25, 1) .25s backwards; }
+  .espera { animation: none; }
+  .llega { animation: subir .65s cubic-bezier(.2, .75, .25, 1) calc(var(--turno, 0) * 70ms) backwards; }
+
+  /* La línea de una fila es un fondo mientras se dibuja; al terminar queda el borde de siempre. */
+  .fila.espera { opacity: 1; border-color: transparent; }
+  .fila.espera > * { opacity: 0; }
+  .fila.llega { animation-name: trazar; animation-duration: .8s; background: linear-gradient(var(--linea), var(--linea)) 0 0 / 100% 1px no-repeat border-box; }
+  .fila.llega > :not(.desplegable__cuerpo) { animation: subir .6s cubic-bezier(.2, .75, .25, 1) calc(var(--turno, 0) * 70ms + .1s) backwards; }
+  .llega .dias { animation: crecer 1.1s cubic-bezier(.3, .6, .3, 1) calc(var(--turno, 0) * 70ms + .4s) backwards; }
+
+  /* El mapa de la portada aparece de oeste a este. */
+  .heroe .marco > svg { animation: descubrir 1.6s cubic-bezier(.5, .1, .3, 1) .2s backwards; }
+  .heroe .marco > canvas { animation: ver .6s 1.5s backwards; }
+
+  /* El mapa de la red: primero las líneas de adentro, desde la capital; después las que salen del país. */
+  .por-dibujar :is(.r-linea, .r-afuera), .dibujada :is(.r-linea, .r-afuera) { stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; }
+  .dibujada .r-linea { stroke-dashoffset: 0; transition: stroke-dashoffset 1s ease-in-out calc(var(--turno) * .22s); }
+  .dibujada .r-afuera { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s ease-in-out 2.6s; }
+  .dibujada .r-viajero { transition: opacity .6s 3.8s; }
+
+  .falta::before { background: #c4d1ee !important; }
+  .pasos > li::before { transition: background-color .3s; }
+
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    .desplegable { interpolate-size: allow-keywords; }
+    .desplegable:not([open])::details-content { block-size: 0; }
+    .se-mueve::details-content { overflow: clip; transition: block-size .35s cubic-bezier(.3, .6, .2, 1), content-visibility .35s allow-discrete; }
+  }
+}
+@keyframes subir { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes ver { from { opacity: 0; } }
+@keyframes trazar { from { border-top-color: transparent; background-size: 0 1px; } to { border-top-color: transparent; } }
+@keyframes crecer { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes descubrir { from { clip-path: inset(-6% 104% -6% -4%); } to { clip-path: inset(-6% -4%); } }
+@media (max-width: 40rem) {
+  body { font-size: 1.2rem; }
+  .cabecera { padding-block: 1.1rem .3rem; }
+  .nombre { font-size: min(1.5rem, 5vw); }
+  /* En pantallas estrechas el mapa ocupa todo el ancho, con menos puntos y más gruesos. */
+  .malla--fina { display: none; }
+  .malla--gruesa { display: inline; }
+  .heroe .marco, .red .mapa { width: auto; margin-inline: calc(-1 * var(--margen) + .4rem); }
+  .red .mapa { width: calc(100% + 2 * var(--margen) - .8rem); max-width: none; }
+  .p-rotulo { font-size: 22px; }
+  .r-ciudad text { font-size: 34px; }
+  .r-ciudad circle { r: 14px; stroke-width: 5; }
+  .r-linea { stroke-width: 7; }
+  .r-afuera { stroke-width: 6; }
+  .r-viajero { r: 11px; }
+  .solo-ancho { display: none; }
+  .mundo { width: calc(100% + 2 * var(--margen) - .8rem); max-width: none; margin-inline: calc(-1 * var(--margen) + .4rem); }
+  .mundo { --letra: .035px; }
+  .w-rotulo--ancho { display: none; }
+  .tramos { font-size: .95rem; }
+}
+
+/* Donde no caben los nombres completos, las pestañas llevan el corto. */
+@media (max-width: 38rem) {
+  .menu { font-size: min(1.2rem, 4.6vw); }
+  .menu ul { width: auto; margin-inline: calc(var(--margen) - .8rem); }
+  .menu .largo { display: none; }
+  .menu .corto { display: inline; }
+}
+
+/* En teléfonos, encima del mapa el año va en una línea y la cuenta en otra, y debajo hay sitio para dos líneas.
+   Así el mapa no salta mientras pasan los años ni al tocar un país. */
+@media (max-width: 30rem) {
+  .anual:not(.anual--alta) .anual__lectura { font-size: min(1.2rem, 5.6vw); }
+  .anual:not(.anual--alta) .anual__lectura span { flex-basis: 100%; }
+  .anual__letrero { min-height: 2.8em; }
+}
+
+@media print {
+  @page { margin: 17mm; }
+  /* Todo mide en rem: al achicar la raíz se achica la página entera en proporción. */
+  html { font-size: 8.4pt; }
+  body { font-size: 1.25rem; }
+  h1 { font-size: 3rem; }
+  .carreras__cual, .menu, .saltar, .boton, .indice, .accesos, .botones, .siguiente, .mapa-sitio, .mas > summary, .mando, .marco canvas, .r-viajero, .desplegable > summary::after { display: none; }
+  .con-lienzo .fijo { display: inline !important; }
+  /* En papel salen las tres carreras, no solo la que se estaba viendo. */
+  .de-una-en-una .carrera[hidden] { display: block !important; }
+  .de-una-en-una .carrera + .carrera { margin-top: 2.2rem; }
+  .de-una-en-una .carrera__nombre { position: static; width: auto; height: auto; clip-path: none; font: 800 2.4rem/1.1 var(--serif); }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .espera, .fila.espera > * { opacity: 1 !important; }
+  .fila.espera { border-color: var(--linea) !important; }
+  .pasos > li::before { background: var(--azul) !important; }
+  .pasos > li { --avance: 1 !important; }
+  .faltan, .dias { display: none; }
+  .red :is(.r-linea, .r-afuera) { stroke-dashoffset: 0 !important; }
+  .columnas i { --f: 1 !important; background: var(--azul) !important; }
+  .columnas i span { visibility: visible !important; }
+  .anual__letrero { display: none; }
+  .cierre { background: none; color: var(--tinta); padding: 0; }
+  .cierre a, .contactos span { color: var(--tinta); }
+  .seccion { margin-top: 2.2rem; }
+  .cierre { margin-top: 2.2rem; }
+  h1, h2, h3, summary { break-inside: avoid; break-after: avoid; }
+  figure, .pares > *, .pasos > li, .cierre { break-inside: avoid; }
+  .barras i, .columnas i, .tramos li::before, .pasos > li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  details::details-content { display: block; content-visibility: visible; block-size: auto !important; }
+}

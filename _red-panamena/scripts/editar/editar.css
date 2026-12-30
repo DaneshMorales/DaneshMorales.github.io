@@ -4,11 +4,12 @@
 .ed-editando .mapa-sitio x-t { cursor: pointer; }
 /* Los enlaces que cubren todo su recuadro dejan pasar el toque hasta el texto */
 .ed-editando main a::after { pointer-events: none; }
-.ed-editando :is(main, .cierre) x-t:not(.mapa-sitio x-t):hover { outline: 2px solid color-mix(in srgb, var(--azul) 45%, transparent); outline-offset: 3px; }
-.ed-editando .banda x-t:hover, .ed-editando .cierre x-t:hover { outline-color: #9db8f5; }
+.ed-editando :is(main, .cierre) x-t:not(.mapa-sitio x-t):hover { outline: 2px solid var(--ed-borde, color-mix(in srgb, var(--azul) 45%, transparent)); outline-offset: 3px; }
+:is(.banda, .cierre) { --ed-borde: #9db8f5; }
 .ed-editando .ed-cambiado { background: #fff2b8; box-shadow: 0 0 0 .15em #fff2b8; }
 .ed-editando :is(.banda, .cierre) .ed-cambiado { background: #5a4c12; box-shadow: 0 0 0 .15em #5a4c12; }
 .ed-editando main .ed-revisar { text-decoration: underline dotted #c77700 2px; text-underline-offset: .24em; text-decoration-skip-ink: none; }
+.ed-editando .ed-con-nota { outline: 2px dashed #c77700; outline-offset: 5px; }
 .ed-editando .ed-quitado { opacity: .42; text-decoration: line-through; text-decoration-thickness: 2px; }
 html:not(.ed-editando) .ed-quitado { display: none !important; }
 /* Para editar se ven las tres carreras seguidas, cada una con su nombre */
@@ -35,6 +36,9 @@ body { padding-bottom: 4.6rem; background: linear-gradient(var(--noche), var(--n
 .ed-campo a { color: var(--azul); text-decoration: underline; }
 .ed-aviso { max-width: none; margin: 0 0 .6rem; color: #4b515e; font: 400 .98rem/1.35 var(--sans); }
 .ed-aviso:empty { display: none; }
+.ed-nota { display: block; box-sizing: border-box; width: 100%; margin: 0 0 .6rem; padding: .45rem .55rem; border: 2px dashed #c77700; border-radius: .35rem; background: #fffaf0; color: inherit; font: 400 1.05rem/1.4 var(--sans); field-sizing: content; min-height: 4.2em; resize: vertical; }
+.ed-nota[hidden] { display: none; }
+.ed-nota:focus { outline: none; border-style: solid; }
 .ed-opciones { scroll-margin: 4rem 0 5.5rem; display: grid; gap: .35rem; margin-top: .6rem; }
 .ed-opciones[hidden] { display: none; }
 .ed-opciones button { border-color: #e6b3b6 !important; color: var(--rojo) !important; text-align: left; }

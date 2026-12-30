@@ -10,76 +10,86 @@ export const sitio = {
   // Frase que acompaña al nombre en el título de la portada y al compartir el enlace.
   lema: 'Investigación cuántica desde Panamá',
   descripcion:
-    'Propuesta para que estudiantes y profesores de Panamá investiguen en computación cuántica, física y matemática desde la licenciatura.',
+    'Temas de tesis, orientación y convocatorias para estudiantes de física, matemática e ingeniería de Panamá que quieran investigar en computación e información cuántica.',
 
   // Dominio donde se publica, sin barra final, y ruta dentro de ese dominio.
   url: 'https://daneshmorales.github.io',
-  rutaBase: '/quantum-panama/',
+  rutaBase: '/red-cuantica-panama/',
+  // La dirección de antes, que ya circula. Allí quedan solo páginas que llevan a las de ahora (scripts/anteriores.mjs).
+  anterior: '/quantum-panama/',
 
   // Fecha de la última revisión del contenido (AAAA-MM-DD). Se muestra en el pie.
-  revisado: '2026-12-29',
+  revisado: '2026-12-30',
 
-  // Invitación a un grupo de WhatsApp. Vacío = no se muestra ningún enlace.
-  whatsapp: '',
+  // Un formulario hecho en otro servicio, como Google Forms. Vacío = se usa el de la página «Cómo empezar»,
+  // que arma un mensaje de WhatsApp o un correo.
+  formulario: '',
 };
 
-// El mapa del sitio. Cada página contesta una pregunta, y las pestañas van en el orden en que alguien se las haría.
-// De aquí salen también las puertas de la portada, el «Siguiente» del final de cada página y el mapa del pie.
+// El mapa del sitio: la portada y las otras páginas. Cada una contesta una pregunta, y las pestañas van en el orden en que
+// alguien se las haría. De aquí salen también las puertas de la portada, el «Siguiente» del final y el mapa del pie.
 //   ruta      relativa a la raíz del sitio
-//   texto     nombre de la pestaña; `corto`, el que cabe en un teléfono
+//   texto     nombre de la página
+//   pestana   el que lleva en la pestaña, si es otro; `corto`, el de los teléfonos, si no cabe
 //   resumen   la frase que acompaña al nombre en la portada y en «Siguiente»
 //   partes    [ancla, nombre] de sus secciones, para «En esta página» y el mapa del pie
 //   sigue     la página que se ofrece al terminar
-//   borrador  la página todavía no se publica: sale en la vista local y en la copia para editar, no con «npm run publicar»
+export const portada = {
+  ruta: '', texto: 'Inicio',
+  partes: [['talento', 'Por qué hace falta una red'], ['metas', 'Adónde queremos llegar'], ['integrantes', 'Estudiantes e investigadores']],
+};
+
 export const navegacion = [
   {
-    ruta: 'por-que/', texto: 'Por qué cuántica', corto: 'Por qué', sigue: 'carreras/',
-    resumen: 'Escoger una carrera es una apuesta, y es normal preguntarse si esta tiene salida.',
-    partes: [['para-que', 'Para qué sirve'], ['publicaciones', 'Quién publica'], ['dinero', 'Quién pone dinero'], ['trabajo', 'Qué trabajo hay'], ['respaldo', 'Y si tarda'], ['panama', 'Por qué en Panamá']],
+    ruta: 'por-que/', texto: 'Por qué cuántica', corto: 'Por qué', sigue: 'oportunidades/',
+    resumen: 'Para qué sirve, quién investiga, qué puertas abre y por qué en Panamá.',
+    partes: [['para-que', 'Para qué sirve'], ['publicaciones', 'Quién publica'], ['dinero', 'Quién pone dinero'], ['respaldo', 'Qué puertas abre'], ['panama', 'Por qué en Panamá']],
   },
   {
-    ruta: 'carreras/', texto: 'Por carrera', corto: 'Carreras', sigue: 'temas/', borrador: true,
-    resumen: 'Cada materia lleva a un dibujo o a un tema de tesis.',
-    partes: [['matematica', 'Matemática'], ['fisica', 'Física'], ['ingenieria', 'Ingeniería'], ['computadoras', 'Las cinco computadoras'], ['profesores', 'Para quien enseña']],
+    ruta: 'oportunidades/', texto: 'Oportunidades para estudiantes', pestana: 'Oportunidades', sigue: 'empezar/',
+    resumen: 'Temas de tesis para matemática, física e ingeniería, y pasantías, escuelas y becas con sus fechas.',
+    partes: [['matematica', 'Matemática'], ['fisica', 'Física'], ['ingenieria', 'Ingeniería'], ['convocatorias', 'Convocatorias'], ['otros', 'Fuera de la cuántica']],
   },
   {
-    ruta: 'temas/', texto: 'Temas de tesis', corto: 'Tesis', sigue: 'estudiantes/',
-    resumen: 'Catorce temas de computación cuántica. Ninguno necesita laboratorio: se trabajan con lápiz, papel y una laptop.',
-    partes: [['corregir', 'Corregir errores'], ['ruido', 'Medir y reducir el ruido'], ['matematica', 'La matemática de la cuántica'], ['otros', 'Fuera de la cuántica'], ['trabajamos', 'Cómo trabajamos']],
-  },
-  {
-    ruta: 'estudiantes/', texto: 'Cómo empezar', corto: 'Empezar',
-    resumen: 'Los primeros pasos, las convocatorias con sus fechas y material gratuito.',
-    partes: [['empezar', 'Cuatro pasos'], ['convocatorias', 'Convocatorias'], ['recursos', 'Material gratuito'], ['consejos', 'Consejos'], ['charla', 'El diálogo en YouTube'], ['colegio', 'Si estás en el colegio'], ['volver', 'Si estás afuera']],
-  },
-  {
-    ruta: 'propuesta/', texto: 'La propuesta', corto: 'Propuesta',
-    resumen: 'Queremos animar a más gente a estudiar física y matemática, ayudar a que se enseñen mejor y formar grupos que investiguen, sobre todo en computación cuántica.',
-    partes: [['proponemos', 'Qué proponemos'], ['gana', 'Qué gana la universidad'], ['poner', 'Qué tiene que poner'], ['talento', 'Por qué una red'], ['ya-hay', 'Lo que ya hay'], ['c-tasc', 'El C-TASC'], ['metas', 'Adónde queremos llegar'], ['preguntas', 'Preguntas']],
+    ruta: 'empezar/', texto: 'Cómo empezar', corto: 'Empezar',
+    resumen: 'Cuéntanos de ti en un formulario corto y empieza a estudiar con material gratuito.',
+    partes: [['cuentanos', 'Cuéntanos de ti'], ['recursos', 'Material gratuito'], ['colegio', 'Si estás en el colegio']],
   },
 ];
 
-// Al publicar, los borradores salen del mapa y el «Siguiente» que llevaba a uno pasa a la página de después.
-export const borradores = process.env.PUBLICAR ? navegacion.filter((p) => p.borrador) : [];
-for (const b of borradores) {
-  navegacion.splice(navegacion.indexOf(b), 1);
-  for (const p of navegacion) if (p.sigue === b.ruta) p.sigue = b.sigue;
-}
-
-// Direcciones de la versión anterior, que ya circulan por WhatsApp y correo:
-// cada una lleva a la parte equivalente del sitio nuevo.
-export const redirecciones = {
-  'vision/': 'propuesta/',
-  'equipo/': '#integrantes',
-  'mentoria/': 'estudiantes/',
-  'recursos/': 'estudiantes/#recursos',
-  'charla/': 'estudiantes/#charla',
-  'preguntas/': 'propuesta/#preguntas',
-  'contacto/': '#contacto',
+// Direcciones que ya circulan por WhatsApp y correo, dentro de `anterior`: a dónde lleva cada página ahora y, si hace
+// falta, a dónde llevan sus partes (lo que va tras el #). Una parte que no está aquí conserva su nombre.
+const TEMAS = 'oportunidades/', PANAMA = 'por-que/#panama';
+const propuesta = { proponemos: TEMAS, gana: TEMAS, poner: TEMAS, preguntas: TEMAS, 'c-tasc': PANAMA, 'ya-hay': PANAMA };
+// Los temas de antes tenían una parte en temas/ y además una página cada uno. Los que ya no están llevan a su carrera.
+const temas = {
+  'codigos-css': 'codigos-css', 'medida-haar': 'medida-haar', 'disenos-unitarios': 'disenos-unitarios',
+  'codigo-torico': 'codigo-torico', 'desacoplamiento-dinamico': 'desacoplamiento-dinamico', 'subespacios-libres-decoherencia': 'subespacios-libres-decoherencia',
+  'errores-lectura': 'errores-lectura', 'codigo-repeticion-ibm': 'codigo-repeticion-ibm', 'benchmarking-rendimiento': 'benchmarking-rendimiento',
+  'estados-aleatorios-entrelazamiento': 'matematica', 'memoria-entorno-qec': 'fisica', 'tomografia-qubit': 'fisica',
+  'decodificacion-adaptada': 'ingenieria', 'compilacion-aleatorizada': 'ingenieria',
 };
+const aTema = (slug) => `oportunidades/#${temas[slug]}`;
 
-// Partes que cambiaron de página: quien llega con el enlace viejo, por ejemplo a la portada con #metas, va a la nueva.
-export const mudanzas = {
-  '': Object.fromEntries(['c-tasc', 'ya-hay', 'talento', 'proponemos', 'metas', 'preguntas', 'fuentes'].map((k) => [k, `propuesta/#${k}`])),
-  'estudiantes/': { 'por-que': 'por-que/' },
+export const anteriores = {
+  '': ['', { ...propuesta, 'para-estudiantes': TEMAS }],
+  'por-que/': ['por-que/', { trabajo: 'por-que/#respaldo' }],
+  'temas/': [TEMAS, {
+    corregir: 'oportunidades/#fisica', ruido: 'oportunidades/#ingenieria', trabajamos: TEMAS, propio: 'empezar/#cuentanos',
+    ...Object.fromEntries(Object.keys(temas).filter((k) => temas[k] !== k).map((k) => [k, aTema(k)])),
+  }],
+  ...Object.fromEntries(Object.keys(temas).map((k) => [`temas/${k}/`, [aTema(k)]])),
+  'estudiantes/': ['empezar/', { convocatorias: 'oportunidades/#convocatorias', empezar: 'empezar/#cuentanos', ofrecemos: 'empezar/#cuentanos', 'por-que': 'por-que/' }],
+  'propuesta/': ['', propuesta],
+  'vision/': ['#metas'],
+  'equipo/': ['#integrantes'],
+  'mentoria/': ['empezar/'],
+  'recursos/': ['empezar/#recursos'],
+  'charla/': ['empezar/'],
+  'preguntas/': [TEMAS],
+  'contacto/': ['#contacto'],
+  // GitHub abre la página de una carpeta aunque se pida sin la barra, así que un PDF que ya no está también puede llevar a otro sitio.
+  'materiales/temas-tesis-informacion-cuantica.pdf/': ['materiales/temas-de-investigacion.pdf'],
+  'materiales/propuesta-red-panamena.pdf/': [''],
+  'materiales/resumen-dialogo-investigacion-panama.pdf/': ['empezar/'],
 };

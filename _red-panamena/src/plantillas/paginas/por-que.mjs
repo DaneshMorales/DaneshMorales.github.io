@@ -1,4 +1,4 @@
-// /por-que/ — para qué sirve la computación cuántica y qué salida tiene, con datos (trato de tú).
+// /por-que/ — para qué sirve la computación cuántica, qué puertas abre y por qué en Panamá, con datos (trato de tú).
 
 import { textosPorQue as t } from '../../contenido/textos-por-que.mjs';
 import * as publicaciones from '../../contenido/publicaciones.mjs';
@@ -47,24 +47,13 @@ function figuraDinero(f) {
 </figure>`;
 }
 
-function figuraCamino(f, ctx) {
-  const anios = f.hasta - f.desde + 1, k = f.opciones.findIndex((o) => o.inicial);
-  const fechas = f.fechas.map((d) => d.anio);
-  return `<figure class="figura-grupo camino" data-animacion="camino" style="--anios:${anios};--corre:${f.opciones[k].corre}">
-  <p class="figura-titulo">${f.titulo}</p>
-  <div class="camino__opciones" role="group" aria-label="${f.pregunta}" data-con-js hidden>
-    ${f.opciones.map((o, i) => `<button class="mando__boton" type="button" data-corre="${o.corre}" aria-pressed="${i === k}">${o.nombre}</button>`).join('\n    ')}
-  </div>
-  <div class="camino__linea" aria-hidden="true">
-    <div class="camino__ventana"><div class="camino__tira">${f.tramos.map((r) => `<span style="--largo:${r.anios}">${r.nombre}</span>`).join('')}</div></div>
-    <div class="camino__anios">${Array.from({ length: anios }, (_, i) => f.desde + i).map((a, i) => `<span${fechas.includes(a) ? ' class="es-fecha"' : ''}>${i % 3 ? '' : a}</span>`).join('')}</div>
-  </div>
-  <ol class="camino__fechas">
-${f.fechas.map((d) => `<li><b>${d.anio}</b><p>${conRaiz(d.texto, ctx)}</p><p class="camino__tu" data-estarias="${esc(JSON.stringify(d.estarias))}">Estarías ${d.estarias[k]}.</p></li>`).join('\n')}
+// Las fechas que vienen, en una línea de puntos. js/aparecer.js la va llenando al bajar.
+const hitos = (h, ctx) => `<div class="razon">
+  <h3>${h.titulo}</h3>
+  <ol class="pasos">
+${h.lista.map((d) => `<li><h4>${d.anio}</h4><p>${conRaiz(d.texto, ctx)}</p></li>`).join('\n')}
   </ol>
-  <figcaption><p>${f.leyenda}</p></figcaption>
-</figure>`;
-}
+  </div>`;
 
 // Los números de las gráficas en una tabla, para copiarlos o para quien no puede verlas.
 function tablaDatos(r) {
@@ -111,12 +100,10 @@ ${parte('publicaciones', t.publicaciones, { antes: figuraPublicaciones(t.publica
 
 ${parte('dinero', t.dinero, { antes: figuraDinero(t.dinero.figura), despues: tablaDatos(t) })}
 
-${parte('trabajo', t.trabajo)}
-
 ${parte('respaldo', t.respaldo)}
 
-${parte('panama', t.panama, { despues: figuraCamino(t.panama.camino, ctx) })}
+${parte('panama', t.panama, { despues: hitos(t.panama.hitos, ctx) })}
 </div>`;
 
-  return { titulo: t.titulo, descripcion: t.descripcion, cuerpo, publico: 'estudiantes', guiones: ['anios', 'camino'] };
+  return { titulo: t.titulo, descripcion: t.descripcion, cuerpo, guiones: ['anios'] };
 }

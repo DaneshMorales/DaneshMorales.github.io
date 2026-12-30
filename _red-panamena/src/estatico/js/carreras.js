@@ -1,5 +1,6 @@
-// Las carreras de «Por carrera», de una en una. Sin JavaScript se ven las tres seguidas, y los mismos enlaces bajan a cada una.
-// La dirección guarda cuál se está viendo: carreras/#fisica abre en Física, y carreras/#nevera, en Ingeniería.
+// Las tres carreras, de una en una. Sin JavaScript se ven seguidas, y los mismos enlaces bajan a cada una.
+// La dirección guarda cuál se está viendo: oportunidades/#fisica abre en Física, y oportunidades/#errores-lectura, en
+// Ingeniería y con ese tema abierto.
 
 const caja = document.querySelector('[data-carreras]'), lista = caja.querySelector('.carreras__cual ul');
 const enlaces = [...lista.querySelectorAll('a')], carreras = enlaces.map((a) => document.getElementById(a.hash.slice(1)).closest('.carrera'));
