@@ -5,20 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Esta página cambió de lugar · Red Panameña de Computación e Información Cuántica</title>
 <script>
-var partes = {"corregir":"/red-cuantica-panama/oportunidades/#fisica","ruido":"/red-cuantica-panama/oportunidades/#ingenieria","trabajamos":"/red-cuantica-panama/oportunidades/","propio":"/red-cuantica-panama/empezar/#cuentanos","estados-aleatorios-entrelazamiento":"/red-cuantica-panama/oportunidades/#matematica","memoria-entorno-qec":"/red-cuantica-panama/oportunidades/#fisica","tomografia-qubit":"/red-cuantica-panama/oportunidades/#fisica","decodificacion-adaptada":"/red-cuantica-panama/oportunidades/#ingenieria","compilacion-aleatorizada":"/red-cuantica-panama/oportunidades/#ingenieria"}, parte = decodeURIComponent(location.hash.slice(1)), pagina = '/red-cuantica-panama/oportunidades/';
-location.replace(partes[parte] || (parte && pagina.indexOf('#') < 0 ? pagina + '#' + parte : pagina));
+const partes = new Map([["corregir","https://cuanticapanama.com/oportunidades/#fisica"],["ruido","https://cuanticapanama.com/oportunidades/#ingenieria"],["trabajamos","https://cuanticapanama.com/oportunidades/"],["propio","https://cuanticapanama.com/empezar/#cuentanos"],["estados-aleatorios-entrelazamiento","https://cuanticapanama.com/oportunidades/#matematica"],["memoria-entorno-qec","https://cuanticapanama.com/oportunidades/#fisica"],["tomografia-qubit","https://cuanticapanama.com/oportunidades/#fisica"],["decodificacion-adaptada","https://cuanticapanama.com/oportunidades/#ingenieria"],["compilacion-aleatorizada","https://cuanticapanama.com/oportunidades/#ingenieria"]]);
+let clave = location.hash.slice(1);
+try { clave = decodeURIComponent(clave); } catch {}
+const nueva = new URL(partes.get(clave) || "https://cuanticapanama.com/oportunidades/");
+nueva.search = location.search;
+if (!partes.has(clave) && !nueva.hash) nueva.hash = location.hash;
+location.replace(nueva.href);
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=/red-cuantica-panama/oportunidades/"></noscript>
-<link rel="canonical" href="https://daneshmorales.github.io/red-cuantica-panama/oportunidades/">
+<noscript><meta http-equiv="refresh" content="0; url=https://cuanticapanama.com/oportunidades/"></noscript>
+<link rel="canonical" href="https://cuanticapanama.com/oportunidades/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Red Panameña de Computación e Información Cuántica">
 <meta property="og:description" content="Temas de tesis, orientación y convocatorias para estudiantes de física, matemática e ingeniería de Panamá que quieran investigar en computación e información cuántica.">
-<meta property="og:image" content="https://daneshmorales.github.io/red-cuantica-panama/img/social.png">
+<meta property="og:image" content="https://cuanticapanama.com/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<p>Esta página cambió de lugar. <a href="/red-cuantica-panama/oportunidades/">Ir a la página nueva</a>.</p>
+<p>Esta página cambió de lugar. <a href="https://cuanticapanama.com/oportunidades/">Ir a la página nueva</a>.</p>
 </body>
 </html>

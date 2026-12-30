@@ -5,20 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Esta página cambió de lugar · Red Panameña de Computación e Información Cuántica</title>
 <script>
-var partes = {"proponemos":"/red-cuantica-panama/oportunidades/","gana":"/red-cuantica-panama/oportunidades/","poner":"/red-cuantica-panama/oportunidades/","preguntas":"/red-cuantica-panama/oportunidades/","c-tasc":"/red-cuantica-panama/por-que/#panama","ya-hay":"/red-cuantica-panama/por-que/#panama"}, parte = decodeURIComponent(location.hash.slice(1)), pagina = '/red-cuantica-panama/';
-location.replace(partes[parte] || (parte && pagina.indexOf('#') < 0 ? pagina + '#' + parte : pagina));
+const partes = new Map([["proponemos","https://cuanticapanama.com/oportunidades/"],["gana","https://cuanticapanama.com/oportunidades/"],["poner","https://cuanticapanama.com/oportunidades/"],["preguntas","https://cuanticapanama.com/oportunidades/"],["c-tasc","https://cuanticapanama.com/por-que/#panama"],["ya-hay","https://cuanticapanama.com/por-que/#panama"]]);
+let clave = location.hash.slice(1);
+try { clave = decodeURIComponent(clave); } catch {}
+const nueva = new URL(partes.get(clave) || "https://cuanticapanama.com/");
+nueva.search = location.search;
+if (!partes.has(clave) && !nueva.hash) nueva.hash = location.hash;
+location.replace(nueva.href);
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=/red-cuantica-panama/"></noscript>
-<link rel="canonical" href="https://daneshmorales.github.io/red-cuantica-panama/">
+<noscript><meta http-equiv="refresh" content="0; url=https://cuanticapanama.com/"></noscript>
+<link rel="canonical" href="https://cuanticapanama.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Red Panameña de Computación e Información Cuántica">
 <meta property="og:description" content="Temas de tesis, orientación y convocatorias para estudiantes de física, matemática e ingeniería de Panamá que quieran investigar en computación e información cuántica.">
-<meta property="og:image" content="https://daneshmorales.github.io/red-cuantica-panama/img/social.png">
+<meta property="og:image" content="https://cuanticapanama.com/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<p>Esta página cambió de lugar. <a href="/red-cuantica-panama/">Ir a la página nueva</a>.</p>
+<p>Esta página cambió de lugar. <a href="https://cuanticapanama.com/">Ir a la página nueva</a>.</p>
 </body>
 </html>

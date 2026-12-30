@@ -3,124 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cómo empezar a investigar desde Panamá · Red Panameña de Computación e Información Cuántica</title>
-<meta name="description" content="Para estudiantes panameños que quieren investigar en computación e información cuántica: un formulario para contarnos de ti y material gratuito para empezar a estudiar.">
-<meta name="theme-color" content="#ffffff">
+<title>Esta página cambió de lugar · Red Panameña de Computación e Información Cuántica</title>
+<script>
+const partes = new Map([]);
+let clave = location.hash.slice(1);
+try { clave = decodeURIComponent(clave); } catch {}
+const nueva = new URL(partes.get(clave) || "https://cuanticapanama.com/empezar/");
+nueva.search = location.search;
+if (!partes.has(clave) && !nueva.hash) nueva.hash = location.hash;
+location.replace(nueva.href);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://cuanticapanama.com/empezar/"></noscript>
+<link rel="canonical" href="https://cuanticapanama.com/empezar/">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_PA">
-<meta property="og:site_name" content="Red Panameña de Computación e Información Cuántica">
-<meta property="og:title" content="Cómo empezar a investigar desde Panamá">
-<meta property="og:description" content="Para estudiantes panameños que quieren investigar en computación e información cuántica: un formulario para contarnos de ti y material gratuito para empezar a estudiar.">
-<link rel="canonical" href="https://daneshmorales.github.io/red-cuantica-panama/empezar/">
-<meta property="og:url" content="https://daneshmorales.github.io/red-cuantica-panama/empezar/">
-<meta property="og:image" content="https://daneshmorales.github.io/red-cuantica-panama/img/social.png?v=1d71000696">
+<meta property="og:title" content="Red Panameña de Computación e Información Cuántica">
+<meta property="og:description" content="Temas de tesis, orientación y convocatorias para estudiantes de física, matemática e ingeniería de Panamá que quieran investigar en computación e información cuántica.">
+<meta property="og:image" content="https://cuanticapanama.com/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La bandera y el mapa de Panamá, con el título «Investigación cuántica desde Panamá».">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../img/favicon.svg?v=9568b9c3e5" type="image/svg+xml">
-<link rel="icon" href="../img/favicon-32.png?v=9568b9c3e5" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=9568b9c3e5">
-<link rel="preload" href="../fuentes/alegreya-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fuentes/alegreya-extrabold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/estilos.css?v=83217368d5">
-<script src="../js/sitio.js?v=31ee3e8b9f" defer></script>
-<script type="module" src="../js/aparecer.js?v=31ee3e8b9f"></script>
-<script type="module" src="../js/qubit.js?v=31ee3e8b9f"></script>
-<script type="module" src="../js/formulario.js?v=31ee3e8b9f"></script>
 </head>
 <body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="caja cabecera"><a class="nombre" href="../"><svg class="logo" viewBox="0 0 88 48" aria-hidden="true"><path fill="none" stroke="#1547b0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M4 5V43M72 5L83.5 24L72 43"/><path fill="#d0202c" d="M14.18 12.16q-.9-.46-1.66 .51-.76 .98-.73 3.1 .02 2.13 .73 2.81 .71 .68 .08 1.47-.63 .8-.23 1.6 .4 .8 .41 1.27 .01 .46-1.08 1.46-1.09 1-.47 1.58 .61 .59 .84 1.7 .22 1.11 .51 1.21 .3 .1 .69-.18 .4-.27 .48-1.22 .09-.95 .45-1.16 .36-.22 1.45-.01 1.09 .21 2.04 .06 .95-.15 1.63 .56 .67 .71 1.25 .46 .57-.24 1.85 .17 1.29 .41 2.04 1.37 .75 .96 .9 1.71 .14 .75 .53 1.17 .38 .41 2.04 .94 1.66 .52 2.11 .02 .46-.49 .74-.45 .29 .04 .89 1.46 .6 1.41 .44 2.04-.17 .63 .34 1.07 .51 .44 2.88 .24 2.36-.21 3.2-1.14 .83-.92 2.3-1.22 1.47-.3 1.27-1.49-.21-1.2-2.28-3.37-2.08-2.17-2.1-2.64-.02-.48 .28-.79 .3-.31 1.08-.29 .78 .02 3.24-1.49 2.47-1.51 2.6-2.8 .14-1.29 1.11-1.54 .97-.25 1.36-.73 .38-.47 1.97-.43 1.59 .04 2.36 .39 .77 .34 1.18 .87 .4 .54 .85 .61 .44 .08 1.46 .85 1.02 .76 1.14 1.61 .12 .84 .59 1.47 .46 .64 .86 .79 .4 .15 .56 .52 .16 .36 .08 .61-.08 .26-.6 .41-.53 .15-.67 .41-.15 .26 .6 2.33 .75 2.06 2.9 4.54 2.16 2.48 2.54 2.35 .37-.12 .79-1.35 .42-1.23 .91-1.51 .49-.28 1.05-.17 .55 .11 1.81-.82 1.26-.92 1.41-1.87 .14-.94 1.03-1.39 .9-.45-.18-2.35-1.08-1.9-1.44-2.96-.35-1.05-.01-1.81 .33-.76 .25-1.05-.08-.3-.96-.51-.87-.22-2.18-1.87-1.32-1.65-2.56-2.64-1.24-1-3.92-2.04-2.69-1.04-4.32-1.06-1.64-.01-2.03-.58-.39-.56-1.81-.49-1.43 .07-2.54-.08-1.11-.16-1.64-.46-.52-.3-1.3 .06-.78 .36-1.44 1.11-.66 .76-1.49 1.05-.83 .29-1.47 .95-.64 .66-2.73 1.27-2.09 .6-3.68 1.71-1.59 1.1-3.97 1.59-2.38 .5-3.3 .27-.92-.24-2.67-2.02-1.75-1.77-2.37-1.39-.61 .39-.55 1.11 .06 .72-.37 .85-.44 .14-.8-.02-.37-.15-.48-.37-.11-.22 .11-.58 .23-.36 .2-.84-.02-.47-.75-.68-.73-.22-.86-1.19-.14-.98-1.38-1.8-1.24-.83-1.87-.62-.62 .21-1.52-.24z"/></svg><span>Red Panameña de Computación e Información Cuántica</span></a></header>
-<nav class="menu" aria-label="Páginas del sitio"><ul class="caja"><li><a href="../">Inicio</a></li><li><a href="../por-que/"><span class="largo">Por qué cuántica</span><span class="corto">Por qué</span></a></li><li><a href="../oportunidades/">Oportunidades</a></li><li><a href="../empezar/" aria-current="page"><span class="largo">Cómo empezar</span><span class="corto">Empezar</span></a></li></ul></nav>
-<main id="contenido" tabindex="-1">
-<div class="caja">
-<div class="portada">
-  <h1>Cómo empezar a investigar desde Panamá</h1>
-  <nav class="indice" aria-labelledby="en-esta-pagina"><p id="en-esta-pagina">En esta página</p><ul class="accesos"><li><a href="#cuentanos">Cuéntanos de ti</a></li><li><a href="#recursos">Material gratuito</a></li><li><a href="#colegio">Si estás en el colegio</a></li><li><a href="#contacto">Escríbenos</a></li></ul></nav>
-</div>
-
-<section class="seccion" aria-labelledby="cuentanos">
-  <h2 id="cuentanos">Cuéntanos de ti</h2>
-  <p>Puedes contactarte con nosotros: cuéntanos acerca de tus intereses y nosotros te podemos orientar.</p>
-<p>También somos estudiantes, así que vemos cada caso según el tiempo que tengamos.</p>
-  <p data-sin-js>Escríbenos con tu nombre completo, tu universidad y tu carrera, tu nivel de inglés, tu índice académico y lo que te interesa. Si quieres, adjunta tu currículum en PDF. <a href="#contacto">Escríbenos</a>.</p>
-  <form class="formulario" data-formulario="{&quot;telefono&quot;:&quot;+1 226 507 1167&quot;,&quot;correo&quot;:&quot;danesh.moraleshashemi@uwaterloo.ca&quot;,&quot;asunto&quot;:&quot;Red Panameña de Computación e Información Cuántica&quot;,&quot;saludo&quot;:&quot;Hola. Quiero saber más de la Red Panameña de Computación e Información Cuántica.&quot;}" hidden>
-    <div class="campo campo--ancho"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" data-rotulo="Nombre completo" type="text" autocomplete="name" required></div>
-    <div class="campo campo--ancho"><label for="universidad">Universidad donde estudias o estudiaste</label><input id="universidad" name="universidad" data-rotulo="Universidad donde estudias o estudiaste" type="text" list="universidades" autocomplete="organization" required><datalist id="universidades"><option value="Universidad de Panamá"></option><option value="Universidad Tecnológica de Panamá"></option><option value="Universidad Autónoma de Chiriquí"></option><option value="Universidad Santa María La Antigua"></option></datalist></div>
-    <div class="campo"><label for="carrera">Carrera</label><span class="campo__pista" id="carrera-pista">Y el año que cursas, o el año en que te graduaste.</span><input id="carrera" name="carrera" data-rotulo="Carrera" aria-describedby="carrera-pista" type="text" required></div>
-    <div class="campo"><label for="indice">Índice académico</label><span class="campo__pista" id="indice-pista">Déjalo en blanco si todavía no tienes.</span><input id="indice" name="indice" data-rotulo="Índice académico" aria-describedby="indice-pista" type="text" inputmode="decimal"></div>
-    <fieldset class="campo campo--ancho"><legend>Nivel de inglés</legend><div class="opciones"><label><input type="radio" name="ingles" value="Básico" data-rotulo="Nivel de inglés" required><span>Básico</span></label><label><input type="radio" name="ingles" value="Intermedio" data-rotulo="Nivel de inglés"><span>Intermedio</span></label><label><input type="radio" name="ingles" value="Avanzado" data-rotulo="Nivel de inglés"><span>Avanzado</span></label></div></fieldset>
-    <div class="campo campo--ancho"><label for="interes">¿Qué te interesa?</label><span class="campo__pista" id="interes-pista">Un tema de tesis, una materia que te gustó o una pregunta.</span><textarea id="interes" name="interes" data-rotulo="¿Qué te interesa?" aria-describedby="interes-pista" rows="4" required></textarea></div>
-    <p class="campo--ancho">Al enviar se abre tu WhatsApp o tu correo con el mensaje listo. Si quieres, adjunta tu currículum en PDF antes de mandarlo.</p>
-    <p class="botones campo--ancho"><button class="boton boton--lleno" type="submit" value="whatsapp">Enviar por WhatsApp</button> <button class="boton boton--lleno" type="submit" value="correo">Enviar por correo</button></p>
-    <p class="formulario__listo campo--ancho" role="status" data-listo hidden>¿No se abrió? Copia el mensaje y mándalo a +1&nbsp;226&nbsp;507&nbsp;1167 o a danesh.moraleshashemi@uwaterloo.ca. <button class="mando__boton" type="button" data-copiar data-copiado="Copiado.">Copiar el mensaje</button></p>
-  </form>
-</section>
-
-<section class="seccion" aria-labelledby="recursos">
-  <h2 id="recursos">Para estudiar por tu cuenta</h2>
-  <p>Para empezar en información cuántica basta el álgebra lineal: vectores, matrices y valores propios. La mecánica cuántica se aprende en el camino.</p>
-  <figure class="figura-grupo" data-animacion="qubit">
-    <p class="figura-titulo">Un qubit es un vector</p>
-    <div class="marco"><svg class="figura-panel" viewBox="0 0 480 222" role="img" aria-labelledby="qubit-t qubit-d"><title id="qubit-t">Un qubit es un vector</title><desc id="qubit-d">A la izquierda, una flecha de largo uno entre dos ejes, llamados 0 y 1, con sus dos componentes marcadas. A la derecha, el resultado de medir cien veces: la parte de ceros y la de unos se acercan al cuadrado de cada componente.</desc><path class="q-arco" d="M198 192A152 152 0 0 0 46 40"/><path class="g-linea" d="M46 32V192H206M282 192h72M382 192h72"/><text class="p-rotulo p-rotulo--fuerte" x="222" y="198" text-anchor="middle">0</text><text class="p-rotulo p-rotulo--fuerte" x="46" y="24" text-anchor="middle">1</text><text class="p-rotulo p-rotulo--fuerte" x="318" y="215" text-anchor="middle">0</text><text class="p-rotulo p-rotulo--fuerte" x="418" y="215" text-anchor="middle">1</text><g class="fijo"><path class="q-componente" d="M46 192H170.5M46 192V104.8"/><path class="q-guia" d="M170.5 104.8V192M170.5 104.8H46"/><path class="q-flecha" d="M46 192L170.5 104.8M153.5 106L170.5 104.8M163.6 120.3L170.5 104.8"/><path class="q-teoria" d="M282 80.3h72M382 135.7h72"/><path class="q-puntos" d="M296 185h0M307 185h0M318 185h0M329 185h0M396 185h0M407 185h0M340 185h0M418 185h0M296 176.9h0M429 185h0M307 176.9h0M440 185h0M396 176.9h0M318 176.9h0M407 176.9h0M329 176.9h0M340 176.9h0M418 176.9h0M296 168.8h0M429 176.9h0M307 168.8h0M318 168.8h0M329 168.8h0M340 168.8h0M296 160.7h0M440 176.9h0M396 168.8h0M307 160.7h0M318 160.7h0M329 160.7h0M407 168.8h0M340 160.7h0M296 152.6h0M307 152.6h0M418 168.8h0M429 168.8h0M318 152.6h0M440 168.8h0M396 160.7h0M329 152.6h0M340 152.6h0M296 144.5h0M407 160.7h0M307 144.5h0M318 144.5h0M418 160.7h0M329 144.5h0M429 160.7h0M340 144.5h0M440 160.7h0M296 136.4h0M396 152.6h0M307 136.4h0M407 152.6h0M418 152.6h0M318 136.4h0M329 136.4h0M340 136.4h0M296 128.3h0M429 152.6h0M440 152.6h0M396 144.5h0M307 128.3h0M407 144.5h0M318 128.3h0M329 128.3h0M340 128.3h0M418 144.5h0M296 120.2h0M307 120.2h0M318 120.2h0M329 120.2h0M429 144.5h0M340 120.2h0M296 112.1h0M307 112.1h0M318 112.1h0M440 144.5h0M396 136.4h0M407 136.4h0M418 136.4h0M429 136.4h0M329 112.1h0M340 112.1h0M296 104h0M307 104h0M318 104h0M440 136.4h0M396 128.3h0M329 104h0M407 128.3h0M418 128.3h0M340 104h0M296 95.9h0M429 128.3h0M307 95.9h0M440 128.3h0M318 95.9h0M329 95.9h0M340 95.9h0"/></g></svg></div>
-    <div class="par-rotulos"><p>El estado</p><p>Cien medidas</p></div>
-    <figcaption>
-      <p>Al medir un qubit sale 0 o 1. La probabilidad de cada uno es el cuadrado de la componente de la flecha en ese eje. Las rayas marcan esa predicción; cada punto es una medida, con el qubit preparado otra vez.</p>
-      <div class="mando mando--deslizar mando--azul" data-con-js hidden>
-        <label for="flecha">Mueve la flecha</label>
-        <input id="flecha" type="range" min="0" max="90" value="35" aria-valuetext="35 grados">
-        <p class="cuentas"><span>Salió 0: <strong data-salio>0</strong></span> <span>Salió 1: <strong data-salio>0</strong></span></p>
-      </div>
-      <p class="mando"><button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Animar" hidden>Pausar</button></p>
-    </figcaption>
-  </figure>
-  <ul class="recursos">
-<li><h3><a href="https://quantum.cloud.ibm.com/learning/es/courses/basics-of-quantum-information">Fundamentos de la información cuántica</a></h3>
-<p>Curso gratuito de IBM, escrito por John Watrous y traducido al español. Pide álgebra lineal básica y números complejos.</p></li>
-<li><h3><a href="https://openstax.org/books/f%C3%ADsica-universitaria-volumen-3/pages/7-introduccion">Física universitaria, volumen 3</a></h3>
-<p>Libro gratuito de OpenStax, en español. El capítulo 7 es de mecánica cuántica.</p></li>
-<li><h3><a href="https://www.youtube.com/playlist?list=PLIb_io8a5NB2DddFf-PwvZDCOUNT1GZoA">Esencia del álgebra lineal</a></h3>
-<p>Videos cortos de 3Blue1Brown, en español. Sirven para ver qué hace una matriz antes de calcular con ella.</p></li>
-<li><h3><a href="https://arxiv.org/abs/2507.11536"><span lang="en">Understanding Quantum Information and Computation</span></a></h3>
-<p>El curso completo de Watrous en un solo PDF gratuito, en inglés. Llega hasta la corrección de errores.</p></li>
-<li><h3><a href="https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE"><span lang="en">Quantum Computation and Quantum Information</span></a></h3>
-<p>El libro de Nielsen y Chuang, el clásico del área. En inglés; búscalo primero en una biblioteca.</p></li>
-<li><h3><a href="https://arxiv.org/">arXiv</a></h3>
-<p>Aquí se publican gratis muchísimos artículos de física y matemática, a menudo antes de que los revise una revista.</p></li>
-  </ul>
-</section>
-
-<section class="seccion" aria-labelledby="colegio">
-  <h2 id="colegio">Si todavía estás en el colegio</h2>
-  <p>No hace falta saber qué vas a estudiar. Si te gusta resolver problemas, empieza por aquí. Y si eres docente y quieres que hablemos con tu grupo, <a href="#contacto">escríbenos</a>.</p>
-  <ul class="recursos">
-<li><h3><a href="https://opm.org.pa/recursos/">Problemas de la Olimpiada Panameña de Matemática</a></h3>
-<p>Problemas de competencias anteriores, para resolver con calma y con compañeros.</p></li>
-<li><h3><a href="https://fundapromat.org/">FUNDAPROMAT</a></h3>
-<p>Una fundación panameña que organiza actividades gratuitas de matemática para todas las edades.</p></li>
-<li><h3><a href="https://www.senacyt.gob.pa/programa-de-jovenes-cientificos-para-el-ano-2027-ronda-2/">Jóvenes Científicos</a></h3>
-<p class="plazo es-cerrada">La convocatoria para 2027 ya cerró</p><p>Programa de SENACYT para estudiantes de octavo a duodécimo grado.</p></li>
-  </ul>
-</section>
-</div>
-</main>
-<footer class="cierre" id="contacto">
-  <div class="caja">
-    <div class="cierre__rejilla">
-      <h2>Escríbenos</h2>
-      <ul class="contactos">
-        <li><span>Correo de Danesh Morales Hashemi</span> <a href="mailto:danesh.moraleshashemi@uwaterloo.ca?subject=Red%20Paname%C3%B1a%20de%20Computaci%C3%B3n%20e%20Informaci%C3%B3n%20Cu%C3%A1ntica">danesh.moraleshashemi@uwaterloo.ca</a></li>
-        <li><span>WhatsApp</span> <a href="https://wa.me/12265071167">+1&nbsp;226&nbsp;507&nbsp;1167</a></li>
-      </ul>
-      <p class="botones"><a class="boton" href="https://wa.me/?text=Temas%20de%20tesis%20y%20oportunidades%20en%20computaci%C3%B3n%20e%20informaci%C3%B3n%20cu%C3%A1ntica%20para%20estudiantes%20de%20Panam%C3%A1%3A%20https%3A%2F%2Fdaneshmorales.github.io%2Fred-cuantica-panama%2Fempezar%2F">Compartir por WhatsApp</a> <a class="boton" href="../materiales/resumen-red-panamena.pdf" type="application/pdf" target="_blank" rel="noopener">Resumen en PDF<span class="oculto"> (se abre en otra pestaña)</span></a></p>
-    </div>
-    <nav class="mapa-sitio" aria-label="Mapa del sitio"><ul><li><a href="../">Inicio</a><ul><li><a href="../#talento">Por qué hace falta una red</a></li><li><a href="../#metas">Adónde queremos llegar</a></li><li><a href="../#integrantes">Estudiantes e investigadores</a></li></ul></li><li><a href="../por-que/">Por qué cuántica</a><ul><li><a href="../por-que/#para-que">Para qué sirve</a></li><li><a href="../por-que/#publicaciones">Quién publica</a></li><li><a href="../por-que/#dinero">Cuánto dinero recibe</a></li><li><a href="../por-que/#respaldo">Qué puertas abre</a></li><li><a href="../por-que/#panama">Por qué en Panamá</a></li></ul></li><li><a href="../oportunidades/">Oportunidades para estudiantes</a><ul><li><a href="../oportunidades/#matematica">Matemática</a></li><li><a href="../oportunidades/#fisica">Física</a></li><li><a href="../oportunidades/#ingenieria">Ingeniería</a></li><li><a href="../oportunidades/#convocatorias">Convocatorias</a></li><li><a href="../oportunidades/#otros">Fuera de la cuántica</a></li></ul></li><li><a href="../empezar/">Cómo empezar</a><ul><li><a href="../empezar/#cuentanos">Cuéntanos de ti</a></li><li><a href="../empezar/#recursos">Material gratuito</a></li><li><a href="../empezar/#colegio">Si estás en el colegio</a></li></ul></li></ul></nav>
-    <div class="pie">
-      <p>Iniciativa independiente. Las universidades e instituciones que se nombran aquí no la patrocinan ni la avalan.</p>
-      <p>Última revisión: 30 de diciembre de 2026.</p>
-    </div>
-  </div>
-</footer>
+<p>Esta página cambió de lugar. <a href="https://cuanticapanama.com/empezar/">Ir a la página nueva</a>.</p>
 </body>
 </html>
