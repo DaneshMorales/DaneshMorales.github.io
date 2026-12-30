@@ -3,7 +3,7 @@
 import { textosInicio as t } from '../../contenido/textos-inicio.mjs';
 import { integrantes } from '../../contenido/integrantes.mjs';
 import { navegacion } from '../../contenido/sitio.mjs';
-import { botonPausa, botonProvocar, barras, suma } from '../componentes.mjs';
+import { botonPausa, barras, suma } from '../componentes.mjs';
 import { mapaPuntos, mapaRed } from '../graficos.mjs';
 import { puerta } from '../puertas.mjs';
 import { conRaiz, parrafos, esc, enlace, unir } from '../utilidades.mjs';
@@ -30,7 +30,7 @@ const red = {
 
 const persona = (i) => `<li>
 <h3>${esc(i.nombre)}</h3>
-<p>${i.area}</p>
+${i.area ? `<p>${i.area}</p>` : ''}
 <p class="nota">${i.lugar}</p>
 ${unir([i.correo && `<a href="mailto:${esc(i.correo)}">${esc(i.correo)}</a>`, i.web && enlace(i.web, 'Página personal')].map((k) => k && `<p class="nota">${k}</p>`), '\n')}
 </li>`;
@@ -46,7 +46,6 @@ export function render(ctx) {
 
 <figure class="heroe" data-animacion="correccion">
   <div class="marco">${mapaPuntos({ id: 'mapa', titulo: c.titulo, descripcion: c.descripcion })}</div>
-  <figcaption class="mando"><span data-con-js hidden>${c.invitacion}</span> ${botonProvocar(c.provocar)} ${botonPausa()}</figcaption>
 </figure>
 
 <section class="seccion" aria-labelledby="talento">

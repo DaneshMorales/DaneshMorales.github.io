@@ -114,7 +114,7 @@ const cita = (clave) => {
 };
 const carrera = (clave) => {
   const k = grupos.find((x) => x.clave === clave);
-  return `<div class="cabeza ${clave}"><h2>${k.titulo}</h2><p>${g.figuras[clave]}</p>${figuras[clave]()}</div>${temas.filter((x) => x.grupo === clave).map((x) => `<article><h3>${enlaceTema(x)}</h3><p>${delTema(x).texto}</p>
+  return `<div class="cabeza ${clave}"><h2>${k.titulo}</h2><p>${g.figuras[clave]}</p>${figuras[clave]()}</div>${temas.filter((x) => x.grupo === clave).map((x) => `<article><h3>${enlaceTema(x)}</h3><p>${delTema(x).texto ?? x.pregunta}</p>
 <dl><dt>${g.buscar}</dt><dd>${delTema(x).buscar}.</dd>${x.referencias.length ? `<dt>${g.referencias}</dt><dd><ul>${x.referencias.map(cita).join('')}</ul></dd>` : ''}</dl></article>`).join('\n')}`;
 };
 const materias = () => {
@@ -153,14 +153,14 @@ h3{font-size:19.5px;line-height:1.15}
 .entrada + h2{margin-top:24px}
 table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px;font:400 14.8px/1.25 var(--sans)}
 th,td{text-align:left;padding:6px 0;border-bottom:1px solid var(--linea)}
-thead th{font-weight:500;color:var(--gris);font-size:13.4px;line-height:1.15;vertical-align:bottom}
-thead th:first-child{width:40%}
+thead th{font-weight:500;color:var(--gris);font-size:12.7px;line-height:1.15;vertical-align:bottom}
+thead th:first-child{width:44.4%}
 :is(thead th,td):not(:first-child){text-align:center}
 tbody th{font-weight:700}
 td{font:800 30px/14px var(--serif);color:var(--azul);padding:1px 0 11px}
 .grupo{color:var(--tinta);font:800 18px/1.2 var(--serif);padding-top:12px}
-.cabeza{display:grid;grid-template-columns:1fr auto;gap:8px 36px;margin-bottom:20px}
-.cabeza h2{font-size:36px;margin:0;max-width:8.5em;align-self:end}
+.cabeza{display:grid;grid-template:auto 1fr/1fr auto;gap:8px 36px;margin-bottom:20px}
+.cabeza h2{font-size:36px;margin:0;max-width:8.5em}
 .cabeza p{font:400 14.6px/1.4 var(--sans);color:var(--gris)}
 .cabeza svg{grid-area:1/2/3/3;height:186px;width:auto}
 .matematica svg{height:164px}
@@ -176,7 +176,7 @@ article li a{white-space:nowrap}
 article li + li{margin-top:3px}
 .otros{margin-top:4px;font:400 14.6px/1.4 var(--sans);color:var(--gris)}
 /* La última lleva además el contacto */
-.hoja:last-child article{padding:9px 0 11px;line-height:1.36}.hoja:last-child .cabeza{margin-bottom:12px}.hoja:last-child .cabeza svg{height:108px}
+.hoja:last-child article{padding:11px 0 14px;line-height:1.36}.hoja:last-child .cabeza{margin-bottom:12px}.hoja:last-child .cabeza svg{height:108px}
 .contacto{margin-top:auto;background:var(--azul);color:#fff;border-radius:4px;padding:18px 24px;display:grid;grid-template-columns:1fr 136px;gap:28px;align-items:center;font-size:15.8px;line-height:1.38}
 .contacto h2{margin:0 0 5px}.contacto a{color:#fff;font-weight:700}
 .contacto p + p{margin-top:5px}

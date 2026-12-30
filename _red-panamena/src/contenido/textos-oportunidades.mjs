@@ -11,7 +11,7 @@ export const textosOportunidades = {
     titulo: 'Posibles proyectos de tesis',
     texto: [
       'Aquí tenemos posibles proyectos de tesis para estudiantes panameños, basados en sus carreras e intereses. Lo bueno de la investigación en computación e información cuántica es que no se necesita un laboratorio ni materiales.',
-      'Tu tesis no tiene que ser una investigación novedosa: también puede ser una síntesis de lo que otros ya publicaron, si tu facultad lo acepta. Los detalles los vemos después, contigo y con tu profesor asesor.',
+      'Tu tesis no tiene que ser una investigación novedosa: también puede ser una síntesis de lo que otros ya publicaron, si tu facultad lo acepta. Los detalles se pueden discutir después, contigo y con tu profesor asesor.',
     ],
     pdf: 'PDF de temas de investigación',
     escoge: 'Escoge tu carrera',
@@ -25,12 +25,6 @@ export const textosOportunidades = {
     toro: {
       titulo: 'El código tórico en acción',
       descripcion: 'Red cuadrada cuyos bordes opuestos están pegados, como en una rosca. Los errores, en rojo, se corrigen uniendo sus extremos con caminos azules. Si el resultado da la vuelta completa a la red, la información se pierde.',
-      leyenda: 'Los bordes opuestos están pegados, como en una rosca. Rojo: qubits que fallaron. Puntos oscuros: lo único que se ve al revisar. Azul: la corrección. Si el rojo y el azul juntos dan la vuelta completa, se pierde la información.',
-      control: 'Qubits que fallan',
-      cuenta: { bien: 'Corregidos', mal: 'Perdidos' },
-      avisos: { bien: 'Corregido: los lazos que quedan no dan la vuelta.', mal: 'Se perdió: un lazo dio la vuelta completa.' },
-      cien: 'Hacer 100 intentos',
-      nota: 'Prueba con 5&nbsp;% y con 14&nbsp;%. En una red muy grande, esta corrección funciona mientras falle menos del 10&nbsp;% de los qubits.',
     },
     ruido: {
       titulo: 'Dos errores con el mismo promedio',
@@ -44,9 +38,6 @@ export const textosOportunidades = {
       descripcion: 'Dos esferas que giran, con cientos de puntos cada una. En la primera se sortearon la latitud y la longitud, y los puntos se amontonan en los polos. En la segunda están repartidos por igual.',
       rotulos: ['Sorteando la latitud', 'Bien sorteados'],
       leyenda: 'En la de la izquierda se sorteó cada ángulo por separado, y los puntos se amontonan en los polos. En la de la derecha, ningún lugar tiene ventaja.',
-    },
-    circuito: {
-      leyenda: 'El circuito del tema. Los dos qubits auxiliares, a₀ y a₁, comparan qubits vecinos: si alguno pasó de 0 a 1 o al revés, la medida lo delata sin leer la información guardada.',
     },
     brazo: {
       titulo: 'Dos caminos para el mismo movimiento',
@@ -68,7 +59,7 @@ export const textosOportunidades = {
   otros: {
     titulo: 'Ideas fuera de la cuántica',
     texto: [
-      'Si conoces a alguien a quien quizás no le interese la cuántica, estos temas también se pueden investigar desde Panamá. Como no son nuestra especialidad, los podemos apoyar, pero no supervisar: damos lecturas para empezar y ayudamos a buscar un profesor del área que dirija la tesis.',
+      'Si conoces a alguien a quien quizás no le interese la cuántica, estos temas también se pueden investigar desde Panamá. Como no son nuestra especialidad, los podemos apoyar, pero no supervisar.',
     ],
   },
 };

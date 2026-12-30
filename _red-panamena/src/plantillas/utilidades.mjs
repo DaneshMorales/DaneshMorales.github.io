@@ -19,7 +19,7 @@ export const unir = (partes, sep = '') => partes.filter(Boolean).join(sep);
 export const conRaiz = (html, ctx) => String(html ?? '').replaceAll('{{raiz}}', ctx.raiz).replace(/\b(?:C-TASC|QC3AI-LA)\b(?![^<]*>)/g, '<span class="junto">$&</span>');
 
 // Párrafos a partir de un texto o una lista de textos. En la copia para editar, `data-mas` dice que caben más.
-export const parrafos = (valor, ctx, poner = conRaiz) => [].concat(valor ?? []).map((p) => `<p${ctx.editar ? ' data-mas' : ''}>${poner(p, ctx)}</p>`).join('\n');
+export const parrafos = (valor, ctx, poner = conRaiz) => [].concat(valor ?? []).filter(Boolean).map((p) => `<p${ctx.editar ? ' data-mas' : ''}>${poner(p, ctx)}</p>`).join('\n');
 
 // Enlace a otro sitio. `lang` indica el idioma de la página de destino.
 export const enlace = (url, contenido, { lang = '' } = {}) =>

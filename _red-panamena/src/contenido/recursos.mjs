@@ -138,8 +138,7 @@ export const oportunidades = [
     estado: 'Sin convocatoria abierta',
     cerrada: true,
     resumen: 'Mentoría, seminarios e investigación en matemática a distancia, en español y en inglés.',
-    descripcion:
-      'Lo llevan voluntarios; escríbeles para preguntar.',
+    descripcion: '',
   },
 ];
 
@@ -197,6 +196,6 @@ export const colegio = [
     url: 'https://www.senacyt.gob.pa/programa-de-jovenes-cientificos-para-el-ano-2027-ronda-2/',
     estado: 'La convocatoria para 2027 ya cerró',
     cerrada: true,
-    descripcion: 'Programa de SENACYT para estudiantes de octavo a duodécimo grado que quieren investigar con un científico.',
+    descripcion: 'Programa de SENACYT para estudiantes de octavo a duodécimo grado.',
   },
 ];

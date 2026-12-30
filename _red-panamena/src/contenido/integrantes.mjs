@@ -2,7 +2,7 @@
 //
 // Para sumar a alguien, copia un bloque y cambia los datos. Pide permiso antes de publicar un nombre o un correo.
 //   nombre
-//   area     en qué investiga
+//   area     opcional; en qué investiga
 //   lugar    qué estudia o qué cargo tiene, y dónde
 //   correo   opcional; el contacto de la red está en contacto.mjs
 //   web      opcional: su página personal
@@ -10,12 +10,12 @@
 export const integrantes = [
   {
     nombre: 'Danesh Morales Hashemi',
-    area: 'Corrección de errores cuánticos',
+    area: '',
     lugar: 'Maestría en Matemática Aplicada (Información Cuántica), Universidad de Waterloo, Canadá',
   },
   {
     nombre: 'Marc Urcia',
-    area: 'Caracterización de errores cuánticos',
+    area: '',
     lugar: 'Maestría en Matemática Aplicada (Información Cuántica), Universidad de Waterloo, Canadá',
   },
 ];

@@ -2,6 +2,8 @@
 
 /* Figuras de esta página; lo que comparten con las demás está en estilos.css. */
 .figura-grupo--chica { max-width: 36rem; }
+.aviso { font-weight: 700; color: var(--azul); }
+.aviso.es-mal { color: var(--rojo); }
 .figura-grupo--chica .aviso { min-height: 1.4em; }
 .p-numero { font: 700 18px var(--sans); }
 .p-numero--gris { font-weight: 400; font-size: 15px; }

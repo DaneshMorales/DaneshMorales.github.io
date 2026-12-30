@@ -2,7 +2,7 @@
 // el mismo lado: tras N operaciones el error es N veces el de una. En la segunda va a un lado o al otro
 // al azar, y crece en promedio como la raíz de N.
 
-import { lienzo } from './lienzo.js?v=c17eaedc1f';
+import { lienzo } from './lienzo.js?v=31ee3e8b9f';
 
 const ROJO = '#d0202c', TINTA = '#15181f', GIRO = (1.5 * Math.PI) / 180, TOTAL = 100, RITMO = 13;
 const ARRIBA = -Math.PI / 2;

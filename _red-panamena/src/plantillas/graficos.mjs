@@ -5,7 +5,7 @@
 // Colores en todo el sitio: azul, lo que funciona; rojo, el error o el cambio.
 
 import { proyeccion, alto, tierra, islas, lagoGatun } from '../contenido/mapa-geometria.mjs';
-import { vecindad, distancias, camino, sindrome, emparejar } from '../estatico/js/correccion.js';
+import { GROSOR, vecindad, distancias, camino, sindrome, emparejar } from '../estatico/js/correccion.js';
 import { extremos, intento } from '../estatico/js/toro-fisica.js';
 import { ingenuo, uniforme, proyectar } from '../estatico/js/esferas.js';
 import { caminos, puntos as articulaciones, energia } from '../estatico/js/brazo-fisica.js';
@@ -78,9 +78,9 @@ function instante(nodos, paso, cadenas) {
   const arreglos = emparejar(vecinos, luces).map(([a, b]) => Array.from({ length: 40 }, () => camino(vecinos, a, b, azar))
     .reduce((mejor, r) => (tapados(r) < tapados(mejor) ? r : mejor)));
   const trazo = (r) => r.map((n, i) => `${i ? 'L' : 'M'}${nodos[n].join(' ')}`).join('');
-  return `<g class="fijo"><path class="m-error" stroke-width="${r1(paso * 0.52)}" d="${rutas.map(trazo).join('')}"/>`
-    + `<path class="m-arreglo" stroke-width="${r1(paso * 0.52)}" d="${arreglos.map(trazo).join('')}"/>`
-    + luces.map((n) => `<circle class="m-luz" cx="${nodos[n][0]}" cy="${nodos[n][1]}" r="${r1(paso * 0.55)}"/>`).join('') + '</g>';
+  return `<g class="fijo"><path class="m-error" stroke-width="${r1(paso * GROSOR.cadena)}" d="${rutas.map(trazo).join('')}"/>`
+    + `<path class="m-arreglo" stroke-width="${r1(paso * GROSOR.cadena)}" d="${arreglos.map(trazo).join('')}"/>`
+    + luces.map((n) => `<circle class="m-luz" cx="${nodos[n][0]}" cy="${nodos[n][1]}" r="${r1(paso * GROSOR.luz)}"/>`).join('') + '</g>';
 }
 
 // Las líneas de la red. Las que siguen en la misma diagonal se dibujan de un solo trazo.
@@ -110,7 +110,7 @@ export function mapaPuntos({ id = 'mapa', titulo, descripcion }) {
     + `<title id="${id}-t">${esc(titulo)}</title><desc id="${id}-d">${esc(descripcion)}</desc>`
     + mallas.map(({ paso, clase, cadenas }) => {
       const nodos = reticula(paso);
-      return `<g class="malla ${clase}" data-malla="${paso}"><path class="m-lineas" stroke-width="${r1(paso * 0.13)}" d="${lineas(nodos, paso)}"/><path class="m-puntos" stroke-width="${r1(paso * 0.52)}" d="${nodos.map((n) => `M${n.join(' ')}h0`).join('')}"/>${instante(nodos, paso, cadenas)}</g>`;
+      return `<g class="malla ${clase}" data-malla="${paso}"><path class="m-lineas" stroke-width="${r1(paso * GROSOR.linea)}" d="${lineas(nodos, paso)}"/><path class="m-puntos" stroke-width="${r1(paso * GROSOR.punto)}" d="${nodos.map((n) => `M${n.join(' ')}h0`).join('')}"/>${instante(nodos, paso, cadenas)}</g>`;
     }).join('') + '</svg>';
 }
 

@@ -103,7 +103,7 @@ export const textosCarreras = {
   computadoras: {
     titulo: 'Cinco maneras de construir una computadora cuántica',
     citas: ['qubit'],
-    texto: 'Cada máquina hace sus qubits con algo distinto. En los dibujos, el 0 es blanco y el 1 es rojo; una nube con los dos colores es una superposición.',
+    texto: 'Cada computadora cuántica hace sus qubits con algo distinto. En los dibujos, el 0 es blanco y el 1 es rojo; una nube con los dos colores es una superposición.',
     definiciones: ['qubit', 'superposicion', 'entrelazamiento'],
     lista: [
       {

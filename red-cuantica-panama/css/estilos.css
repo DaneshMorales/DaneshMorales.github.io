@@ -173,6 +173,7 @@ figure { margin: 0; }
 .heroe .marco { cursor: pointer; }
 .malla--gruesa { display: none; }
 .m-lineas { fill: none; stroke: #c4d1ee; }
+.mapa .m-lineas { stroke: #b3c3ea; }
 .m-puntos { fill: none; stroke: var(--azul); stroke-linecap: round; }
 .m-error, .m-arreglo { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .m-error { stroke: var(--rojo); }
@@ -215,14 +216,7 @@ figure { margin: 0; }
 .q-flecha { fill: none; stroke: var(--tinta); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .q-teoria { stroke: var(--tinta); stroke-width: 2.6; }
 .q-puntos { fill: none; stroke: var(--azul); stroke-width: 6.8; stroke-linecap: round; }
-.cuentas { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; color: var(--tinta); }
-.aviso { min-height: 2.7em; font-weight: 700; color: var(--azul); }
-.aviso.es-mal { color: var(--rojo); }
-@media (min-width: 40rem) {
-  .figura-grupo--toro { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 0 2.2rem; }
-  .figura-grupo--toro > .figura-titulo { grid-column: 1 / -1; }
-  .figura-grupo--toro > .marco { align-self: start; }
-}
+.figura-grupo--toro .marco { max-width: 22rem; }
 
 /* Escoger carrera: los nombres al margen y, a la derecha, la que se escogió. En teléfonos, los nombres van en fila.
    js/carreras.js las muestra de una en una; sin él van las tres seguidas. */
@@ -382,7 +376,14 @@ figure { margin: 0; }
 .fuentes ul { margin: 0; padding: 0; list-style: none; }
 .fuentes li { margin: .2em 0 0; }
 .fuentes a { white-space: nowrap; }
-@media (min-width: 62rem) { .ancho .fuentes { margin-left: calc(var(--margen-titulo) + 4rem); } }
+/* Las ideas de fuera de la cuántica no se abren: van enteras */
+.tema--abierto { padding: .95rem 0 1.15rem; }
+.tema--abierto h3 { font-size: 1.3rem; }
+.tema--abierto p { margin: 0; }
+.tema--abierto .tema__pregunta + p { margin-top: .5rem; }
+.tema--abierto .fuentes { padding: .55rem 0 0; }
+.tema--abierto:target h3 { color: var(--rojo); }
+@media (min-width: 62rem) { .tema--abierto { display: grid; grid-template-columns: var(--margen-titulo) minmax(0, 1fr); column-gap: 4rem; } }
 
 /* Cierre azul: contacto y pie */
 .cierre { margin-top: clamp(4rem, 9vw, 7rem); background: var(--azul); color: #fff; padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
@@ -453,7 +454,7 @@ main, .cierre { overflow-x: clip; }
 
   .espera { opacity: 0; }
   /* Si se llega por un enlace a una parte, no: el navegador mediría mal a dónde bajar. */
-  :where(html:not(:has(:target)) :is(.portada > :not(h1), .portada + .seccion:not(.carreras) > :not(h2, .razon), .heroe figcaption)) { animation: subir .8s cubic-bezier(.2, .75, .25, 1) .25s backwards; }
+  :where(html:not(:has(:target)) :is(.portada > :not(h1), .portada + .seccion:not(.carreras) > :not(h2, .razon))) { animation: subir .8s cubic-bezier(.2, .75, .25, 1) .25s backwards; }
   .espera { animation: none; }
   .llega { animation: subir .65s cubic-bezier(.2, .75, .25, 1) calc(var(--turno, 0) * 70ms) backwards; }
 

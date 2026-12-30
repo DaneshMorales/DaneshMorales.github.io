@@ -8,13 +8,11 @@ export const textosInicio = {
     'En Panamá hay estudiantes con talento para la física y la matemática. La computación e información cuántica es un área con un futuro prometedor, interesante y accesible para estudiantes de física, matemática e ingeniería: se puede empezar a investigar desde la licenciatura, sin laboratorio y sin salir del país.',
   botones: { oportunidades: 'Oportunidades para estudiantes', participar: 'Cuéntanos de ti' },
 
-  // El mapa de puntos es una curiosidad: solo lleva una línea
+  // El mapa de puntos va solo, como curiosidad. Esto es lo que se le dice a quien no puede verlo
   correccion: {
     titulo: 'Cómo se corrigen los errores de una computadora cuántica',
     descripcion:
       'Una red de puntos con la forma de Panamá. Algunas líneas rojas unen puntos vecinos: son qubits que fallaron. En los extremos de cada cadena roja se enciende un punto, y un camino azul une esos extremos para corregir el error.',
-    invitacion: 'Una curiosidad: toca el mapa y verás cómo se corrige un error cuántico.',
-    provocar: 'Provocar un error',
   },
 
   metas: {
@@ -27,7 +25,7 @@ export const textosInicio = {
     titulo: 'Por qué hace falta una red',
     texto: [
       'En Panamá hay mucha gente con talento para la física y la matemática, pero son pocos los que se gradúan: en 2022, la Universidad de Panamá graduó a <a href="https://www.up.ac.pa/sites/default/files/2024-01/cuadro-20-BOL-102_0.pdf">43 licenciados en Matemática y a 5 en Física</a>.',
-      'Otros países pequeños apostaron por esto hace tiempo. Uruguay, con menos habitantes que Panamá, creó en 1986 un programa para sus ciencias básicas. Al año siguiente reunía a 155 investigadores; <a href="https://www.gub.uy/presidencia/comunicacion/noticias/ciencia-pedeciba-40-aniversario-mahia-mec">hoy pasan de 1,300</a>. La diferencia se nota en lo que se publica:',
+      'Otros países pequeños apostaron por esto hace tiempo. Uruguay, con menos habitantes que Panamá, creó en 1986 un programa para sus ciencias básicas. Al año siguiente reunía a 155 investigadores; <a href="https://www.gub.uy/presidencia/comunicacion/noticias/ciencia-pedeciba-40-aniversario-mahia-mec">hoy pasan de 1,300</a>.',
     ],
     grafico: {
       titulo: 'Artículos científicos con algún autor en el país',

@@ -39,7 +39,7 @@ function validar() {
     if (slugs.has(t.slug)) errores.push(`Slug repetido: ${t.slug}`);
     slugs.add(t.slug);
     if (!/^[a-z0-9-]+$/.test(t.slug)) errores.push(`Slug no válido: ${t.slug}`);
-    for (const campo of ['titulo', 'pregunta', 'idea', 'necesitas']) {
+    for (const campo of ['titulo', 'pregunta', 'necesitas']) {
       if (!t[campo]) errores.push(`Tema ${t.slug}: falta «${campo}»`);
     }
     if (!grupos.some((g) => g.clave === t.grupo)) errores.push(`Tema ${t.slug}: grupo desconocido «${t.grupo}»`);

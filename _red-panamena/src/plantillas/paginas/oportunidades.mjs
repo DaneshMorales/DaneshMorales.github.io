@@ -5,14 +5,12 @@ import { oportunidades } from '../../contenido/recursos.mjs';
 import { textosOportunidades as t } from '../../contenido/textos-oportunidades.mjs';
 import { indice, referencia, plazo, vencida, botonPausa, GUIA } from '../componentes.mjs';
 import { circuitoRepeticion, toro, dosRuidos, dosEsferas, dosBrazos, ahorroBrazo } from '../graficos.mjs';
-import { conRaiz, parrafos, enlace, unir, tamanoArchivo, esc } from '../utilidades.mjs';
+import { conRaiz, parrafos, enlace, unir, tamanoArchivo } from '../utilidades.mjs';
 
 export const ruta = 'oportunidades/';
 
-// Figura que acompaña a un tema, con su explicación.
-const figuras = {
-  'codigo-repeticion-ibm': () => `<figure>${circuitoRepeticion()}<figcaption>${t.figuras.circuito.leyenda}</figcaption></figure>`,
-};
+// Figura que acompaña a un tema.
+const figuras = { 'codigo-repeticion-ibm': () => `<figure>${circuitoRepeticion()}</figure>` };
 
 // Una animación por grupo. Debajo, la figura fija que la respalda.
 const f = t.figuras;
@@ -26,36 +24,25 @@ const animaciones = {
   fisica: () => `<figure class="figura-grupo figura-grupo--toro" data-animacion="toro">
     <p class="figura-titulo">${f.toro.titulo}</p>
     <div class="marco">${toro(f.toro)}</div>
-    <figcaption>
-      <p>${f.toro.leyenda}</p>
-      <div class="mando mando--deslizar" data-con-js hidden>
-        <label for="fallan">${f.toro.control}: <strong data-valor>6 %</strong></label>
-        <input id="fallan" type="range" min="1" max="20" value="6" aria-valuetext="6 por ciento">
-        <p class="cuentas"><span>${f.toro.cuenta.bien}: <strong data-bien>0</strong></span> <span>${f.toro.cuenta.mal}: <strong data-mal>0</strong></span></p>
-        <p class="aviso" data-aviso data-bien="${esc(f.toro.avisos.bien)}" data-mal="${esc(f.toro.avisos.mal)}"></p>
-        <p>${f.toro.nota}</p>
-      </div>
-      <p class="mando"><button class="mando__boton" type="button" data-cien data-con-js hidden>${f.toro.cien}</button> ${botonPausa()}</p>
-    </figcaption>
   </figure>`,
   ingenieria: () => par('ruido', dosRuidos(f.ruido), f.ruido, `<span data-con-js hidden><strong data-cuenta>100</strong> ${f.ruido.operaciones}</span>`),
   matematica: () => par('esferas', dosEsferas(f.esferas), f.esferas),
   otros: () => par('brazo', dosBrazos({ ...f.brazo, rotulo: f.brazo.energia }), { ...f.brazo, leyenda: f.brazo.leyenda.replace('{{ahorro}}', ahorroBrazo()) }),
 };
 
-// Una fila por tema. Se ven siempre el título, la pregunta y las referencias; lo demás se lee al abrirla.
-const fila = (x, nota, cuerpo) => `<div class="tema"><details class="desplegable desplegable--tema" id="${x.slug}">
-<summary><h3>${x.titulo}</h3><span class="tema__pregunta">${x.pregunta}${nota ? `<span class="nota">${nota}</span>` : ''}</span></summary>
-<div class="desplegable__cuerpo">
-${cuerpo}
-</div>
-</details>${x.referencias.length ? `
-<div class="fuentes"><p>${t.proyectos.bibliografia}</p><ul>${x.referencias.map(referencia).join('')}</ul></div>` : ''}</div>`;
+// Una fila por tema: siempre a la vista, el título, la pregunta y las referencias; lo demás se lee al abrirla.
+// Las ideas de fuera de la cuántica no se abren: se ven enteras.
+const pregunta = (x, nota) => `${x.pregunta}${nota ? `<span class="nota">${nota}</span>` : ''}`;
+const fuentes = (x) => (x.referencias.length ? `\n<div class="fuentes"><p>${t.proyectos.bibliografia}</p><ul>${x.referencias.map(referencia).join('')}</ul></div>` : '');
 
-const tema = (x, ctx) => fila(x, x.primero ? t.proyectos.primero : '', `${parrafos(x.idea, ctx)}
-<p class="necesitas"><strong>${t.proyectos.necesitas}:</strong> ${conRaiz(x.necesitas, ctx)}</p>
-${figuras[x.slug]?.() ?? ''}`);
-const otro = (x, ctx) => fila(x, x.area, parrafos(x.idea, ctx));
+const tema = (x, ctx) => `<div class="tema"><details class="desplegable desplegable--tema" id="${x.slug}">
+<summary><h3>${x.titulo}</h3><span class="tema__pregunta">${pregunta(x, x.primero && t.proyectos.primero)}</span></summary>
+<div class="desplegable__cuerpo">
+${unir([parrafos(x.idea, ctx), `<p class="necesitas"><strong>${t.proyectos.necesitas}:</strong> ${conRaiz(x.necesitas, ctx)}</p>`, figuras[x.slug]?.()], '\n')}
+</div>
+</details>${fuentes(x)}</div>`;
+const otro = (x, ctx) => `<div class="tema tema--abierto" id="${x.slug}"><h3>${x.titulo}</h3>
+<div><p class="tema__pregunta">${pregunta(x, x.area)}</p>${parrafos(x.idea, ctx)}${fuentes(x)}</div></div>`;
 
 // Una convocatoria por fila: el plazo a la izquierda; a la derecha, qué es.
 const convocatoria = (r) => `<details class="desplegable desplegable--tema desplegable--plazo">

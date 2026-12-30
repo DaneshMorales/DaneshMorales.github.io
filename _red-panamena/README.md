@@ -78,7 +78,7 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 - **«Escríbenos».** Donde se invita a escribir, la palabra enlaza a `#contacto`, que está al pie de todas las páginas.
 - **Formulario.** No manda ni guarda nada: arma un mensaje y abre WhatsApp o el correo de quien lo llena. Si prefieres uno de Google Forms, que junta las respuestas en una hoja de cálculo, pega su dirección en `formulario`, dentro de `sitio.mjs`: el de la página se cambia por un botón.
 - **Convocatorias.** `resumen` es lo que se ve; `descripcion`, lo que sale al abrirla. Si pones `cierre` (AAAA-MM-DD), la página dice cuántos días faltan y el texto cambia solo a `estadoCerrado` cuando pasa la fecha. La portada muestra la próxima que cierra. Al revisar los plazos, actualiza `revisado` en `sitio.mjs` y la fecha que aparece en `textos-oportunidades.mjs`.
-- **Temas.** El `slug` es parte de la dirección (`/oportunidades/#codigos-css`). No lo cambies una vez publicado. De cada tema se dice de qué trata y qué hace falta saber; el plan se conversa después con cada estudiante. Si agregas un tema, agrégalo también en `pdf-temas.mjs`.
+- **Temas.** El `slug` es parte de la dirección (`/oportunidades/#codigos-css`). No lo cambies una vez publicado. De cada tema se dicen la pregunta y qué hace falta saber; `idea`, que explica un poco más, es opcional. El plan se conversa después con cada estudiante. Si agregas un tema, agrégalo también en `pdf-temas.mjs`.
 - **«Por carrera».** Es un borrador: sale en la vista local, pero no en el sitio publicado. Para publicarla, pásala de `borradores` a `paginas` en `scripts/build.mjs` y ponla en `navegacion`, en `sitio.mjs`. Lo que explica un concepto es una cita de `citas.mjs`, copiada tal cual y con su enlace, o una frase que ya estaba en el sitio. Todo corte se marca con […]. Wikipedia pide decir de dónde sale el texto y que su licencia es CC BY-SA 4.0: está al final de la página. La revista *¿Cómo ves?* permite copiar sus textos sin fines de lucro, con la fuente completa y la dirección.
 - **Materias de «Por carrera».** Los nombres son los de los planes oficiales: [Matemática](https://facciencias.up.ac.pa/sites/facciencias/files/arch-img-ciencias/lic/Plan%20V.%20LIC.MAT.%207-16.pdf) y [Física](https://facciencias.up.ac.pa/sites/facciencias/files/2025-06/PLAN%20DE%20ESTUDIO%20LIC.%20FISICA.pdf) de la UP; de la UTP, los de 2025 de las facultades de [Eléctrica](https://fie.utp.ac.pa/), [Mecánica](https://fim.utp.ac.pa/sites/fim.utp.ac.pa/files/documentos/2025/pdf/utp-fim-ing-mecanica-2025.pdf) y [Sistemas](https://fisc.utp.ac.pa/licenciatura-en-ingenieria-de-sistemas-y-computacion). Si cambia un plan, revísalos.
 
@@ -123,9 +123,9 @@ Cada una tiene su archivo en `src/estatico/js/`. Una página carga solo las suya
 | `qubit.js` | El qubit como vector | cómo empezar |
 | `cuadrado.js`, `rosca.js`, `potencias.js`, `transmon.js`, `iones.js`, `atomos.js`, `fotones.js`, `rmn.js`, `nevera.js` | Las de cada materia y las cinco computadoras cuánticas | por carrera (borrador) |
 
-- `lienzo.js` es la base de las figuras: solo dibujan mientras están en pantalla, y cada una tiene un botón para pausarla. `nube.js` es lo que comparten las de «Por carrera».
+- `lienzo.js` es la base de las figuras: solo dibujan mientras están en pantalla, y todas tienen un botón para pausarlas, menos el mapa de Panamá y el código tórico, que van solos a propósito. El grosor de los puntos y las líneas del mapa está en `GROSOR`, al principio de `correccion.js`: lo usan la animación, la figura fija, el PDF de resumen y la imagen para compartir. `nube.js` es lo que comparten las de «Por carrera».
 - Las cuentas son de verdad. Los archivos que terminan en `-fisica.js` las hacen, y los usan tanto la animación como la figura fija.
-- Si alguien pidió «menos movimiento» en su teléfono o computadora, no se mueve nada hasta que pulsa «Animar» o «Repetir».
+- Si alguien pidió «menos movimiento» en su teléfono o computadora, no se mueve nada hasta que pulsa «Animar» o «Repetir», o toca el mapa de Panamá.
 - Los títulos grandes (`h1`, `h2`) se quedan quietos a propósito.
 - Sin JavaScript y al imprimir, todo se ve completo y quieto, con las tres carreras seguidas. Los estilos están en `estilos.css`, en «Movimiento» y en `@media print`.
 - No agregues `scroll-behavior: smooth`: en Chrome rompe los saltos a las fuentes y a los temas.
@@ -135,7 +135,7 @@ Cada una tiene su archivo en `src/estatico/js/`. Una página carga solo las suya
 Se hacen con `npm run pdf` y quedan en `src/estatico/materiales/`. Hace falta Chrome, Edge, Brave o Chromium; si no lo encuentra, dile dónde está con `CHROME=/ruta/al/programa npm run pdf`.
 
 - **`resumen-red-panamena.pdf`**, cuatro hojas verticales para compartir por WhatsApp y redes. Los textos están en `pdf-resumen.mjs`; el título, los temas y el contacto salen de los archivos de la web. Con `npm run pdf -- imagenes` quedan además cuatro imágenes de 1080 × 1350 en `redes/`, listas para Instagram.
-- **`temas-de-investigacion.pdf`**, cuatro hojas para quien va a escoger un tema: la portada, con las materias que ayudan en cada uno, y una por carrera. No repite la página: de cada tema trae dos frases, los nombres técnicos con que se busca, que también le sirven a un profesor para reconocerlo, y sus referencias. No desglosa los proyectos. Cada título abre su tema en la página. Los textos están en `pdf-temas.mjs`.
+- **`temas-de-investigacion.pdf`**, cuatro hojas para quien va a escoger un tema: la portada, con las materias que ayudan en cada uno, y una por carrera. No repite la página: de cada tema trae dos frases o su pregunta, los nombres técnicos con que se busca, que también le sirven a un profesor para reconocerlo, y sus referencias. No desglosa los proyectos. Cada título abre su tema en la página. Los textos están en `pdf-temas.mjs`.
 
 Si un texto no cabe en su hoja, el programa dice en cuál y cuánto sobra. El código QR lo dibuja `scripts/pdf/qr.mjs` y lleva a la portada: si cambia la dirección del sitio, vuelve a hacer los PDF.
 
@@ -156,6 +156,7 @@ Si algún día el sitio se muda a un dominio propio, cambia `url` y `rutaBase` e
 - Fuera de la cuántica no supervisan: son ideas que pueden apoyar. Está dicho en «Oportunidades para estudiantes».
 - Ni la página ni los PDF explican qué pide cada universidad en una tesis, ni desglosan los proyectos: eso se conversa con cada estudiante y su profesor asesor. Solo se dice que la tesis puede ser una síntesis si la facultad lo acepta, porque no todas la aceptan.
 - Cada cifra tiene su fuente. Si agregas una, agrega también de dónde sale.
+- Se dice «computadora cuántica», no «máquina».
 - Si nombras el trabajo de una persona, avísale antes. En el pie va solo el contacto de Danesh, a propósito.
 
 ## Letra

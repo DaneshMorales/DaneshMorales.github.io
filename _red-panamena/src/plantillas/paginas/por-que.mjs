@@ -40,7 +40,6 @@ function figuraPublicaciones(f) {
 function figuraDinero(f) {
   const fin = f.serie.length - 1;
   return `<figure class="figura-grupo anual anual--alta" data-animacion="anios" data-desde="${f.desde}" data-unidad="${f.unidad}">
-  <p class="figura-titulo">${f.titulo}</p>
   <p class="anual__lectura"><b data-anio>${f.desde + fin}</b> <span data-lectura>${miles(f.serie[fin])} ${f.unidad}</span></p>
   ${columnas(f.serie, { desde: f.desde, descripcion: f.columnas, anios: [2015, 2017, 2019, 2021, 2023, 2025], cifras: [0, 8, fin], cifrasAnchas: [9] })}
   <figcaption><p>${f.leyenda}</p></figcaption>
@@ -79,7 +78,7 @@ ${filas}
 }
 
 export function render(ctx) {
-  // Cada parte: el título dice la conclusión; siguen la figura, si la hay, y el texto.
+  // Cada parte: el título, la figura, si la hay, y el texto.
   const parte = (id, { titulo, texto, mas }, { antes = '', despues = '' } = {}) => `<section class="seccion" aria-labelledby="${id}">
   <h2 id="${id}">${titulo}</h2>
   ${antes}
@@ -90,7 +89,6 @@ export function render(ctx) {
   const cuerpo = `<div class="caja">
 <div class="portada">
   <h1>${t.titulo}</h1>
-  <p class="entrada">${conRaiz(t.entrada, ctx)}</p>
   ${indice(ctx)}
 </div>
 

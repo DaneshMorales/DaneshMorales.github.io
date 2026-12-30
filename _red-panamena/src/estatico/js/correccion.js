@@ -7,6 +7,9 @@
 
 import { lienzo, suave } from './lienzo.js';
 
+// Grosor de cada cosa, medido en pasos de la red; el de `luz` es el radio. La figura fija (graficos.mjs) usa los mismos.
+export const GROSOR = { linea: 0.1, punto: 0.36, cadena: 0.3, luz: 0.36 };
+
 // --- La red ---------------------------------------------------------------------------
 // Vecinos en diagonal de cada punto. `paso` es la separación horizontal entre columnas.
 export function vecindad(nodos, paso) {
@@ -119,7 +122,6 @@ const ESPERA = 1.7;       // con los puntos encendidos, antes de corregir
 
 function iniciar(figura) {
   const marco = figura.querySelector('.marco');
-  const pasos = [...figura.querySelectorAll('[data-paso]')];
   const capas = [...marco.querySelectorAll('[data-malla]')].map((g) => {
     const paso = +g.dataset.malla;
     const nodos = [...g.querySelector('.m-puntos').getAttribute('d').matchAll(/M([\d.]+) ([\d.]+)/g)].map((m) => [+m[1], +m[2]]);
@@ -173,7 +175,7 @@ function iniciar(figura) {
 
   const dibujarEpisodio = (ctx, e) => {
     const { nodos, paso } = capa;
-    const g = paso * 0.52;
+    const g = paso * GROSOR.cadena;
     const salida = 1 - suave((e.t - e.finCorreccion - 0.55) / 0.8);
     ctx.lineCap = ctx.lineJoin = 'round';
     // Lazos cerrados
@@ -183,7 +185,7 @@ function iniciar(figura) {
       ctx.fillStyle = AZUL;
       for (const l of e.lazos) { ctx.beginPath(); l.forEach((n, i) => ctx[i ? 'lineTo' : 'moveTo'](...nodos[n])); ctx.fill(); }
     }
-    // Errores: se ven al aparecer, se esconden mientras la máquina decide y vuelven al cerrarse el lazo.
+    // Errores: se ven al aparecer, se esconden mientras se busca la corrección y vuelven al cerrarse el lazo.
     const oculto = suave((e.t - e.finErrores - 0.45) / 0.5) * (1 - suave((e.t - e.finCorreccion + 0.1) / 0.3));
     ctx.strokeStyle = ROJO;
     ctx.lineWidth = g;
@@ -208,28 +210,20 @@ function iniciar(figura) {
         const [x, y] = nodos[n];
         ctx.globalAlpha = luz;
         ctx.fillStyle = HONDO;
-        ctx.beginPath(); ctx.arc(x, y, paso * 0.55, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, paso * GROSOR.luz, 0, 7); ctx.fill();
         if (e.t < e.inicioCorreccion) {
           ctx.globalAlpha = luz * (1 - onda) * 0.8;
           ctx.strokeStyle = HONDO;
-          ctx.lineWidth = paso * 0.13;
-          ctx.beginPath(); ctx.arc(x, y, paso * (0.55 + onda * 1.15), 0, 7); ctx.stroke();
+          ctx.lineWidth = paso * GROSOR.linea;
+          ctx.beginPath(); ctx.arc(x, y, paso * (GROSOR.luz + onda * 1.15), 0, 7); ctx.stroke();
         }
       }
     }
     ctx.globalAlpha = 1;
   };
 
-  const explicar = () => {
-    const e = episodios.find((x) => !x.propio) ?? episodios[0];
-    const actual = !e ? -1 : e.t < e.finErrores + 0.3 ? 0 : e.t < e.inicioCorreccion ? 1 : 2;
-    pasos.forEach((p, i) => p.classList.toggle('es-actual', i === actual));
-    figura.classList.toggle('explicando', actual >= 0);
-  };
-
   const control = lienzo(marco, {
     base: 1000,
-    boton: figura.querySelector('[data-pausa]'),
     alMedir: () => {
       const nueva = capas.find((c) => getComputedStyle(c.g).display !== 'none') ?? capas[0];
       if (nueva !== capa) { capa = nueva; episodios = []; }
@@ -245,12 +239,11 @@ function iniciar(figura) {
       // Detenida y sin nada que mostrar, se ve el ejemplo fijo que trae la figura.
       marco.classList.toggle('quieta', !automatico && !episodios.length);
       episodios.forEach((e) => dibujarEpisodio(ctx, e));
-      explicar();
       return episodios.some((e) => !e.fijo);
     },
   });
 
-  // Provocar un error con un toque en el mapa o con el botón.
+  // Provocar un error con un toque en el mapa.
   const provocar = (x, y) => {
     const { nodos, vecinos, unidos } = capa;
     const cerca = unidos.reduce((m, i) => (Math.hypot(nodos[i][0] - x, nodos[i][1] - y) < Math.hypot(nodos[m][0] - x, nodos[m][1] - y) ? i : m), unidos[0]);
@@ -266,15 +259,6 @@ function iniciar(figura) {
     const r = marco.getBoundingClientRect();
     provocar(((ev.clientX - r.left) / r.width) * 1000, ((ev.clientY - r.top) / r.width) * 1000);
   });
-  figura.querySelectorAll('[data-con-js]').forEach((e) => { e.hidden = false; });
-  const boton = figura.querySelector('[data-provocar]');
-  if (boton) {
-    boton.hidden = false;
-    boton.addEventListener('click', () => {
-      const { nodos, unidos } = capa, [x, y] = nodos[unidos[Math.floor(Math.random() * unidos.length)]];
-      provocar(x, y);
-    });
-  }
 }
 
 if (typeof document !== 'undefined') document.querySelectorAll('[data-animacion="correccion"]').forEach(iniciar);

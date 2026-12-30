@@ -43,7 +43,7 @@ export const navegacion = [
   {
     ruta: 'por-que/', texto: 'Por qué cuántica', corto: 'Por qué', sigue: 'oportunidades/',
     resumen: 'Para qué sirve, quién investiga, qué puertas abre y por qué en Panamá.',
-    partes: [['para-que', 'Para qué sirve'], ['publicaciones', 'Quién publica'], ['dinero', 'Quién pone dinero'], ['respaldo', 'Qué puertas abre'], ['panama', 'Por qué en Panamá']],
+    partes: [['para-que', 'Para qué sirve'], ['publicaciones', 'Quién publica'], ['dinero', 'Cuánto dinero recibe'], ['respaldo', 'Qué puertas abre'], ['panama', 'Por qué en Panamá']],
   },
   {
     ruta: 'oportunidades/', texto: 'Oportunidades para estudiantes', pestana: 'Oportunidades', sigue: 'empezar/',

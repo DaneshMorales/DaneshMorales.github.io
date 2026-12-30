@@ -31,7 +31,6 @@ export const plazo = (o) => {
 export const botonPausa = () => '<button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Animar" hidden>Pausar</button>';
 // Para las que terminan solas: detiene, sigue o vuelve a empezar.
 export const botonRepetir = () => '<button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Seguir" data-otra="Repetir" hidden>Pausar</button>';
-export const botonProvocar = (texto) => `<button class="mando__boton" type="button" data-provocar hidden>${texto}</button>`;
 
 // --- Referencia bibliográfica de un tema --------------------------------------------
 export function referencia(clave) {
