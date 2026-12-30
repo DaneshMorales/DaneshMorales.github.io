@@ -8,7 +8,15 @@
     <atom:link href="https://daneshmorales.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on quantum information, mathematics, and research.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 24 Nov 2026 12:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 17:30:00 -0500</lastBuildDate>
+    <item>
+      <title>Finding Quantum Codes with Neural Networks</title>
+      <link>https://daneshmorales.github.io/blog/posts/quantum-codes-from-neural-networks</link>
+      <guid isPermaLink="true">https://daneshmorales.github.io/blog/posts/quantum-codes-from-neural-networks</guid>
+      <pubDate>Tue, 29 Dec 2026 17:30:00 -0500</pubDate>
+      <category>Quantum Channels</category>
+      <description>For our AMATH 649 project, Sungjai Lee and I trained neural networks to maximize coherent information. We look at the codewords the networks found for the depolarizing channel and show how a symmetric network surpassed the noise threshold reported by Agarwal et al., even at the same block length of 45 qubits.</description>
+    </item>
     <item>
       <title>Constructing Qubit Channels with Arbitrary Fixed Points</title>
       <link>https://daneshmorales.github.io/blog/posts/fixed-point-qubit-channels</link>
