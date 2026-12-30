@@ -4,7 +4,7 @@ import { sitio, portada, navegacion } from '../contenido/sitio.mjs';
 import { contacto } from '../contenido/contacto.mjs';
 import { logo } from './graficos.mjs';
 import { puerta } from './puertas.mjs';
-import { RESUMEN } from './componentes.mjs';
+import { RESUMEN, botonPdf } from './componentes.mjs';
 import { esc, fechaLarga, conRaiz, enlaceWhatsapp } from './utilidades.mjs';
 
 // Un texto que se deja vacío ('') no deja hueco en la página.
@@ -83,7 +83,7 @@ function cierre(ctx) {
         <li><span>${c.rotulos.correo}</span> <a href="mailto:${esc(c.correo)}?subject=${encodeURIComponent(c.asunto)}">${esc(c.correo)}</a></li>
         <li><span>${c.rotulos.whatsapp}</span> <a href="${enlaceWhatsapp(c.telefono)}">${c.telefono.replaceAll(' ', '&nbsp;')}</a></li>
       </ul>
-      <p class="botones"><a class="boton" href="https://wa.me/?text=${encodeURIComponent(`${c.compartir} ${direccion}`)}">${c.pasar}</a>${ctx.materiales.has(RESUMEN) ? ` <a class="boton" href="${ctx.raiz}${RESUMEN}">${c.resumen}</a>` : ''}</p>
+      <p class="botones"><a class="boton" href="https://wa.me/?text=${encodeURIComponent(`${c.compartir} ${direccion}`)}">${c.pasar}</a>${ctx.materiales.has(RESUMEN) ? ` ${botonPdf(RESUMEN, c.resumen, ctx)}` : ''}</p>
     </div>
     ${mapa(ctx)}
     <div class="pie">

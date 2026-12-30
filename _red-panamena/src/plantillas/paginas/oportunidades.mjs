@@ -3,7 +3,7 @@
 import { temas, grupos, otros } from '../../contenido/temas.mjs';
 import { oportunidades } from '../../contenido/recursos.mjs';
 import { textosOportunidades as t } from '../../contenido/textos-oportunidades.mjs';
-import { indice, referencia, plazo, vencida, botonPausa, GUIA } from '../componentes.mjs';
+import { indice, referencia, plazo, vencida, botonPausa, botonPdf, GUIA } from '../componentes.mjs';
 import { circuitoRepeticion, toro, dosRuidos, dosEsferas, dosBrazos, ahorroBrazo } from '../graficos.mjs';
 import { conRaiz, parrafos, enlace, unir, tamanoArchivo } from '../utilidades.mjs';
 
@@ -62,7 +62,7 @@ export function render(ctx) {
 <section class="seccion" aria-labelledby="proyectos">
   <h2 id="proyectos">${t.proyectos.titulo}</h2>
   ${parrafos(t.proyectos.texto, ctx)}
-  ${ctx.materiales.has(GUIA) ? `<p class="botones"><a class="boton" href="${ctx.raiz}${GUIA}">${t.proyectos.pdf}</a> <span class="nota">${tamanoArchivo(ctx.materiales.get(GUIA))}</span></p>` : ''}
+  ${ctx.materiales.has(GUIA) ? `<p class="botones">${botonPdf(GUIA, t.proyectos.pdf, ctx)} <span class="nota">${tamanoArchivo(ctx.materiales.get(GUIA))}</span></p>` : ''}
 </section>
 
 <div class="seccion carreras" data-carreras>

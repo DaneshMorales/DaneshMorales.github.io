@@ -7,6 +7,8 @@ import { esc, enlace, unir } from './utilidades.mjs';
 
 // Los dos PDF, que hace scripts/pdf.mjs. Las páginas solo los enlazan si existen.
 export const GUIA = 'materiales/temas-de-investigacion.pdf', RESUMEN = 'materiales/resumen-red-panamena.pdf';
+// Se abren en el visor del navegador, en otra pestaña, para no perder la página.
+export const botonPdf = (archivo, texto, ctx) => `<a class="boton" href="${ctx.raiz}${archivo}" type="application/pdf" target="_blank" rel="noopener">${texto}<span class="oculto"> (se abre en otra pestaña)</span></a>`;
 
 // --- En esta página ----------------------------------------------------------------
 // Las partes de cada página se escriben en sitio.mjs. Al final va el contacto, que está al pie de todas.

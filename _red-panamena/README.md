@@ -137,6 +137,8 @@ Se hacen con `npm run pdf` y quedan en `src/estatico/materiales/`. Hace falta Ch
 - **`resumen-red-panamena.pdf`**, cuatro hojas verticales para compartir por WhatsApp y redes. Los textos están en `pdf-resumen.mjs`; el título, los temas y el contacto salen de los archivos de la web. Con `npm run pdf -- imagenes` quedan además cuatro imágenes de 1080 × 1350 en `redes/`, listas para Instagram.
 - **`temas-de-investigacion.pdf`**, cuatro hojas para quien va a escoger un tema: la portada, con las materias que ayudan en cada uno, y una por carrera. No repite la página: de cada tema trae dos frases o su pregunta, los nombres técnicos con que se busca, que también le sirven a un profesor para reconocerlo, y sus referencias. No desglosa los proyectos. Cada título abre su tema en la página. Los textos están en `pdf-temas.mjs`.
 
+En la página, sus botones los abren en el visor del navegador, en otra pestaña (`botonPdf`, en `componentes.mjs`).
+
 Si un texto no cabe en su hoja, el programa dice en cuál y cuánto sobra. El código QR lo dibuja `scripts/pdf/qr.mjs` y lleva a la portada: si cambia la dirección del sitio, vuelve a hacer los PDF.
 
 ## Publicar

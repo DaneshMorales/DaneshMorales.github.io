@@ -14,7 +14,7 @@ export const textosPorQue = {
     titulo: '¿Para qué sirve una computadora cuántica?',
     texto: [
       'Se espera que las computadoras cuánticas ayuden a calcular cómo se comportan moléculas y materiales, algo que a las computadoras comunes <a href="https://doi.org/10.1145/3571725">les cuesta mucho</a>. También se sabe que una lo bastante grande rompería el cifrado RSA, con el que hoy se protegen muchos datos. Ninguna de las actuales puede hacerlo.',
-      'Las computadoras cuánticas de hoy en día cometen demasiados errores, y todavía <a href="https://arxiv.org/abs/2510.19928">no se ha demostrado</a> que resuelvan un problema práctico mejor que una computadora común. Corregir esos errores es en buena parte un problema de matemática, y a eso nos dedicamos. Faltan años, incluso décadas, para poder diseñar una computadora cuántica útil. Estamos viviendo una época muy interesante: los investigadores de hoy en día serán considerados como los pioneros de la computación cuántica en el futuro.',
+      'Las computadoras cuánticas de hoy en día cometen demasiados errores, y todavía <a href="https://arxiv.org/abs/2510.19928">no se ha demostrado</a> que resuelvan un problema práctico mejor que una computadora común. Corregir esos errores es en buena parte un problema de matemática, y a eso nos dedicamos. Pueden faltar años, o incluso décadas, para tener una computadora cuántica útil. Estamos viviendo una época muy interesante: los investigadores de hoy en día serán considerados como los pioneros de la computación cuántica en el futuro.',
     ],
   },
 
