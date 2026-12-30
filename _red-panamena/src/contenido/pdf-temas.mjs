@@ -1,21 +1,30 @@
 // Textos de la guía en PDF «Temas de investigación» (npm run pdf). Dice en pocas palabras de qué trata cada tema, qué
-// materias ayudan y con qué nombres buscarlo. No repite la página ni desglosa los proyectos: eso se conversa con cada
-// estudiante y su profesor. Los títulos salen de temas.mjs y abren el tema en la página, donde están las lecturas; los
-// cursos salen de recursos.mjs.
+// materias ayudan, con qué nombres buscarlo y qué leer. No repite la página ni desglosa los proyectos: eso se conversa
+// con cada estudiante y su profesor. Los títulos y las referencias salen de temas.mjs y referencias.mjs.
 
 export const pdfTemas = {
   titulo: 'Temas de investigación en computación e información cuántica',
   bajada: 'Nueve ideas para estudiantes de Matemática, Física e Ingeniería en Panamá',
-  entrada: 'Con cualquiera de estos temas se puede escribir una tesis, o empezar a investigar por curiosidad. No hace falta un laboratorio: se trabajan con papel y una laptop. La cuántica básica se aprende por el camino, con los cursos gratuitos que están al final.',
+  entrada: 'Con cualquiera de estos temas se puede escribir una tesis, o empezar a investigar por curiosidad. No hace falta un laboratorio.',
+  // Los nombres entre llaves son los de `cursos`, en recursos.mjs, y llevan su enlace.
+  base: 'La cuántica básica se aprende por el camino, con material gratuito en español: el curso {{Fundamentos de la información cuántica}}, de IBM; el libro {{Física universitaria, volumen 3}}, de OpenStax, y los videos {{Esencia del álgebra lineal}}, de 3Blue1Brown.',
 
   materias: {
     titulo: 'Las materias que ayudan',
-    texto: 'Busca las que ya llevaste. El álgebra lineal sirve en todos los temas. Toca un título para abrir el tema en la página, con sus lecturas.',
+    texto: 'Busca las que ya llevaste. Toca un título para abrir el tema en la página.',
     tema: 'Tema',
     lista: { algebra: 'Álgebra lineal', grupos: 'Grupos', probabilidad: 'Probabilidad y estadística', programacion: 'Programación', cuantica: 'Mecánica cuántica' },
   },
 
+  // Lo que dice al lado de la figura de cada carrera
+  figuras: {
+    matematica: 'Dos maneras de sortear puntos en una esfera. En la primera se sorteó cada ángulo por separado, y los puntos se amontonan en los polos. En la segunda, ningún lugar tiene ventaja.',
+    fisica: 'El código tórico: los bordes opuestos están pegados, como en una rosca. En rojo, los qubits que fallaron. En azul, la corrección.',
+    ingenieria: 'El código de repetición: los dos qubits de abajo comparan a los tres de arriba y delatan al que falló sin leer la información.',
+  },
+
   buscar: 'Para buscar',
+  referencias: 'Referencias',
   // `ayudan`: claves de materias.lista. `buscar`: los nombres técnicos, para dar con el tema en internet o reconocerlo.
   temas: {
     'codigos-css': {
@@ -65,11 +74,10 @@ export const pdfTemas = {
     },
   },
 
-  base: 'Para aprender la base',
   otros: 'En la página hay también ideas fuera de la cuántica: semáforos, robots, bombas de agua, energía solar y más.',
   contacto: {
     titulo: 'Escríbenos',
     texto: 'Cuéntanos de ti y del tema que te llamó la atención. Con la aprobación de un profesor asesor de tu universidad, podemos acompañarte como asesores externos. Los detalles del proyecto los vemos después.',
-    profesores: 'Si eres profesor y te gustaría asesorar una tesis en estos temas, escríbenos también.',
+    profesores: 'Si eres profesor y te gustaría asesorar una tesis, escríbenos también.',
   },
 };

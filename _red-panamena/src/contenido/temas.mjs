@@ -52,7 +52,7 @@ export const temas = [
     idea: 'Si sorteas la latitud y la longitud de un punto en una esfera, caen demasiados cerca de los polos. Con las operaciones cuánticas pasa lo mismo, y es fácil no darse cuenta.',
     necesitas: 'Álgebra lineal y probabilidad. Se puede empezar sin saber cuántica.',
     primero: true,
-    referencias: ['haar'],
+    referencias: ['haar', 'mele'],
   },
   {
     slug: 'disenos-unitarios',
@@ -61,7 +61,7 @@ export const temas = [
     pregunta: '¿Cuándo bastan unas pocas operaciones para calcular un promedio sobre todas?',
     idea: 'Para evaluar una máquina habría que promediar sobre infinitas operaciones. Ciertos conjuntos finitos dan exactamente el mismo promedio: se llaman diseños unitarios.',
     necesitas: 'Álgebra lineal, probabilidad y algo de grupos.',
-    referencias: ['designs'],
+    referencias: ['designs', 'mele'],
   },
 
   // --- Física -------------------------------------------------------------------------------
@@ -82,7 +82,7 @@ export const temas = [
     pregunta: '¿Cuándo conviene darle pulsos a un qubit que está en espera?',
     idea: 'Un qubit quieto pierde su información poco a poco. Una serie de pulsos puede cancelar parte del ruido, pero cada pulso también falla.',
     necesitas: 'Mecánica cuántica, ecuaciones diferenciales y programación.',
-    referencias: ['dd'],
+    referencias: ['dd', 'dfs'],
   },
   {
     slug: 'codigo-torico',
@@ -121,7 +121,7 @@ export const temas = [
     pregunta: 'Si dos computadoras cuánticas tienen el mismo error promedio, ¿funcionan igual de bien?',
     idea: 'La calidad de una máquina se suele resumir en un número. Pero un error que siempre empuja hacia el mismo lado se acumula más rápido que uno al azar, aunque el promedio sea igual.',
     necesitas: 'Estadística, programación y cuántica básica.',
-    referencias: ['rb'],
+    referencias: ['rb', 'rc'],
   },
 ];
 

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { sitio } from '../../src/contenido/sitio.mjs';
 import { contacto } from '../../src/contenido/contacto.mjs';
 import { grupos, temas } from '../../src/contenido/temas.mjs';
+import { referencias } from '../../src/contenido/referencias.mjs';
 import { cursos } from '../../src/contenido/recursos.mjs';
 import { textosInicio } from '../../src/contenido/textos-inicio.mjs';
 import { textosOportunidades } from '../../src/contenido/textos-oportunidades.mjs';
@@ -92,7 +93,7 @@ h2{font-size:66px}
   `<section class="hoja azul"><h2>${r.empezar.titulo}</h2><ol class="pasos">${r.empezar.pasos.map((p) => `<li><p>${p}</p></li>`).join('')}</ol><p class="meta">${r.empezar.meta}</p><div class="contacto"><dl>${vias().slice(0, 2).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${a(DIRECCION, qrSVG(DIRECCION))}</div><p class="direccion">${a(DIRECCION, CORTA)}</p><p class="aval">${contacto.pie.join(' ')} ${mes}.</p></section>`,
 ]);
 
-// --- La guía de temas: tres hojas de tamaño carta --------------------------------------------------------------------
+// --- La guía de temas: la portada y una hoja por carrera, de tamaño carta --------------------------------------------------------------------
 const delTema = (x) => {
   if (!g.temas[x.slug]) throw new Error(`pdf-temas.mjs: falta el tema «${x.slug}».`);
   return g.temas[x.slug];
@@ -100,14 +101,21 @@ const delTema = (x) => {
 const enlaceTema = (x) => a(`${DIRECCION}oportunidades/#${x.slug}`, x.titulo);
 const tf = textosOportunidades.figuras;
 const figuras = {
-  matematica: () => `<figure class="ancha">${dosEsferas(tf.esferas)}<figcaption><span>${tf.esferas.rotulos[0]}</span><span>${tf.esferas.rotulos[1]}</span></figcaption></figure>`,
-  fisica: () => `<figure class="cuadrada">${toro({ ...tf.toro, L: 6 })}</figure>`,
-  ingenieria: () => `<figure class="ancha">${circuitoRepeticion()}</figure>`,
+  matematica: () => dosEsferas(tf.esferas),
+  fisica: () => toro({ ...tf.toro, L: 6 }),
+  ingenieria: () => circuitoRepeticion(),
+};
+// Una referencia, con un enlace que también se puede copiar desde el papel: el número de arXiv o el sitio
+const cita = (clave) => {
+  const c = referencias[clave];
+  if (!c) throw new Error(`Referencia desconocida: ${clave}`);
+  const donde = c.arxiv ? a(`https://arxiv.org/abs/${c.arxiv}`, `arXiv:${c.arxiv}`) : c.doi ? a(`https://doi.org/${c.doi}`, `doi:${c.doi}`) : a(c.url, new URL(c.url).host);
+  return `<li>${c.autores}${c.anio ? ` (${c.anio})` : ''}. <cite${c.idioma === 'es' ? '' : ' lang="en"'}>${c.titulo}</cite>.${c.fuente ? ` ${c.fuente}.` : ''} ${donde}.</li>`;
 };
 const carrera = (clave) => {
   const k = grupos.find((x) => x.clave === clave);
-  return `<div class="carrera"><div class="cabeza"><h2>${k.titulo}</h2>${figuras[clave]()}</div>${temas.filter((x) => x.grupo === clave).map((x) => `<article><h3>${enlaceTema(x)}</h3><p>${delTema(x).texto}</p>
-<p class="buscar"><b>${g.buscar}:</b> ${delTema(x).buscar}.</p></article>`).join('\n')}</div>`;
+  return `<div class="cabeza ${clave}"><h2>${k.titulo}</h2><p>${g.figuras[clave]}</p>${figuras[clave]()}</div>${temas.filter((x) => x.grupo === clave).map((x) => `<article><h3>${enlaceTema(x)}</h3><p>${delTema(x).texto}</p>
+<dl><dt>${g.buscar}</dt><dd>${delTema(x).buscar}.</dd>${x.referencias.length ? `<dt>${g.referencias}</dt><dd><ul>${x.referencias.map(cita).join('')}</ul></dd>` : ''}</dl></article>`).join('\n')}`;
 };
 const materias = () => {
   const claves = Object.keys(g.materias.lista), filas = grupos.map((k) => `<tbody><tr><th class="grupo" scope="rowgroup" colspan="${claves.length + 1}">${k.nombre}</th></tr>${temas.filter((x) => x.grupo === k.clave)
@@ -117,11 +125,15 @@ const materias = () => {
 
 const guia = () => {
   const hojas = [
-    `${marca()}<h1>${g.titulo}</h1><p class="bajada">${g.bajada}</p><p class="entrada">${g.entrada}</p>
+    `${marca()}<h1>${g.titulo}</h1><p class="bajada">${g.bajada}</p><p class="entrada">${g.entrada}</p><p class="entrada">${g.base.replace(/\{\{(.+?)\}\}/g, (_, n) => {
+      const c = cursos.find((x) => x.nombre === n);
+      if (!c) throw new Error(`pdf-temas.mjs: «${n}» no está entre los cursos de recursos.mjs.`);
+      return a(c.url, n.replace(/ (?=\d)/g, '&nbsp;'));
+    })}</p>
 <h2>${g.materias.titulo}</h2><p>${g.materias.texto}</p>${materias()}`,
-    ['matematica', 'fisica'].map(carrera).join('\n'),
+    carrera('matematica'),
+    carrera('fisica'),
     `${carrera('ingenieria')}
-<h2>${g.base}</h2><ul class="base">${cursos.map((c) => `<li>${a(c.url, `<strong${c.lang ? ` lang="${c.lang}"` : ''}>${c.nombre}</strong>`)}. ${c.descripcion.split('. ')[0].replace(/\.$/, '')}.</li>`).join('')}</ul>
 <p class="otros">${g.otros}</p>
 <div class="contacto"><div><h2>${g.contacto.titulo}</h2><p>${g.contacto.texto}</p><p>${g.contacto.profesores}</p><dl>${vias().map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>${a(DIRECCION, qrSVG(DIRECCION))}</div>`,
   ];
@@ -132,12 +144,13 @@ const guia = () => {
 .marca span{max-width:13.8em}
 .piepagina{position:absolute;left:76px;right:76px;bottom:32px;display:flex;justify-content:space-between;font:400 13px/1 var(--sans);color:var(--gris)}
 .piepagina a{color:inherit}
-h1{font-size:43px;margin-top:40px;text-wrap:wrap}
+h1{font-size:43px;margin-top:32px;text-wrap:wrap}
 h2{font-size:27px;margin:25px 0 7px}
 h3{font-size:19.5px;line-height:1.15}
 .bajada{font:500 21px/1.3 var(--sans);color:var(--gris);margin-top:12px}
-.entrada{font-size:18.5px;line-height:1.42;margin-top:20px}
-.entrada + h2{margin-top:38px}
+.entrada{font-size:18.5px;line-height:1.4;margin-top:16px}
+.entrada + .entrada{margin-top:10px}
+.entrada + h2{margin-top:24px}
 table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px;font:400 14.8px/1.25 var(--sans)}
 th,td{text-align:left;padding:6px 0;border-bottom:1px solid var(--linea)}
 thead th{font-weight:500;color:var(--gris);font-size:13.4px;line-height:1.15;vertical-align:bottom}
@@ -145,21 +158,24 @@ thead th:first-child{width:40%}
 :is(thead th,td):not(:first-child){text-align:center}
 tbody th{font-weight:700}
 td{font:800 30px/14px var(--serif);color:var(--azul);padding:1px 0 11px}
-.grupo{color:var(--tinta);font:800 18px/1.2 var(--serif);padding-top:16px}
-.carrera + .carrera{margin-top:20px}
-.cabeza{display:flex;justify-content:space-between;align-items:center;min-height:100px;margin-bottom:8px}
-.cabeza h2{font-size:34px;margin:0;max-width:8.5em}
-figure{color:var(--gris);font:500 12px/1.2 var(--sans)}
-.ancha svg{height:100px;width:auto}.cuadrada svg{height:100px;width:auto}
-.ancha:has(figcaption) svg{height:84px}
-figcaption{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:2px}
+.grupo{color:var(--tinta);font:800 18px/1.2 var(--serif);padding-top:12px}
+.cabeza{display:grid;grid-template-columns:1fr auto;gap:8px 36px;margin-bottom:20px}
+.cabeza h2{font-size:36px;margin:0;max-width:8.5em;align-self:end}
+.cabeza p{font:400 14.6px/1.4 var(--sans);color:var(--gris)}
+.cabeza svg{grid-area:1/2/3/3;height:186px;width:auto}
+.matematica svg{height:164px}
 .p-esfera{fill:#f3f6fd;stroke:#c4d1ee}.p-lejos,.p-cerca{fill:none;stroke-linecap:round}.p-lejos{stroke:#b9c8ea;stroke-width:3}.p-cerca{stroke:var(--azul);stroke-width:4}
 .g-linea,.g-trazo,.g-borde,.g-caja{fill:none;stroke:var(--gris);stroke-width:1.4}.g-trazo{stroke:var(--azul);stroke-width:2.2;stroke-linecap:round}.g-relleno{fill:var(--azul)}.g-caja{fill:#fff}.g-borde{stroke-dasharray:5 4}.g-eje{font:500 17px var(--sans);fill:var(--tinta)}
-article{border-top:1px solid var(--linea);padding:9px 0 11px;line-height:1.38}
+article{border-top:1px solid var(--linea);padding:16px 0 20px;line-height:1.4}
 article h3{margin-bottom:3px}
-.buscar{margin-top:3px;font:400 14.4px/1.35 var(--sans);color:var(--gris)}
-.base{display:grid;gap:5px;font-size:15.2px}
-.otros{margin-top:14px;font:400 15.2px/1.4 var(--sans);color:var(--gris)}
+article dl{display:grid;grid-template-columns:92px 1fr;gap:4px 0;margin-top:6px;font:400 14.2px/1.34 var(--sans);color:var(--gris)}
+article dt{font-weight:700}
+article :is(dt,cite){color:var(--tinta)}
+article li{text-wrap:wrap}
+article li + li{margin-top:3px}
+.otros{margin-top:4px;font:400 14.6px/1.4 var(--sans);color:var(--gris)}
+/* La última lleva además el contacto */
+.hoja:last-child article{padding:9px 0 11px;line-height:1.36}.hoja:last-child .cabeza{margin-bottom:12px}.hoja:last-child .cabeza svg{height:108px}
 .contacto{margin-top:auto;background:var(--azul);color:#fff;border-radius:4px;padding:18px 24px;display:grid;grid-template-columns:1fr 136px;gap:28px;align-items:center;font-size:15.8px;line-height:1.38}
 .contacto h2{margin:0 0 5px}.contacto a{color:#fff;font-weight:700}
 .contacto p + p{margin-top:5px}
@@ -170,7 +186,7 @@ article h3{margin-bottom:3px}
 
 export const documentos = {
   resumen: { archivo: RESUMEN, paginas: 4, ancho: 768, alto: 960, html: resumen },
-  temas: { archivo: GUIA, paginas: 3, ancho: 816, alto: 1056, html: guia },
+  temas: { archivo: GUIA, paginas: 4, ancho: 816, alto: 1056, html: guia },
 };
 // Una huella de lo que dice cada PDF, para avisar cuando un texto cambió y el PDF no (npm run check)
 export const huella = (clave) => createHash('sha256').update(documentos[clave].html().replace(letras, '')).digest('hex').slice(0, 16);

@@ -9,7 +9,7 @@
 
 const calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const FILAS = '.desplegable';
+const FILAS = '.tema, :not(.tema) > .desplegable';
 const BLOQUES = [
   '.seccion > p', '.seccion > figure', '.seccion > div > p', '.seccion > div > ul > li',
   '.razon > p', '.razon > figure', '.pares > *', '.pasos > li', '.recursos > li', '.computadora > *', '.puerta',

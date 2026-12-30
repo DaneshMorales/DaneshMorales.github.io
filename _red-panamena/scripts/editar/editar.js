@@ -78,7 +78,7 @@ const cajaDe = (t) => { let e = t; while (/^(?:P|LI|H[1-4]|SPAN|A|B|DT|DD|BUTTON
 
 // Un bloque es lo que se repite en una lista: una pregunta, una tarjeta, una convocatoria. En la página es la pieza
 // más grande cuyo primer texto es suyo.
-const PIEZA = 'li, .pares > div, .rutas > div, .desplegable, .razon, .computadora, .pregunta-afuera';
+const PIEZA = 'li, .pares > div, .rutas > div, .tema, .desplegable, .razon, .computadora, .pregunta-afuera';
 const bloqueDe = (id) => (/^(?:navegacion|citas)\b/.test(id) ? null : /^(.*\.\d+)\./.exec(id.replace(/\.(?:figuras?|camino|grafico|qubits?|correccion|transistor)\..*/, '.'))?.[1]);
 const piezaDe = (t, bloque) => { let suya = null; for (let e = t.closest(PIEZA); e; e = e.parentElement.closest(PIEZA)) if (camino(e.querySelector('x-t')).startsWith(`${bloque}.`)) suya = e; return suya; };
 

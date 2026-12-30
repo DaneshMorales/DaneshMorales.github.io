@@ -5,7 +5,7 @@
 // Los números escritos son siempre los de un año completo; lo que pasa de uno a otro poco a poco es el tamaño.
 // Quien pidió menos movimiento ve el último año y puede cambiarlo a mano.
 
-import { mapaVivo } from './mundo.js?v=3e5b469d74';
+import { mapaVivo } from './mundo.js?v=c17eaedc1f';
 
 const SEGUNDOS_POR_ANIO = 0.3;
 const calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -43,21 +43,19 @@ const animaciones = {
   otros: () => par('brazo', dosBrazos({ ...f.brazo, rotulo: f.brazo.energia }), { ...f.brazo, leyenda: f.brazo.leyenda.replace('{{ahorro}}', ahorroBrazo()) }),
 };
 
-const lecturas = (x) => (x.referencias.length ? `<ul class="fuentes fuentes--tema">${x.referencias.map(referencia).join('')}</ul>` : '');
-
-// Una fila por tema: el título a la izquierda y la pregunta a la derecha. Lo demás se lee al abrirla.
-const fila = (x, nota, cuerpo) => `<details class="desplegable desplegable--tema" id="${x.slug}">
+// Una fila por tema. Se ven siempre el título, la pregunta y las referencias; lo demás se lee al abrirla.
+const fila = (x, nota, cuerpo) => `<div class="tema"><details class="desplegable desplegable--tema" id="${x.slug}">
 <summary><h3>${x.titulo}</h3><span class="tema__pregunta">${x.pregunta}${nota ? `<span class="nota">${nota}</span>` : ''}</span></summary>
 <div class="desplegable__cuerpo">
 ${cuerpo}
 </div>
-</details>`;
+</details>${x.referencias.length ? `
+<div class="fuentes"><p>${t.proyectos.bibliografia}</p><ul>${x.referencias.map(referencia).join('')}</ul></div>` : ''}</div>`;
 
 const tema = (x, ctx) => fila(x, x.primero ? t.proyectos.primero : '', `${parrafos(x.idea, ctx)}
 <p class="necesitas"><strong>${t.proyectos.necesitas}:</strong> ${conRaiz(x.necesitas, ctx)}</p>
-${figuras[x.slug]?.() ?? ''}
-${lecturas(x)}`);
-const otro = (x, ctx) => fila(x, x.area, `${parrafos(x.idea, ctx)}\n${lecturas(x)}`);
+${figuras[x.slug]?.() ?? ''}`);
+const otro = (x, ctx) => fila(x, x.area, parrafos(x.idea, ctx));
 
 // Una convocatoria por fila: el plazo a la izquierda; a la derecha, qué es.
 const convocatoria = (r) => `<details class="desplegable desplegable--tema desplegable--plazo">

@@ -338,14 +338,14 @@ figure { margin: 0; }
 /* Temas y recursos desplegables */
 .desplegable { max-width: 48rem; border-top: 1px solid var(--linea); }
 .desplegable:last-of-type { border-bottom: 1px solid var(--linea); }
-.desplegable > summary { position: relative; padding: .95rem 2.4rem .95rem 0; cursor: pointer; list-style: none; }
+.desplegable > summary { position: relative; padding: .95rem 2.4rem var(--bajo, .95rem) 0; cursor: pointer; list-style: none; }
 .desplegable > summary::-webkit-details-marker { display: none; }
 .desplegable > summary::after { content: ""; position: absolute; right: .5rem; top: 1.5rem; width: .6rem; height: .6rem; border: solid var(--azul); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 .desplegable[open] > summary::after { transform: translateY(.3rem) rotate(225deg); }
 .desplegable > summary:hover h3 { color: var(--azul); }
 .desplegable summary h3 { font-size: 1.3rem; }
 .desplegable summary p { margin: 0; }
-.desplegable__cuerpo { padding: .1rem 0 1.6rem; }
+.desplegable__cuerpo { padding: .1rem 0 var(--bajo, 1.6rem); }
 .desplegable__cuerpo > :last-child { margin-bottom: 0; }
 .necesitas { font: 400 1.12rem/1.42 var(--sans); }
 .figura-tema { display: block; width: min(25rem, 100%); height: auto; margin: 1.2rem 0; }
@@ -372,9 +372,16 @@ figure { margin: 0; }
   .ancho .desplegable--tema > .desplegable__cuerpo { margin-left: calc(var(--margen-titulo) + 4rem); }
   .desplegable--plazo .plazo { padding-top: .2rem; max-width: 16rem; }
 }
-/* Las lecturas de un tema */
-.fuentes { list-style: none; margin: 0; padding: 0; font: 400 1rem/1.42 var(--sans); color: var(--gris); }
-.fuentes li { margin-bottom: .4em; max-width: 48rem; }
+/* Un tema: la fila que se abre y, siempre a la vista, sus referencias */
+.tema { border-top: 1px solid var(--linea); }
+.tema:last-child { border-bottom: 1px solid var(--linea); }
+.tema > .desplegable { border: 0; }
+.tema > .desplegable:not(:last-child) { --bajo: .55rem; }
+.fuentes { max-width: 48rem; padding-bottom: 1.15rem; font: 400 1.05rem/1.4 var(--sans); color: var(--gris); }
+.fuentes p { margin: 0; color: var(--tinta); font-weight: 700; }
+.fuentes ul { margin: 0; padding: 0; list-style: none; }
+.fuentes li { margin: .2em 0 0; }
+@media (min-width: 62rem) { .ancho .fuentes { margin-left: calc(var(--margen-titulo) + 4rem); } }
 
 /* Cierre azul: contacto y pie */
 .cierre { margin-top: clamp(4rem, 9vw, 7rem); background: var(--azul); color: #fff; padding-block: clamp(3rem, 7vw, 5rem) 2rem; }

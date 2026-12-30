@@ -1,7 +1,7 @@
 // El código tórico: errores al azar, corrección y cuenta de aciertos.
 
-import { lienzo, suave } from './lienzo.js?v=3e5b469d74';
-import { intento, extremos } from './toro-fisica.js?v=3e5b469d74';
+import { lienzo, suave } from './lienzo.js?v=c17eaedc1f';
+import { intento, extremos } from './toro-fisica.js?v=c17eaedc1f';
 
 const AZUL = '#1547b0', HONDO = '#0d3183', ROJO = '#d0202c';
 

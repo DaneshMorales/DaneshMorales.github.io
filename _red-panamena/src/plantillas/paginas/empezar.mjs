@@ -29,7 +29,7 @@ const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.s
     <fieldset class="campo campo--ancho"><legend>${k.ingles.nombre}</legend><div class="opciones">${k.ingles.opciones.map((o, i) => `<label><input type="radio" name="ingles" value="${esc(o)}" data-rotulo="${esc(k.ingles.nombre)}"${i ? '' : ' required'}><span>${o}</span></label>`).join('')}</div></fieldset>
     ${campo('interes', `<textarea ${datos('interes')} rows="4" required></textarea>`, ' campo--ancho')}
     <p class="campo--ancho">${c.curriculum}</p>
-    <p class="botones campo--ancho"><button class="boton boton--lleno" type="submit" value="whatsapp">${c.enviar.whatsapp}</button> <button class="boton" type="submit" value="correo">${c.enviar.correo}</button></p>
+    <p class="botones campo--ancho"><button class="boton boton--lleno" type="submit" value="whatsapp">${c.enviar.whatsapp}</button> <button class="boton boton--lleno" type="submit" value="correo">${c.enviar.correo}</button></p>
     <p class="formulario__listo campo--ancho" role="status" data-listo hidden>${c.listo} ${contacto.telefono.replaceAll(' ', '&nbsp;')} o a ${esc(contacto.correo)}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></p>
   </form>`;
 

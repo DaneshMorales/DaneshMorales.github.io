@@ -65,7 +65,7 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 | Por qué cuántica | `textos-por-que.mjs` |
 | Oportunidades para estudiantes | `textos-oportunidades.mjs` |
 | Los temas de tesis por carrera, y las ideas fuera de la cuántica | `temas.mjs` |
-| Artículos y libros de los temas | `referencias.mjs` |
+| Artículos, libros y cursos de los temas; se ven en la página y en el PDF | `referencias.mjs` |
 | Cómo empezar, con las preguntas del formulario | `textos-empezar.mjs` |
 | Convocatorias, material gratuito y colegio | `recursos.mjs` |
 | Estudiantes e investigadores de la red | `integrantes.mjs` |
@@ -135,7 +135,7 @@ Cada una tiene su archivo en `src/estatico/js/`. Una página carga solo las suya
 Se hacen con `npm run pdf` y quedan en `src/estatico/materiales/`. Hace falta Chrome, Edge, Brave o Chromium; si no lo encuentra, dile dónde está con `CHROME=/ruta/al/programa npm run pdf`.
 
 - **`resumen-red-panamena.pdf`**, cuatro hojas verticales para compartir por WhatsApp y redes. Los textos están en `pdf-resumen.mjs`; el título, los temas y el contacto salen de los archivos de la web. Con `npm run pdf -- imagenes` quedan además cuatro imágenes de 1080 × 1350 en `redes/`, listas para Instagram.
-- **`temas-de-investigacion.pdf`**, tres hojas para quien va a escoger un tema. No repite la página: trae una tabla con las materias que ayudan en cada uno, dos frases sobre él y los nombres técnicos con que se busca, que también le sirven a un profesor para reconocerlo. No desglosa los proyectos. Cada título abre su tema en la página. Los textos están en `pdf-temas.mjs`.
+- **`temas-de-investigacion.pdf`**, cuatro hojas para quien va a escoger un tema: la portada, con las materias que ayudan en cada uno, y una por carrera. No repite la página: de cada tema trae dos frases, los nombres técnicos con que se busca, que también le sirven a un profesor para reconocerlo, y sus referencias. No desglosa los proyectos. Cada título abre su tema en la página. Los textos están en `pdf-temas.mjs`.
 
 Si un texto no cabe en su hoja, el programa dice en cuál y cuánto sobra. El código QR lo dibuja `scripts/pdf/qr.mjs` y lleva a la portada: si cambia la dirección del sitio, vuelve a hacer los PDF.
 

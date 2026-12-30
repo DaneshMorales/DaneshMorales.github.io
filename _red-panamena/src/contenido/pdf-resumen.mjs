@@ -10,7 +10,7 @@ export const pdfResumen = {
     datos: [
       { cifra: '×4.4', texto: 'Lo que crecieron, de 2005 a 2025, los artículos sobre computación e información cuántica. Los de todas las ciencias juntas, ×2.4.' },
       { cifra: '2029', texto: 'El año en que IBM planea tener lista su primera computadora cuántica grande que corrige errores.' },
-      { cifra: '0', texto: 'Los laboratorios que necesitas para empezar. Bastan el álgebra lineal, papel y una laptop.' },
+      { cifra: '0', texto: 'Los laboratorios que necesitas para empezar. Basta el álgebra lineal.' },
     ],
     cierre: 'En Panamá casi nadie publica todavía sobre esto: quien empiece ahora llega temprano.',
     fuentes: 'Fuentes: OpenAlex e IBM.',

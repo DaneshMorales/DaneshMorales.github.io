@@ -90,6 +90,22 @@ export const referencias = {
     doi: '10.1103/PhysRevA.80.012304',
     arxiv: 'quant-ph/0606161',
   },
+  mele: {
+    autores: 'A. A. Mele',
+    anio: 2024,
+    titulo: 'Introduction to Haar Measure Tools in Quantum Information: A Beginner’s Tutorial',
+    fuente: '<em>Quantum</em> <strong>8</strong>, 1340',
+    doi: '10.22331/q-2024-05-08-1340',
+    arxiv: '2307.08956',
+  },
+  rc: {
+    autores: 'J. J. Wallman y J. Emerson',
+    anio: 2016,
+    titulo: 'Noise tailoring for scalable quantum computation via randomized compiling',
+    fuente: '<em>Physical Review A</em> <strong>94</strong>, 052325',
+    doi: '10.1103/PhysRevA.94.052325',
+    arxiv: '1512.01098',
+  },
   sumo: {
     autores: 'P. A. Lopez y otros',
     anio: 2018,

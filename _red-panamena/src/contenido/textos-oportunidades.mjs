@@ -17,6 +17,7 @@ export const textosOportunidades = {
     escoge: 'Escoge tu carrera',
     primero: 'Buen primer tema',
     necesitas: 'Necesitas',
+    bibliografia: 'Referencias',
     profesores: 'Si eres profesor y te gustaría asesorar una tesis en estos temas, <a href="#contacto">escríbenos</a> también.',
   },
 
