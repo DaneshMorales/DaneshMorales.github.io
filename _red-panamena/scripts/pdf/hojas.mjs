@@ -172,6 +172,7 @@ article dl{display:grid;grid-template-columns:92px 1fr;gap:4px 0;margin-top:6px;
 article dt{font-weight:700}
 article :is(dt,cite){color:var(--tinta)}
 article li{text-wrap:wrap}
+article li a{white-space:nowrap}
 article li + li{margin-top:3px}
 .otros{margin-top:4px;font:400 14.6px/1.4 var(--sans);color:var(--gris)}
 /* La última lleva además el contacto */

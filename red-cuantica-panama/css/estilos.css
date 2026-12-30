@@ -381,6 +381,7 @@ figure { margin: 0; }
 .fuentes p { margin: 0; color: var(--tinta); font-weight: 700; }
 .fuentes ul { margin: 0; padding: 0; list-style: none; }
 .fuentes li { margin: .2em 0 0; }
+.fuentes a { white-space: nowrap; }
 @media (min-width: 62rem) { .ancho .fuentes { margin-left: calc(var(--margen-titulo) + 4rem); } }
 
 /* Cierre azul: contacto y pie */
