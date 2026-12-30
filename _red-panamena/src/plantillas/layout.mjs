@@ -1,8 +1,8 @@
 // Documento HTML común: metadatos, cabecera con las pestañas, «Siguiente», cierre con el contacto, mapa del sitio y pie.
 
-import { sitio, navegacion } from '../contenido/sitio.mjs';
+import { sitio, portada, navegacion } from '../contenido/sitio.mjs';
 import { contacto } from '../contenido/contacto.mjs';
-import { bandera } from './graficos.mjs';
+import { logo } from './graficos.mjs';
 import { puerta } from './puertas.mjs';
 import { RESUMEN } from './componentes.mjs';
 import { esc, fechaLarga, conRaiz, enlaceWhatsapp } from './utilidades.mjs';
@@ -53,10 +53,11 @@ ${cierre(ctx)}
 }
 
 // Al bajar, el nombre se va y las pestañas se quedan arriba. En teléfonos llevan el nombre corto.
+const paginas = [portada, ...navegacion];
 function cabecera(ctx) {
-  const enlaces = navegacion.map(({ ruta, texto, corto }) =>
-    `<li><a href="${ctx.raiz}${ruta}"${ctx.ruta === ruta ? ' aria-current="page"' : ''}><span class="largo">${texto}</span><span class="corto">${corto}</span></a></li>`).join('');
-  return `<header class="caja cabecera"><a class="nombre" href="${ctx.raiz}">${bandera()}${nombre()}</a></header>
+  const enlaces = paginas.map(({ ruta, texto, pestana = texto, corto }) =>
+    `<li><a href="${ctx.raiz}${ruta}"${ctx.ruta === ruta ? ' aria-current="page"' : ''}>${corto ? `<span class="largo">${pestana}</span><span class="corto">${corto}</span>` : pestana}</a></li>`).join('');
+  return `<header class="caja cabecera"><a class="nombre" href="${ctx.raiz}">${logo()}${nombre()}</a></header>
 <nav class="menu" aria-label="Páginas del sitio"><ul class="caja">${enlaces}</ul></nav>`;
 }
 
@@ -69,7 +70,7 @@ ${puerta(ctx, sigue)}
 ` : '';
 }
 
-const mapa = (ctx) => `<nav class="mapa-sitio" aria-label="Mapa del sitio"><ul>${navegacion.map(({ ruta, texto, partes }) =>
+const mapa = (ctx) => `<nav class="mapa-sitio" aria-label="Mapa del sitio"><ul>${paginas.map(({ ruta, texto, partes }) =>
   `<li><a href="${ctx.raiz}${ruta}">${texto}</a><ul>${partes.map(([id, parte]) => `<li><a href="${ctx.raiz}${ruta}#${id}">${parte}</a></li>`).join('')}</ul></li>`).join('')}</ul></nav>`;
 
 function cierre(ctx) {

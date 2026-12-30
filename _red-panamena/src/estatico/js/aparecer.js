@@ -12,7 +12,7 @@ const calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FILAS = '.desplegable';
 const BLOQUES = [
   '.seccion > p', '.seccion > figure', '.seccion > div > p', '.seccion > div > ul > li',
-  '.punto', '.razon > p', '.razon > figure', '.pares > *', '.pasos > li', '.recursos > li', '.computadora > *', '.puerta',
+  '.razon > p', '.razon > figure', '.pares > *', '.pasos > li', '.recursos > li', '.computadora > *', '.puerta',
 ].join(', ');
 
 if (!calma && 'IntersectionObserver' in window) {

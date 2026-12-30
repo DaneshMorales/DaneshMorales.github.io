@@ -26,7 +26,7 @@ export const textosInicio = {
   talento: {
     titulo: 'Por qué hace falta una red',
     texto: [
-      'En Panamá hay mucha gente con talento para la física y la matemática. También hay un estigma: que estudiarlas no da para vivir. Muchos las descartan por eso, y a los que se animan les cuesta encontrar con quién investigar. En 2022, la Universidad de Panamá graduó a <a href="https://www.up.ac.pa/sites/default/files/2024-01/cuadro-20-BOL-102_0.pdf">43 licenciados en Matemática y a 5 en Física</a>.',
+      'En Panamá hay mucha gente con talento para la física y la matemática, pero son pocos los que se gradúan: en 2022, la Universidad de Panamá graduó a <a href="https://www.up.ac.pa/sites/default/files/2024-01/cuadro-20-BOL-102_0.pdf">43 licenciados en Matemática y a 5 en Física</a>.',
       'Otros países pequeños apostaron por esto hace tiempo. Uruguay, con menos habitantes que Panamá, creó en 1986 un programa para sus ciencias básicas. Al año siguiente reunía a 155 investigadores; <a href="https://www.gub.uy/presidencia/comunicacion/noticias/ciencia-pedeciba-40-aniversario-mahia-mec">hoy pasan de 1,300</a>. La diferencia se nota en lo que se publica:',
     ],
     grafico: {

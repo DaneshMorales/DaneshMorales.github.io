@@ -1,4 +1,4 @@
-// /oportunidades/ — los proyectos por carrera, qué te piden en una tesis, las convocatorias e ideas de otras áreas (trato de tú).
+// /oportunidades/ — los proyectos por carrera, las convocatorias e ideas de otras áreas (trato de tú).
 
 import { temas, grupos, otros } from '../../contenido/temas.mjs';
 import { oportunidades } from '../../contenido/recursos.mjs';
@@ -53,9 +53,8 @@ ${cuerpo}
 </div>
 </details>`;
 
-const { rotulos } = t.proyectos;
 const tema = (x, ctx) => fila(x, x.primero ? t.proyectos.primero : '', `${parrafos(x.idea, ctx)}
-<dl class="ficha">${['sintesis', 'investigacion', 'necesitas'].map((k) => `<dt>${rotulos[k]}</dt><dd>${conRaiz(x[k], ctx)}</dd>`).join('')}</dl>
+<p class="necesitas"><strong>${t.proyectos.necesitas}:</strong> ${conRaiz(x.necesitas, ctx)}</p>
 ${figuras[x.slug]?.() ?? ''}
 ${lecturas(x)}`);
 const otro = (x, ctx) => fila(x, x.area, `${parrafos(x.idea, ctx)}\n${lecturas(x)}`);
@@ -90,15 +89,9 @@ ${grupos.map((g) => `<section class="carrera" aria-labelledby="${g.clave}">
   ${animaciones[g.clave]()}
 ${temas.filter((x) => x.grupo === g.clave).map((x) => tema(x, ctx)).join('\n')}
 </section>`).join('\n\n')}
+<p class="nota">${conRaiz(t.proyectos.profesores, ctx)}</p>
 </div>
 </div>
-
-<section class="seccion" aria-labelledby="tesis">
-  <h2 id="tesis">${t.tesis.titulo}</h2>
-  ${parrafos(t.tesis.texto, ctx)}
-${t.tesis.lista.map((k) => `  <div class="punto"><h3>${k.titulo}</h3>${parrafos(k.texto, ctx)}</div>`).join('\n')}
-  <p class="nota">${conRaiz(t.tesis.profesores, ctx)}</p>
-</section>
 
 <section class="seccion" aria-labelledby="convocatorias">
   <h2 id="convocatorias">${t.convocatorias.titulo}</h2>

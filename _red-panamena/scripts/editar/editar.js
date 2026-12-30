@@ -352,7 +352,7 @@ function diferencia({ antes, ahora }) {
 function verCambios() {
   cerrar();
   const dialogo = crear('dialog', { className: 'ed-dialogo' }), lista = crear('ul');
-  const irA = Object.fromEntries(paginas.map(([r], i) => [r, i ? todos('.menu a')[i - 1] : document.querySelector('.nombre')]));
+  const irA = Object.fromEntries(paginas.map(([r], i) => [r, todos('.menu a')[i]]));
   for (const [id, c] of cambios) {
     const aqui = c.ruta === ruta;
     const fila = crear('li', {}, crear('p', { className: 'ed-donde', textContent: paginas.find(([r]) => r === c.ruta)?.[1] ?? '' }), id.startsWith('nota.') ? crear('p', {}, crear('b', { textContent: 'Nota: ' }), `${c.ahora} (sobre ${c.que})`) : c.antes ? diferencia(c) : crear('p', { textContent: `Quitar: ${c.que}` }),

@@ -3,36 +3,20 @@
 export const textosOportunidades = {
   titulo: 'Oportunidades para estudiantes',
   descripcion:
-    'Temas de tesis en computación e información cuántica para estudiantes de matemática, física e ingeniería de Panamá, qué te piden en una tesis, y pasantías, escuelas y becas con sus fechas.',
+    'Temas de tesis en computación e información cuántica para estudiantes de matemática, física e ingeniería de Panamá, y pasantías, escuelas y becas con sus fechas.',
   entrada:
     'Queremos comenzar esta iniciativa reclutando estudiantes de licenciatura o maestría de universidades nacionales que tengan interés o curiosidad por las ciencias cuánticas. Una gran manera de comenzar es escribir una tesis sobre estos temas: con la aprobación de un profesor asesor de tu universidad, nosotros podemos acompañarte como asesores externos. Si te interesan estos temas y no quieres hacer una tesis, también puedes <a href="#contacto">escribirnos</a>.',
 
   proyectos: {
     titulo: 'Posibles proyectos de tesis',
-    texto: ['Aquí tenemos posibles proyectos de tesis para estudiantes panameños, basados en sus carreras e intereses. Lo bueno de la investigación en computación e información cuántica es que no se necesita un laboratorio ni materiales.'],
+    texto: [
+      'Aquí tenemos posibles proyectos de tesis para estudiantes panameños, basados en sus carreras e intereses. Lo bueno de la investigación en computación e información cuántica es que no se necesita un laboratorio ni materiales.',
+      'Tu tesis no tiene que ser una investigación novedosa: también puede ser una síntesis de lo que otros ya publicaron, si tu facultad lo acepta. Los detalles los vemos después, contigo y con tu profesor asesor.',
+    ],
     pdf: 'PDF de temas de investigación',
     escoge: 'Escoge tu carrera',
     primero: 'Buen primer tema',
-    rotulos: { sintesis: 'Como síntesis', investigacion: 'Como investigación', necesitas: 'Necesitas' },
-  },
-
-  tesis: {
-    titulo: 'Qué te piden en una tesis',
-    texto: ['Esto dicen los reglamentos de la Universidad de Panamá (UP) y de la Universidad Tecnológica (UTP). Cada facultad tiene además el suyo, así que confírmalo con tu profesor asesor.'],
-    lista: [
-      {
-        titulo: 'Investigación propia o síntesis',
-        texto: 'No siempre hace falta descubrir algo nuevo. También puedes hacer una síntesis: leer varios artículos, explicarlos con tus palabras y completar las demostraciones. En la UP la tesis puede ser así, <a href="https://www.up.ac.pa/sites/default/files/2019-03/Reglamento%20de%20Trabajo%20de%20Graduaci%C3%B3n.pdf">documental</a>, también <a href="https://vicinvestigacion.up.ac.pa/sites/vicinvestigacion/files/2026-08/REGLAMENTO%20ESPECIAL%20FINAL%203.1.pdf">en la maestría</a>. En la UTP hace falta un paso más: el <a href="https://fie.utp.ac.pa/sites/fie.utp.ac.pa/files/documentos/2021/pdf/guia-trabajo-graduacion_teorico-tpractico-ver-01-2021.pdf">trabajo teórico</a> pide resultados nuevos, y el teórico-práctico, aplicar la teoría a un problema.',
-      },
-      {
-        titulo: 'Una propuesta',
-        texto: 'Antes de empezar presentas la pregunta, el plan y lo que vas a leer, y tu facultad lo aprueba. En Ingeniería Eléctrica de la UTP se puede entregar <a href="https://fie.utp.ac.pa/sites/fie.utp.ac.pa/files/documentos/2021/pdf/guia-trabajo-graduacion_teorico-tpractico-ver-01-2021.pdf">desde el primer semestre del último año</a>, al menos seis meses antes de la defensa.',
-      },
-      {
-        titulo: 'Una defensa',
-        texto: 'Al final expones tu trabajo en público ante un tribunal de tres profesores, que te hacen preguntas. En la UTP lo preside tu asesor, y hay <a href="https://fisc.utp.ac.pa/sites/fisc.utp.ac.pa/files/pdf/Instructivo%20Completo%20de%20Trabajo%20de%20Graduaci%C3%B3n.pdf">hasta una hora para exponer y otra para responder</a>.',
-      },
-    ],
+    necesitas: 'Necesitas',
     profesores: 'Si eres profesor y te gustaría asesorar una tesis en estos temas, <a href="#contacto">escríbenos</a> también.',
   },
 

@@ -162,7 +162,7 @@ export function editable(html, { raiz, ruta }) {
       usados[id] = valor;
       return `<x-t n="${id}">`;
     })));
-  const paginas = [['', 'Portada'], ...sitio.navegacion.map((p) => [p.ruta, p.texto.replace(MARCAS, '')])];
+  const paginas = [sitio.portada, ...sitio.navegacion].map((p) => [p.ruta, p.texto.replace(MARCAS, '')]);
   const datos = JSON.stringify({ raiz, ruta, paginas, textos: usados, revisar: Object.fromEntries(Object.entries(usados).filter(([, texto]) => porRevisar.has(texto)).map(([id, texto]) => [id, porRevisar.get(texto)])) }).replace(/</g, '\\u003c');
   return cuerpo.replace('</head>', () => `<link rel="stylesheet" href="${raiz}editar/editar.css">\n</head>`)
     .replace('</body>', () => `<script type="application/json" id="textos">${datos}</script>\n<script type="module" src="${raiz}editar/editar.js"></script>\n</body>`);

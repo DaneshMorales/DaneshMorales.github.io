@@ -73,15 +73,18 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .saltar:focus { top: .5rem; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Cabecera. Al bajar, el nombre se va y las pestañas se quedan. La de la página en que estás va en negro y subrayada. */
-.cabecera { padding-block: 1.35rem .5rem; }
-.nombre { display: inline-flex; align-items: center; gap: .7rem; font: 800 1.5rem/1.05 var(--serif); color: var(--tinta); letter-spacing: -.01em; }
-.bandera { flex: none; width: 2.1rem; height: 1.4rem; }
+/* Cabecera. El logo y, a su lado, el nombre en dos líneas parejas: el ancho de la letra decide dónde se parte.
+   Al bajar, el nombre se va y las pestañas se quedan: se reparten todo el ancho y cada una va centrada en su parte.
+   La de la página en que estás va en negro y subrayada. */
+.cabecera { padding-block: 1.35rem .6rem; }
+.nombre { display: inline-flex; align-items: center; gap: .55em; font: 800 1.5rem/1.05 var(--serif); color: var(--tinta); letter-spacing: -.01em; }
+.nombre > span { max-width: 13.6em; }
+.logo { flex: none; width: 3.6em; height: auto; }
 .nombre:hover { color: var(--azul); text-decoration: none; }
 .menu { position: sticky; top: 0; z-index: 4; background: var(--fondo); border-bottom: 1px solid var(--linea); font: 700 1.15rem/1.3 var(--sans); }
-.menu ul { display: flex; gap: 0 2.2rem; padding: 0; margin-block: 0; list-style: none; }
-.menu li { margin: 0; }
-.menu a { display: flex; align-items: center; height: var(--pestanas); margin-bottom: -1px; border-bottom: 4px solid transparent; padding-top: 4px; white-space: nowrap; }
+.menu ul { display: flex; padding: 0; margin-block: 0; list-style: none; }
+.menu li { flex: 1 1 auto; margin: 0; }
+.menu a { display: flex; justify-content: center; align-items: center; height: var(--pestanas); margin-bottom: -1px; border-bottom: 4px solid transparent; padding-top: 4px; white-space: nowrap; }
 .menu a:hover { text-decoration: none; border-color: #c4d1ee; }
 .menu [aria-current] { color: var(--tinta); border-color: var(--azul) !important; }
 .menu .corto { display: none; }
@@ -148,12 +151,12 @@ figure { margin: 0; }
 .proxima__nombre { font-weight: 700; color: var(--tinta); }
 @media (min-width: 40rem) {
   .puerta { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 2.4rem; }
-  .puertas { grid-template-columns: 1fr 1fr; }
+  .puertas { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: min(2.6rem, 3.4vw); }
   .puertas .puerta { display: block; }
   .puertas .puerta__dibujo { height: 8.6rem; padding: 0; margin-bottom: 1rem; }
   .puertas .puerta__dibujo svg { width: auto; max-width: 100%; height: 100%; }
 }
-@media (min-width: 62rem) { .puertas { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+@media (min-width: 40rem) and (max-width: 56rem) { .puertas .puerta h3 { font-size: 1.4rem; } .puertas .puerta__dibujo { height: 6.6rem; } }
 
 /* Lo que se lee solo si se quiere */
 .mas { max-width: var(--columna); margin: 0 0 1.4rem; }
@@ -231,6 +234,7 @@ figure { margin: 0; }
 .carreras__cual [aria-selected="true"] { color: var(--tinta); border-color: var(--azul) !important; }
 .carrera + .carrera { margin-top: 5rem; }
 .carrera > :last-child { margin-bottom: 0; }
+.carrera ~ .nota { margin: 1.8rem 0 0; }
 .de-una-en-una .carrera { margin-top: 0; }
 .de-una-en-una .carrera__nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .de-una-en-una .carrera > h2 { max-width: none; margin-bottom: .5rem; font-size: 1.15rem; }
@@ -343,10 +347,7 @@ figure { margin: 0; }
 .desplegable summary p { margin: 0; }
 .desplegable__cuerpo { padding: .1rem 0 1.6rem; }
 .desplegable__cuerpo > :last-child { margin-bottom: 0; }
-.ficha { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1.2rem; margin: 0 0 1.1rem; font: 400 1.12rem/1.42 var(--sans); }
-.ficha dt { font-weight: 700; }
-.ficha dd { margin: 0; }
-@media (max-width: 34rem) { .ficha { grid-template-columns: 1fr; gap: 0; } .ficha dd { margin-bottom: .55rem; } }
+.necesitas { font: 400 1.12rem/1.42 var(--sans); }
 .figura-tema { display: block; width: min(25rem, 100%); height: auto; margin: 1.2rem 0; }
 
 .recursos { margin: 0; padding: 0; list-style: none; max-width: 46rem; }
@@ -390,7 +391,9 @@ figure { margin: 0; }
 /* El mapa del sitio: las páginas y sus partes */
 .mapa-sitio { margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.6rem; border-top: 1px solid #5f85d6; font: 400 1.1rem/1.35 var(--sans); }
 .mapa-sitio ul { margin: 0; padding: 0; list-style: none; }
-.mapa-sitio > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.6rem 1.8rem; }
+/* Cuatro columnas, dos o una: nunca tres, que dejarían la última sola en otra fila */
+.mapa-sitio > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(9.5rem, 34%), 1fr)); gap: 1.6rem 1.8rem; }
+@media (min-width: 46rem) { .mapa-sitio > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .mapa-sitio > ul > li > a { display: block; margin-bottom: .35rem; font: 800 1.25rem/1.2 var(--serif); }
 .mapa-sitio li li a { display: block; padding-block: .12rem; font-weight: 400; color: #dbe5ff; }
 .pie { margin-top: clamp(2.5rem, 6vw, 4rem); font: 400 1.05rem/1.45 var(--sans); }
@@ -482,7 +485,7 @@ main, .cierre { overflow-x: clip; }
 @media (max-width: 40rem) {
   body { font-size: 1.2rem; }
   .cabecera { padding-block: 1.1rem .3rem; }
-  .nombre { font-size: min(1.5rem, 5.6vw); }
+  .nombre { font-size: min(1.5rem, 5vw); }
   /* En pantallas estrechas el mapa ocupa todo el ancho, con menos puntos y más gruesos. */
   .malla--fina { display: none; }
   .malla--gruesa { display: inline; }
@@ -501,10 +504,10 @@ main, .cierre { overflow-x: clip; }
   .tramos { font-size: .95rem; }
 }
 
-/* Donde no caben los nombres completos, las pestañas llevan el corto y se reparten el ancho. */
-@media (max-width: 46rem) {
-  .menu { font-size: min(1.2rem, 5vw); }
-  .menu ul { justify-content: space-between; gap: 0; max-width: 28rem; margin-inline: var(--margen); }
+/* Donde no caben los nombres completos, las pestañas llevan el corto. */
+@media (max-width: 38rem) {
+  .menu { font-size: min(1.2rem, 4.6vw); }
+  .menu ul { width: auto; margin-inline: calc(var(--margen) - .8rem); }
   .menu .largo { display: none; }
   .menu .corto { display: inline; }
 }
@@ -544,7 +547,7 @@ main, .cierre { overflow-x: clip; }
   .seccion { margin-top: 2.2rem; }
   .cierre { margin-top: 2.2rem; }
   h1, h2, h3, summary { break-inside: avoid; break-after: avoid; }
-  figure, .pares > *, .pasos > li { break-inside: avoid; }
+  figure, .pares > *, .pasos > li, .cierre { break-inside: avoid; }
   .barras i, .columnas i, .tramos li::before, .pasos > li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   details::details-content { display: block; content-visibility: visible; block-size: auto !important; }
 }

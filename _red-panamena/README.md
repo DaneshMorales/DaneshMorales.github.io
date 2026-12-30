@@ -8,12 +8,12 @@ Cada página contesta una pregunta, y las pestañas van en el orden en que algui
 
 | Página | Qué contesta |
 | --- | --- |
-| `/` Portada | Qué es esto, por qué hace falta una red, adónde queremos llegar y quiénes somos |
+| `/` Inicio (la portada) | Qué es esto, por qué hace falta una red, adónde queremos llegar y quiénes somos |
 | `/por-que/` Por qué cuántica | Si vale la pena: para qué sirve, quién publica, quién pone dinero, qué puertas abre y por qué en Panamá |
-| `/oportunidades/` Oportunidades para estudiantes | En qué se puede trabajar: nueve temas de tesis por carrera, qué te piden en una tesis, convocatorias con sus fechas e ideas fuera de la cuántica |
+| `/oportunidades/` Oportunidades para estudiantes | En qué se puede trabajar: nueve temas de tesis por carrera, convocatorias con sus fechas e ideas fuera de la cuántica |
 | `/empezar/` Cómo empezar | Qué hacer ahora: un formulario para contarnos de ti y material gratuito |
 
-De `navegacion`, en `sitio.mjs`, salen las pestañas, los enlaces de la portada, «En esta página», «Siguiente» y el mapa del pie. Para cambiar el orden o un nombre basta con cambiarlo ahí.
+De `portada` y `navegacion`, en `sitio.mjs`, salen las cuatro pestañas, los enlaces de la portada, «En esta página», «Siguiente» y el mapa del pie. Para cambiar el orden o un nombre basta con cambiarlo ahí. Las pestañas se reparten solas todo el ancho; en teléfonos llevan el nombre corto.
 
 La dirección anterior, `/quantum-panama/`, sigue funcionando: cada página de antes, y cada parte (`/#metas`, `/temas/#codigos-css`…), lleva a la equivalente. Se definen en `anteriores`, en `sitio.mjs`. Si quitas o cambias de lugar una sección, revisa que nada lleve a ella; `npm run check` avisa.
 
@@ -28,7 +28,7 @@ npm run check              # compila en dist/ y revisa enlaces internos, anclas,
 npm run check:externos     # además abre todos los enlaces externos (necesita internet)
 npm run pdf                # vuelve a hacer los dos PDF (usa el Chrome de esta computadora)
 npm run pdf -- imagenes    # además deja el resumen en imágenes para redes, en redes/
-npm run imagenes           # vuelve a hacer el icono y la imagen que sale al compartir el enlace (también con Chrome)
+npm run imagenes           # vuelve a hacer los iconos, la imagen que sale al compartir el enlace y el logo suelto (también con Chrome)
 npm run vista              # arma en vista/ una copia para abrirla en Claude antes de publicar, también editable
 npm run publicar           # genera ../red-cuantica-panama/, la carpeta que se publica, y la revisa
 ```
@@ -63,7 +63,7 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 | Correo, teléfono de WhatsApp y pie de página | `contacto.mjs` |
 | Portada | `textos-inicio.mjs` |
 | Por qué cuántica | `textos-por-que.mjs` |
-| Oportunidades para estudiantes, y qué te piden en una tesis | `textos-oportunidades.mjs` |
+| Oportunidades para estudiantes | `textos-oportunidades.mjs` |
 | Los temas de tesis por carrera, y las ideas fuera de la cuántica | `temas.mjs` |
 | Artículos y libros de los temas | `referencias.mjs` |
 | Cómo empezar, con las preguntas del formulario | `textos-empezar.mjs` |
@@ -79,7 +79,7 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 - **Formulario.** No manda ni guarda nada: arma un mensaje y abre WhatsApp o el correo de quien lo llena. Si prefieres uno de Google Forms, que junta las respuestas en una hoja de cálculo, pega su dirección en `formulario`, dentro de `sitio.mjs`: el de la página se cambia por un botón.
 - **Convocatorias.** `resumen` es lo que se ve; `descripcion`, lo que sale al abrirla. Si pones `cierre` (AAAA-MM-DD), la página dice cuántos días faltan y el texto cambia solo a `estadoCerrado` cuando pasa la fecha. La portada muestra la próxima que cierra. Al revisar los plazos, actualiza `revisado` en `sitio.mjs` y la fecha que aparece en `textos-oportunidades.mjs`.
 - **Grupo de WhatsApp.** Pega la invitación en `whatsapp`, dentro de `sitio.mjs`. Mientras esté vacío no aparece el botón para entrar al grupo. Cualquiera que vea la página podrá entrar. Si restableces el enlace en WhatsApp, el viejo deja de servir: pega aquí el nuevo.
-- **Temas.** El `slug` es parte de la dirección (`/oportunidades/#codigos-css`). No lo cambies una vez publicado. Si agregas un tema, agrégalo también en `pdf-temas.mjs`.
+- **Temas.** El `slug` es parte de la dirección (`/oportunidades/#codigos-css`). No lo cambies una vez publicado. De cada tema se dice de qué trata y qué hace falta saber; el plan se conversa después con cada estudiante. Si agregas un tema, agrégalo también en `pdf-temas.mjs`.
 - **«Por carrera».** Es un borrador: sale en la vista local, pero no en el sitio publicado. Para publicarla, pásala de `borradores` a `paginas` en `scripts/build.mjs` y ponla en `navegacion`, en `sitio.mjs`. Lo que explica un concepto es una cita de `citas.mjs`, copiada tal cual y con su enlace, o una frase que ya estaba en el sitio. Todo corte se marca con […]. Wikipedia pide decir de dónde sale el texto y que su licencia es CC BY-SA 4.0: está al final de la página. La revista *¿Cómo ves?* permite copiar sus textos sin fines de lucro, con la fuente completa y la dirección.
 - **Materias de «Por carrera».** Los nombres son los de los planes oficiales: [Matemática](https://facciencias.up.ac.pa/sites/facciencias/files/arch-img-ciencias/lic/Plan%20V.%20LIC.MAT.%207-16.pdf) y [Física](https://facciencias.up.ac.pa/sites/facciencias/files/2025-06/PLAN%20DE%20ESTUDIO%20LIC.%20FISICA.pdf) de la UP; de la UTP, los de 2025 de las facultades de [Eléctrica](https://fie.utp.ac.pa/), [Mecánica](https://fim.utp.ac.pa/sites/fim.utp.ac.pa/files/documentos/2025/pdf/utp-fim-ing-mecanica-2025.pdf) y [Sistemas](https://fisc.utp.ac.pa/licenciatura-en-ingenieria-de-sistemas-y-computacion). Si cambia un plan, revísalos.
 
@@ -96,13 +96,15 @@ En el mapa cada país se pinta según sus artículos: mientras más oscuro, más
 
 ## Figuras
 
-Los colores significan lo mismo en todo el sitio: **azul, lo que funciona o lo que ya hay; rojo, el error o el cambio**. No los uses para otra cosa. La única excepción es la bandera.
+Los colores significan lo mismo en todo el sitio: **azul, lo que funciona o lo que ya hay; rojo, el error o el cambio**. No los uses para otra cosa. Las únicas excepciones son el logo y la bandera.
 
-- `src/plantillas/graficos.mjs` dibuja las figuras fijas, en SVG. Son las que se ven sin JavaScript, en papel y en los PDF. Ahí está también la bandera.
+- `src/plantillas/graficos.mjs` dibuja las figuras fijas, en SVG. Son las que se ven sin JavaScript, en papel y en los PDF. Ahí están también el logo y la bandera.
+- **El logo** es el istmo dentro de un «ket», |Panamá⟩, que es como se escribe un estado cuántico. Va en la cabecera, los iconos, la imagen para compartir y los PDF. En `logo/` está suelto, para afiches y redes: `logo.svg`, `logo-sobre-azul.svg` y `logo-perfil.png`.
+- **La bandera** es un símbolo patrio: no se modifica ni se usa como parte del logo. Sale tal cual, solo en la primera hoja del PDF de resumen.
 - Las de «Por carrera» están en `graficos-carreras.mjs`, y sus estilos en `css/carreras.css`. Lo que se mueve lo dibuja la misma escena que usa el navegador, detenida en un instante (`lienzo-svg.mjs`), así que la figura fija y la animada siempre dicen lo mismo.
 - `scripts/figuras/mapa.py` genera el mapa de Panamá a partir de World Data Bank II (dominio público).
 - `scripts/figuras/mundo.mjs` genera los países del mapa del mundo a partir de Natural Earth (dominio público), las regiones a las que se acerca y los nombres que se ven en cada una. Para agregar una región basta con ponerla en `VISTAS` y darle nombre en `textos-por-que.mjs`.
-- `scripts/figuras/iconos.mjs` (`npm run imagenes`) hace el icono y `img/social.png`, la imagen que sale al compartir el enlace. Si cambia el nombre o el lema, vuelve a correrlo.
+- `scripts/figuras/iconos.mjs` (`npm run imagenes`) hace los iconos, `img/social.png`, que es la imagen que sale al compartir el enlace, y lo que hay en `logo/`. Si cambia el logo, el nombre o el lema, vuelve a correrlo.
 
 ## Animaciones
 
@@ -134,7 +136,7 @@ Cada una tiene su archivo en `src/estatico/js/`. Una página carga solo las suya
 Se hacen con `npm run pdf` y quedan en `src/estatico/materiales/`. Hace falta Chrome, Edge, Brave o Chromium; si no lo encuentra, dile dónde está con `CHROME=/ruta/al/programa npm run pdf`.
 
 - **`resumen-red-panamena.pdf`**, cuatro hojas verticales para compartir por WhatsApp y redes. Los textos están en `pdf-resumen.mjs`; el título, los temas y el contacto salen de los archivos de la web. Con `npm run pdf -- imagenes` quedan además cuatro imágenes de 1080 × 1350 en `redes/`, listas para Instagram.
-- **`temas-de-investigacion.pdf`**, seis hojas para quien va a escoger un tema. No repite la página: de cada tema da un ejercicio corto, los capítulos y una pregunta para ir más lejos, y después explica cómo escribir la propuesta. Los textos están en `pdf-temas.mjs`. Los resultados de los ejercicios están comprobados: si cambias uno, vuelve a hacer la cuenta.
+- **`temas-de-investigacion.pdf`**, tres hojas para quien va a escoger un tema. No repite la página: trae una tabla con las materias que ayudan en cada uno, dos frases sobre él y los nombres técnicos con que se busca, que también le sirven a un profesor para reconocerlo. No desglosa los proyectos. Cada título abre su tema en la página. Los textos están en `pdf-temas.mjs`.
 
 Si un texto no cabe en su hoja, el programa dice en cuál y cuánto sobra. El código QR lo dibuja `scripts/pdf/qr.mjs` y lleva a la portada: si cambia la dirección del sitio, vuelve a hacer los PDF.
 
@@ -153,7 +155,7 @@ Si algún día el sitio se muda a un dominio propio, cambia `url` y `rutaBase` e
 - Ninguna universidad ni institución participa todavía. Hasta que alguna lo confirme por escrito, no digas que hay convenio, alianza, aval o afiliación, y no pongas sus logotipos.
 - El asesor de la tesis es siempre un profesor de la universidad del estudiante. Ustedes acompañan como asesores externos, y solo con su aprobación.
 - Fuera de la cuántica no supervisan: son ideas que pueden apoyar. Está dicho en «Oportunidades para estudiantes».
-- Lo que piden la UP y la UTP en una tesis se revisó en sus reglamentos en diciembre de 2026. Revísalo una vez al año, en la página y en el PDF de temas.
+- Ni la página ni los PDF explican qué pide cada universidad en una tesis, ni desglosan los proyectos: eso se conversa con cada estudiante y su profesor asesor. Solo se dice que la tesis puede ser una síntesis si la facultad lo acepta, porque no todas la aceptan.
 - Cada cifra tiene su fuente. Si agregas una, agrega también de dónde sale.
 - Si nombras el trabajo de una persona, avísale antes. En el pie va solo el contacto de Danesh, a propósito.
 

@@ -19,7 +19,7 @@ export const sitio = {
   anterior: '/quantum-panama/',
 
   // Fecha de la última revisión del contenido (AAAA-MM-DD). Se muestra en el pie.
-  revisado: '2026-12-29',
+  revisado: '2026-12-30',
 
   // Invitación a un grupo de WhatsApp. Vacío = no se muestra ningún enlace.
   whatsapp: '',
@@ -29,13 +29,19 @@ export const sitio = {
   formulario: '',
 };
 
-// El mapa del sitio. Cada página contesta una pregunta, y las pestañas van en el orden en que alguien se las haría.
-// De aquí salen también las puertas de la portada, el «Siguiente» del final de cada página y el mapa del pie.
+// El mapa del sitio: la portada y las otras páginas. Cada una contesta una pregunta, y las pestañas van en el orden en que
+// alguien se las haría. De aquí salen también las puertas de la portada, el «Siguiente» del final y el mapa del pie.
 //   ruta      relativa a la raíz del sitio
-//   texto     nombre de la pestaña; `corto`, el que cabe en un teléfono
+//   texto     nombre de la página
+//   pestana   el que lleva en la pestaña, si es otro; `corto`, el de los teléfonos, si no cabe
 //   resumen   la frase que acompaña al nombre en la portada y en «Siguiente»
 //   partes    [ancla, nombre] de sus secciones, para «En esta página» y el mapa del pie
 //   sigue     la página que se ofrece al terminar
+export const portada = {
+  ruta: '', texto: 'Inicio',
+  partes: [['talento', 'Por qué hace falta una red'], ['metas', 'Adónde queremos llegar'], ['integrantes', 'Estudiantes e investigadores']],
+};
+
 export const navegacion = [
   {
     ruta: 'por-que/', texto: 'Por qué cuántica', corto: 'Por qué', sigue: 'oportunidades/',
@@ -43,9 +49,9 @@ export const navegacion = [
     partes: [['para-que', 'Para qué sirve'], ['publicaciones', 'Quién publica'], ['dinero', 'Quién pone dinero'], ['respaldo', 'Qué puertas abre'], ['panama', 'Por qué en Panamá']],
   },
   {
-    ruta: 'oportunidades/', texto: 'Oportunidades para estudiantes', corto: 'Oportunidades', sigue: 'empezar/',
+    ruta: 'oportunidades/', texto: 'Oportunidades para estudiantes', pestana: 'Oportunidades', sigue: 'empezar/',
     resumen: 'Temas de tesis para matemática, física e ingeniería, y pasantías, escuelas y becas con sus fechas.',
-    partes: [['matematica', 'Matemática'], ['fisica', 'Física'], ['ingenieria', 'Ingeniería'], ['tesis', 'Qué te piden en una tesis'], ['convocatorias', 'Convocatorias'], ['otros', 'Fuera de la cuántica']],
+    partes: [['matematica', 'Matemática'], ['fisica', 'Física'], ['ingenieria', 'Ingeniería'], ['convocatorias', 'Convocatorias'], ['otros', 'Fuera de la cuántica']],
   },
   {
     ruta: 'empezar/', texto: 'Cómo empezar', corto: 'Empezar',
@@ -56,8 +62,8 @@ export const navegacion = [
 
 // Direcciones que ya circulan por WhatsApp y correo, dentro de `anterior`: a dónde lleva cada página ahora y, si hace
 // falta, a dónde llevan sus partes (lo que va tras el #). Una parte que no está aquí conserva su nombre.
-const TESIS = 'oportunidades/#tesis', PANAMA = 'por-que/#panama';
-const propuesta = { proponemos: 'oportunidades/', gana: TESIS, poner: TESIS, preguntas: TESIS, 'c-tasc': PANAMA, 'ya-hay': PANAMA };
+const TEMAS = 'oportunidades/', PANAMA = 'por-que/#panama';
+const propuesta = { proponemos: TEMAS, gana: TEMAS, poner: TEMAS, preguntas: TEMAS, 'c-tasc': PANAMA, 'ya-hay': PANAMA };
 // Los temas de antes tenían una parte en temas/ y además una página cada uno. Los que ya no están llevan a su carrera.
 const temas = {
   'codigos-css': 'codigos-css', 'medida-haar': 'medida-haar', 'disenos-unitarios': 'disenos-unitarios',
@@ -69,10 +75,10 @@ const temas = {
 const aTema = (slug) => `oportunidades/#${temas[slug]}`;
 
 export const anteriores = {
-  '': ['', { ...propuesta, 'para-estudiantes': 'oportunidades/' }],
+  '': ['', { ...propuesta, 'para-estudiantes': TEMAS }],
   'por-que/': ['por-que/', { trabajo: 'por-que/#respaldo' }],
-  'temas/': ['oportunidades/', {
-    corregir: 'oportunidades/#fisica', ruido: 'oportunidades/#ingenieria', trabajamos: TESIS, propio: 'empezar/#cuentanos',
+  'temas/': [TEMAS, {
+    corregir: 'oportunidades/#fisica', ruido: 'oportunidades/#ingenieria', trabajamos: TEMAS, propio: 'empezar/#cuentanos',
     ...Object.fromEntries(Object.keys(temas).filter((k) => temas[k] !== k).map((k) => [k, aTema(k)])),
   }],
   ...Object.fromEntries(Object.keys(temas).map((k) => [`temas/${k}/`, [aTema(k)]])),
@@ -83,7 +89,7 @@ export const anteriores = {
   'mentoria/': ['empezar/'],
   'recursos/': ['empezar/#recursos'],
   'charla/': ['empezar/'],
-  'preguntas/': [TESIS],
+  'preguntas/': [TEMAS],
   'contacto/': ['#contacto'],
   // GitHub abre la página de una carpeta aunque se pida sin la barra, así que un PDF que ya no está también puede llevar a otro sitio.
   'materiales/temas-tesis-informacion-cuantica.pdf/': ['materiales/temas-de-investigacion.pdf'],

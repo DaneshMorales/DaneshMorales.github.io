@@ -1,6 +1,6 @@
 // Hace los dos PDF que ofrece la web y los guarda en src/estatico/materiales/:
 //   resumen-red-panamena.pdf      cuatro hojas para compartir por WhatsApp y redes
-//   temas-de-investigacion.pdf    la guía para escoger un tema y escribir la propuesta
+//   temas-de-investigacion.pdf    los nueve temas, en tres hojas para escoger uno
 //
 // Uso: npm run pdf               (los dos)
 //      npm run pdf -- resumen    (uno: resumen o temas)

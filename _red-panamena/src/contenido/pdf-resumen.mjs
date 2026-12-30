@@ -18,7 +18,7 @@ export const pdfResumen = {
 
   temas: {
     titulo: 'Posibles temas de tesis',
-    texto: 'Puede ser una investigación tuya o una síntesis de lo que otros publicaron.',
+    texto: 'Puede ser una investigación tuya o, si tu facultad lo acepta, una síntesis de lo que otros publicaron.',
     ademas: 'En la página hay también pasantías, escuelas y becas con sus fechas, e ideas fuera de la cuántica.',
   },
 

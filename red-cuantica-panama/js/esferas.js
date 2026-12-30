@@ -1,6 +1,6 @@
 // Dos maneras de sortear puntos en una esfera: sorteando la latitud (mal) y con densidad uniforme (bien).
 
-import { lienzo } from './lienzo.js?v=6a28308890';
+import { lienzo } from './lienzo.js?v=3e5b469d74';
 
 const AZUL = '#1547b0', TENUE = '#b3c3ea', INCLINACION = 0.5;
 
