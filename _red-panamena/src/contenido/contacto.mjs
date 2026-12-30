@@ -7,7 +7,6 @@ export const contacto = {
   rotulos: { correo: 'Correo de Danesh Morales Hashemi', whatsapp: 'WhatsApp' },
   asunto: 'Red Panameña de Computación e Información Cuántica',
 
-  grupo: 'Entrar al grupo de WhatsApp', // sale si hay una invitación en sitio.mjs
   pasar: 'Compartir por WhatsApp',
   compartir: 'Temas de tesis y oportunidades en computación e información cuántica para estudiantes de Panamá:',
   resumen: 'Resumen en PDF',

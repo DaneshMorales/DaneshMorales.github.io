@@ -83,7 +83,7 @@ function cierre(ctx) {
         <li><span>${c.rotulos.correo}</span> <a href="mailto:${esc(c.correo)}?subject=${encodeURIComponent(c.asunto)}">${esc(c.correo)}</a></li>
         <li><span>${c.rotulos.whatsapp}</span> <a href="${enlaceWhatsapp(c.telefono)}">${c.telefono.replaceAll(' ', '&nbsp;')}</a></li>
       </ul>
-      <p class="botones">${sitio.whatsapp ? `<a class="boton boton--lleno" href="${esc(sitio.whatsapp)}">${c.grupo}</a> ` : ''}<a class="boton" href="https://wa.me/?text=${encodeURIComponent(`${c.compartir} ${direccion}`)}">${c.pasar}</a>${ctx.materiales.has(RESUMEN) ? ` <a class="boton" href="${ctx.raiz}${RESUMEN}">${c.resumen}</a>` : ''}</p>
+      <p class="botones"><a class="boton" href="https://wa.me/?text=${encodeURIComponent(`${c.compartir} ${direccion}`)}">${c.pasar}</a>${ctx.materiales.has(RESUMEN) ? ` <a class="boton" href="${ctx.raiz}${RESUMEN}">${c.resumen}</a>` : ''}</p>
     </div>
     ${mapa(ctx)}
     <div class="pie">

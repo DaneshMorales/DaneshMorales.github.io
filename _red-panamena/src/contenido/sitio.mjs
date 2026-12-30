@@ -21,9 +21,6 @@ export const sitio = {
   // Fecha de la última revisión del contenido (AAAA-MM-DD). Se muestra en el pie.
   revisado: '2026-12-30',
 
-  // Invitación a un grupo de WhatsApp. Vacío = no se muestra ningún enlace.
-  whatsapp: '',
-
   // Un formulario hecho en otro servicio, como Google Forms. Vacío = se usa el de la página «Cómo empezar»,
   // que arma un mensaje de WhatsApp o un correo.
   formulario: '',
