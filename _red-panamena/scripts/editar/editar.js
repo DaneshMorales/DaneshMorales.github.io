@@ -313,11 +313,30 @@ function editar(si) {
   plegados.forEach((d) => { d.open = si; });
 }
 
+// El texto que se toca. También vale tocar entre dos renglones suyos, o al lado de las palabras si en ese renglón no hay otro texto
+const tocado = ({ target, clientX: x, clientY: y }) => {
+  if (!editando || target.closest('.ed-barra, .ed-tarjeta, .ed-dialogo')) return null;
+  const cerca = todos('x-t', target), solo = cerca.length === 1 && /^(?:P|LI|H[1-4]|D[TD]|B|SUMMARY|FIGCAPTION|BLOCKQUOTE)$/.test(target.nodeName);
+  const encima = (n) => { const r = n.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+  const t = target.closest('x-t') ?? (solo ? cerca[0] : cerca.find(encima));
+  return !t || t.closest('.cabecera, .menu, .mapa-sitio') ? null : t;
+};
+
+// Claude abre los enlaces antes de que la página se entere del toque: al tocar uno para editarlo, se queda un momento sin destino
+let quieto = null;
+const soltar = () => { quieto?.[0].setAttribute('href', quieto[1]); quieto = null; };
+document.addEventListener('pointerdown', (e) => {
+  soltar();
+  const a = tocado(e) && e.target.closest('a[href]');
+  if (a) { quieto = [a, a.getAttribute('href')]; a.removeAttribute('href'); }
+}, true);
+document.addEventListener('pointercancel', soltar, true);
+
 document.addEventListener('click', (e) => {
+  soltar();
   if (!editando || e.target.closest('.ed-barra, .ed-tarjeta, .ed-dialogo')) return;
-  // También vale tocar al lado de las palabras, si en ese renglón no hay otro texto
-  const cerca = todos('x-t', e.target), t = e.target.closest('x-t') ?? (cerca.length === 1 && /^(?:P|LI|H[1-4]|D[TD]|B|SUMMARY|FIGCAPTION|BLOCKQUOTE)$/.test(e.target.nodeName) ? cerca[0] : null);
-  if (t && !t.closest('.cabecera, .menu, .mapa-sitio')) { e.preventDefault(); e.stopPropagation(); abrir(t); return; }
+  const t = tocado(e);
+  if (t) { e.preventDefault(); e.stopPropagation(); abrir(t); return; }
   cerrar();
   // Las tres carreras se ven seguidas: la pestaña baja hasta la suya
   const carrera = e.target.closest('.carreras__cual a');
