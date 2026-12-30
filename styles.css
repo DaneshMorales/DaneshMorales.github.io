@@ -162,6 +162,7 @@ summary { cursor: pointer; }
   color: var(--muted);
 }
 .theme-control label:has(:checked) { color: light-dark(#efeee8, #dad8cf); }
+@media (forced-colors: active) { .theme-control label:has(:checked) { outline: 1px solid Highlight; } }
 .theme-control label:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
 .theme-control input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .theme-control svg {
@@ -176,7 +177,6 @@ summary { cursor: pointer; }
 @media (hover: hover) {
   .theme-control label:hover:not(:has(:checked)) { background: var(--tint); color: var(--text); }
 }
-@media (forced-colors: active) { .theme-control label:has(:checked) { outline: 1px solid Highlight; } }
 /* A tap leaves :hover on until the next tap, and the header stays in view, so on touch screens it has no hover style. */
 @media (hover: none) {
   .site-header a:hover { text-decoration: none; }
@@ -365,6 +365,7 @@ summary { cursor: pointer; }
 /* Touch screens: larger targets around the same words and icons. */
 @media (max-width: 36rem), (pointer: coarse) {
   .site-header { --choice-width: 2.6rem; }
+  .theme-control { top: 0; } /* the taller tabs center their words by themselves */
   .theme-control input { top: -.35rem; height: calc(100% + .7rem); }
   .theme-control svg { width: 1.25rem; height: 1.25rem; }
   .site-header nav a, .profile-links a, .list-heading > a, .post-footer nav a {
@@ -418,7 +419,7 @@ summary { cursor: pointer; }
   }
   .site-title { font-size: clamp(1rem, 5.3vw, 1.5rem); }
   /* Equal padding keeps the gaps even; the negative margin lines the words up with the text column. */
-  .site-header nav { justify-content: space-between; margin-inline: -.5rem; font-size: 1rem; }
+  .site-header nav { justify-content: space-between; margin-inline: -.5rem; font-size: min(1rem, 5vw); }
   .site-header nav a, .site-header nav a:first-child { min-width: 0; min-height: 2.5rem; padding-inline: .5rem; }
   .list-heading > a { min-height: 2.25rem; }
 }
@@ -428,6 +429,11 @@ summary { cursor: pointer; }
 @media (max-width: 22rem) {
   .site-header nav { margin-inline: -.25rem; }
   .site-header nav a, .site-header nav a:first-child { padding-inline: .25rem; }
+}
+/* A phone set to very large type: the name and the switch still share one line. */
+@media (max-width: 19rem) {
+  .site-header { --choice-width: 2rem; }
+  .site-title { font-size: 5vw; }
 }
 
 /* Narrow screens have no room for the left column: a date or label goes above its text. */
